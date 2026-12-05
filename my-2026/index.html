@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Meet Sebastian "Frank" Lucido · My 2026</title>
+<meta name="description" content="25 homes and $14,966,400 in 2026. Sebastian &quot;Frank&quot; Lucido, REALTOR® at Sine &amp; Monaghan, Top 5% in Metro Detroit.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Meet Sebastian &quot;Frank&quot; Lucido: my 2026 in motion">
+<meta property="og:description" content="25 homes. $14,966,400. Watch every 2026 sale add up. Sine &amp; Monaghan · Top 5% Metro Detroit.">
+<meta property="og:image" content="https://franklucidohomes.github.io/trades/my-2026/share.png">
+<meta property="og:url" content="https://franklucidohomes.github.io/trades/my-2026/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#081a33">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: proud, fast, a highlight reel that ends in a handshake.
+   IDEA: a scoreboard: every 2026 closing slides in and the running total jumps off the page.
+   PICTURE: the big white total over Frank's headshot, with real review snippets drifting past.
+   COLOUR and TYPE: Lucido navy #12305a on deep night #081a33, bright white, green for over-list. Poppins.
+   LAYOUT: one full-height stage; the finale turns into a contact card with big tap targets. */
+:root{color-scheme:dark;--night:#081a33;--navy:#12305a;--ice:#cfe6ff;--green:#21e06a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(ellipse at 50% 35%,#16407a,var(--night) 72%) fixed;color:#fff;font:16px/1.5 Poppins,Arial,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+@media (prefers-reduced-motion:reduce){.drift{display:none}}
+</style></head><body>
+
+<style>
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.drift{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.q{position:absolute;white-space:nowrap;font-size:15px;color:rgba(255,255,255,.55);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;animation:fly linear forwards}
+.q b{color:#fff;font-weight:600}
+@keyframes fly{from{transform:translateX(100vw)}to{transform:translateX(-110%)}}
+.wrap{position:relative;z-index:2;max-width:640px;margin:0 auto;padding:18px 18px 40px;min-height:100%;display:flex;flex-direction:column}
+.hd{display:flex;align-items:center;gap:12px}
+.hd .lg{width:46px;height:46px;background:#fff;border-radius:10px;padding:4px}
+.hd p{margin:0;font-size:13px;color:var(--ice)}.hd strong{font-size:17px;line-height:1.2}
+.hd .bd{margin-left:auto;width:62px;background:#fff;border-radius:8px;padding:3px}
+</style>
+<canvas id="fx"></canvas><div class="drift" id="drift"></div>
+<div class="wrap">
+ <div class="hd"><img class="lg" src="img/lucido-logo.png" alt="Lucido Homes logo"><div><p>REALTOR® · Sine &amp; Monaghan</p><strong>Sebastian "Frank" Lucido</strong></div><img class="bd" src="img/all-stars.png" alt="Hour Detroit Real Estate All-Stars"></div>
+
+<style>
+.intro{text-align:center;margin-top:5vh;transition:opacity .5s,transform .5s}
+.intro.gone{opacity:0;transform:scale(.9);height:0;overflow:hidden;margin:0}
+.intro img{width:min(260px,62vw);filter:drop-shadow(0 0 30px rgba(255,255,255,.35))}
+.intro h1{font-size:clamp(32px,8vw,48px);line-height:1.05;margin:8px 0 6px;text-wrap:balance}
+.intro p{margin:0;color:var(--ice);font-size:17px}
+.board{display:none;margin-top:18px}.board.on{display:block}
+.tot{text-align:center}.tot p{margin:0;color:var(--ice);font-size:15px}
+.tot strong{display:block;font-size:clamp(44px,12vw,72px);line-height:1.05;letter-spacing:-.01em;text-shadow:0 0 26px rgba(255,255,255,.55)}
+.tot small{font-size:15px;color:var(--ice)}
+#jump{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(.6);font:800 clamp(56px,16vw,120px)/1 Poppins,Arial,sans-serif;color:#fff;text-shadow:0 0 40px #fff,0 0 80px rgba(159,208,255,.9);opacity:0;pointer-events:none;z-index:5;white-space:nowrap}
+#jump.go{animation:jump .9s cubic-bezier(.2,1.4,.4,1)}
+@keyframes jump{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}35%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-120%) scale(.5)}}
+.list{margin-top:16px;display:grid;gap:8px}
+.sale{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;background:#10305c;border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 14px;animation:in .45s cubic-bezier(.2,1.3,.4,1)}
+@keyframes in{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.sale .a{font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sale .c{font-size:13px;color:var(--ice)}
+.sale .p{text-align:right;font-weight:800;font-size:18px;white-space:nowrap}
+.sale .m{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ice)}
+.chip{border-radius:999px;padding:1px 9px;font-weight:700;font-size:12px;background:rgba(255,255,255,.12);color:#fff;white-space:nowrap}
+.chip.g{background:rgba(33,224,106,.18);color:var(--green)}
+</style>
+ <section class="intro" id="intro"><img src="img/photo_crop.png" alt="Sebastian Frank Lucido"><h1>Meet Sebastian "Frank" Lucido</h1><p>Here's my 2026, one home at a time.</p></section>
+ <section class="board" id="board" aria-live="polite">
+  <div class="tot"><p>2026 sales so far</p><strong id="total">$0</strong><small id="count">0 homes</small></div>
+  <div class="list" id="list"></div>
+ </section>
+
+<style>
+.fin{display:none;text-align:center;margin-top:10px}.fin.on{display:block;animation:in .6s ease}
+.fin h2{font-size:clamp(30px,7vw,44px);line-height:1.05;margin:6px 0 4px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.stats div{background:#10305c;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px}
+.stats b{display:block;font-size:26px;line-height:1.1}.stats span{font-size:13px;color:var(--ice)}
+.call{display:block;margin:6px auto 4px;font-size:clamp(30px,8vw,40px);font-weight:800;color:#fff;text-decoration:none;text-shadow:0 0 18px rgba(255,255,255,.5)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.btn{min-height:48px;padding:0 20px;border-radius:12px;border:2px solid #fff;background:#fff;color:var(--navy);font:700 16px Poppins,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;
+ clip-path:polygon(50% 0,100% 22%,100% 100%,0 100%,0 22%)}
+.btn.o{background:transparent;color:#fff}
+.btn:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+.fine{font-size:13px;color:#a9c2e0;margin-top:16px}
+.skip{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.5);background:rgba(8,26,51,.7);color:#fff;font:600 14px Poppins,Arial,sans-serif;cursor:pointer}
+</style>
+ <section class="fin" id="fin">
+  <p style="margin:0;color:var(--ice)">2026 so far</p>
+  <h2 id="ftot">$14,966,400<br><small style="font-size:.55em;color:var(--ice)">25 homes</small></h2>
+  <div class="stats">
+   <div><b>103.6%</b><span>average sale price vs. list on my listings</span></div>
+   <div><b>4 days</b><span>median days on market, my listings</span></div>
+   <div><b>5.0 ★</b><span>on Zillow, 19 reviews</span></div>
+   <div><b>Top 5%</b><span>Hour Detroit All-Star, 2021–2026</span></div>
+  </div>
+  <p style="margin:0">Buying or selling? Call or text me anytime.</p>
+  <a class="call" href="tel:+15864197607">586-419-7607</a>
+  <div class="btns">
+   <a class="btn" href="sms:+15864197607">Text Frank</a>
+   <a class="btn o" href="mailto:frankjr@fjlucido.com?subject=Real%20estate%20question">Email</a>
+   <a class="btn o" href="https://franklucidohomes.github.io/trades/meet-frank/">More about me</a>
+   <button class="btn o" type="button" id="share">Share this</button>
+   <button class="btn o" type="button" id="again">Watch again</button>
+  </div>
+  <p class="fine">frankjr@fjlucido.com · Sine &amp; Monaghan, Grosse Pointe · Sales are closed 2026 transactions from the MLS (buyer and listing side), through Dec. 4, 2026. Reviews are excerpts from Zillow and Frank's past clients. Equal Housing Opportunity.</p>
+ </section>
+</div>
+<div id="jump"></div>
+<button class="skip" id="skip" type="button">Skip to the end</button>
+
+<script>
+{
+/* Closed 2026 sales from the MLS (Lucido dashboard, sales/2026, as of Dec 4). [address, city, side, list, sold, days on market] */
+const SALES=[
+["795 Grosse Pointe Ct","Grosse Pointe","Buyer",295000,295000,11],["22029 Shore Pointe Ln","St. Clair Shores","Buyer",215000,170000,56],
+["32492 N River Rd","Harrison Twp","Buyer",1599900,1550000,15],["1247 Buckingham Rd","Grosse Pointe Park","Buyer",799000,920000,4],
+["926 Hidden Ln","Grosse Pointe Woods","Listing",530000,540000,4],["690 Briarcliff Dr","Grosse Pointe Woods","Buyer",459900,480000,5],
+["3015 N Vermont Ave","Royal Oak","Buyer",299900,301900,152],["22127 Marter Rd","St. Clair Shores","Buyer",189900,178000,6],
+["641 Blairmoor Ct","Grosse Pointe Woods","Listing",529900,550000,4],["6655 Lee Crest Dr","West Bloomfield","Listing",249000,295000,5],
+["3465 Burns St","Detroit","Buyer",875000,855000,12],["486 Bournemouth Rd","Grosse Pointe Farms","Buyer",459900,454000,10],
+["34036 Jefferson Ave","St. Clair Shores","Listing",1399999,1400000,2],["44522 Broadmoor Blvd","Northville Twp","Listing",695000,685000,77],
+["39452 Sunderland Dr","Clinton Twp","Buyer",429000,430000,5],["22731 Visnaw St","St. Clair Shores","Buyer",240000,230000,34],
+["529 Lake Shore Rd","Grosse Pointe Shores","Buyer",2160000,1720000,35],["8727 Sarah Ln","Grosse Ile","Buyer",678000,660000,51],
+["431 Fairlane Dr","Traverse City","Listing",530000,515000,213],["525 W Lafayette Blvd","Detroit","Buyer",375000,370000,89],
+["662 Lincoln Rd","Grosse Pointe","Listing",799000,850000,0],["743 Washington Rd","Grosse Pointe","Listing",769000,790000,0],
+["20824 Ridgemont St","Harper Woods","Buyer",139900,135000,10],["22587 Kipling St","St. Clair Shores","Buyer",299000,323500,11],
+["4464 Wisteria Ct","Warren","Buyer",0,269000,null]];
+/* Excerpts of real 5-star reviews (Zillow and Frank's Meet Frank page). */
+const REVIEWS=[["Frank Lucido helped us buy our home, and we couldn't be happier.","Stephen H."],
+["An outstanding realtor and advocate for us through 3 home transactions…","Ron H."],
+["He knows the area so well and guided me through a home search","Zillow review"],
+["He was able to get us in before anyone else","Jeff"],
+["Frank was instrumental in helping me to find/buy my first ever home","Nicole H."],
+["Helped us sell our old home and buy our new home - simultaneously!!!","Jamie V."],
+["…getting my parents home sold over asking price in 2 days.","D. Barthel"],
+["Always willing to show us properties on short notice","Zillow review"],
+["Frank priced it perfectly and got it sold quickly.","Donna, Birmingham"],
+["Very patient with me and helped me understand everything","Jack, Grosse Pointe Park"]];
+const $=id=>document.getElementById(id),money=n=>'$'+Math.round(n).toLocaleString('en-US');
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=$('fx'),cx=cv.getContext('2d');let W=0,H=0,parts=[],run=0,raf=0;
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+function star(x,y,r,c,a){cx.globalAlpha=a;cx.fillStyle=c;cx.beginPath();for(let i=0;i<8;i++){const q=i*Math.PI/4,rr=i%2?r*.28:r;cx.lineTo(x+Math.cos(q)*rr,y+Math.sin(q)*rr)}cx.fill()}
+function burst(x,y,c,n){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=80+Math.random()*320;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-80,l:1,d:.6+Math.random()*.7,s:1.5+Math.random()*3.5,c})}}
+function frame(){const dt=1/60;cx.clearRect(0,0,W,H);parts=parts.filter(p=>(p.l-=dt/p.d)>0);
+  for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=160*dt;star(p.x,p.y,p.s*(p.l+.3),p.c,p.l)}cx.globalAlpha=1;raf=requestAnimationFrame(frame)}
+function pct(s){if(!s[3])return '<span class="chip">Closed Dec. 4</span>';const r=s[4]/s[3]*100;
+  if(s[2]==='Buyer'&&s[4]<s[3])return '<span class="chip g">Buyer saved '+money(s[3]-s[4])+'</span>';
+  return '<span class="chip'+(r>=99.95?' g':'')+'">'+(r>=100.05?'+'+(r-100).toFixed(1)+'% over list':r>=99.95?'Sold at list price':r.toFixed(1)+'% of list')+'</span>'}
+function card(s){return '<div class="sale"><div><div class="a">'+esc(s[0])+'</div><div class="c">'+esc(s[1])+' · '+(s[2]==='Listing'?'My listing':'My buyer')+'</div></div><div class="p">'+money(s[4])+'</div>'+
+  '<div class="m">'+(s[3]?'<span>List '+money(s[3])+'</span>':'')+(s[5]!=null?'<span>'+s[5]+(s[5]===1?' day':' days')+' on market</span>':'')+pct(s)+'</div></div>'}
+let qi=0,qt=0;function reviews(){clearInterval(qt);const box=$('drift');box.innerHTML='';if(reduce)return;
+  const one=()=>{const r=REVIEWS[qi++%REVIEWS.length],el=document.createElement('div');el.className='q';el.innerHTML='"'+esc(r[0])+'" <b>'+esc(r[1])+'</b>';
+    el.style.top=(12+Math.random()*76)+'%';el.style.animationDuration=(11+Math.random()*5)+'s';box.appendChild(el);el.addEventListener('animationend',()=>el.remove())};
+  one();qt=setInterval(one,1700)}
+function finale(){run++;clearInterval(qt);$('intro').classList.add('gone');$('board').classList.add('on');$('list').innerHTML=SALES.slice().reverse().map(card).join('');
+  const tot=SALES.reduce((a,s)=>a+s[4],0);$('total').textContent=money(tot);$('count').textContent=SALES.length+' homes';$('ftot').innerHTML=money(tot)+'<br><small style="font-size:.55em;color:var(--ice)">'+SALES.length+' homes</small>';
+  $('fin').classList.add('on');$('skip').hidden=true;$('fin').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});$('drift').innerHTML=''}
+async function play(){const id=++run;size();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);parts=[];
+  $('intro').classList.remove('gone');$('board').classList.remove('on');$('fin').classList.remove('on');$('list').innerHTML='';$('total').textContent='$0';$('count').textContent='0 homes';$('skip').hidden=false;scrollTo(0,0);
+  if(reduce){finale();return}
+  reviews();burst(W/2,H*.3,'#ffffff',90);await wait(2600);if(id!==run)return;
+  $('intro').classList.add('gone');$('board').classList.add('on');await wait(500);
+  let tot=0;const J=$('jump');
+  for(let i=0;i<SALES.length;i++){if(id!==run)return;const s=SALES[i];tot+=s[4];
+    $('list').insertAdjacentHTML('afterbegin',card(s));if($('list').children.length>4)$('list').lastElementChild.remove();
+    $('total').textContent=money(tot);$('count').textContent=(i+1)+(i?' homes':' home');
+    J.textContent=money(tot);J.classList.remove('go');J.offsetWidth;J.classList.add('go');
+    const r=$('total').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,'#ffffff',26);
+    const c=$('list').firstElementChild.getBoundingClientRect(),g=s[3]&&s[4]>=s[3]||(s[2]==='Buyer'&&s[4]<s[3]);burst(c.right-30,c.top+20,g?'#21e06a':'#ffffff',14);
+    await wait(i<3?1500:1050)}
+  await wait(900);if(id!==run)return;finale();burst(W/2,H*.35,'#ffffff',120)}
+$('skip').addEventListener('click',finale);$('again').addEventListener('click',play);
+$('share').addEventListener('click',async()=>{const url='https://franklucidohomes.github.io/trades/my-2026/',b=$('share');
+  try{if(navigator.share){await navigator.share({title:'Meet Sebastian "Frank" Lucido',text:'25 homes and $14,966,400 in 2026.',url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(url);b.textContent='Link copied ✓'}catch(e){b.textContent=url}});
+addEventListener('resize',size);
+if(document.readyState==='complete')play();else addEventListener('load',play);
+}
+</script>
+</body></html>
