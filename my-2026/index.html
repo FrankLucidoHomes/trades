@@ -27,8 +27,8 @@ body{background:radial-gradient(ellipse at 50% 35%,#16407a,var(--night) 72%) fix
 
 <style>
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-.drift{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.q{position:absolute;white-space:nowrap;font-size:15px;color:rgba(255,255,255,.55);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;animation:fly linear forwards}
+.drift{position:relative;height:46px;margin:10px -18px 0;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.q{position:absolute;top:6px;left:0;white-space:nowrap;font-size:15px;color:rgba(255,255,255,.85);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;animation:fly linear forwards}
 .q b{color:#fff;font-weight:600}
 @keyframes fly{from{transform:translateX(100vw)}to{transform:translateX(-110%)}}
 .wrap{position:relative;z-index:2;max-width:640px;margin:0 auto;padding:18px 18px 40px;min-height:100%;display:flex;flex-direction:column}
@@ -37,7 +37,7 @@ body{background:radial-gradient(ellipse at 50% 35%,#16407a,var(--night) 72%) fix
 .hd p{margin:0;font-size:13px;color:var(--ice)}.hd strong{font-size:17px;line-height:1.2}
 .hd .bd{margin-left:auto;width:62px;background:#fff;border-radius:8px;padding:3px}
 </style>
-<canvas id="fx"></canvas><div class="drift" id="drift"></div>
+<canvas id="fx"></canvas>
 <div class="wrap">
  <div class="hd"><img class="lg" src="img/lucido-logo.png" alt="Lucido Homes logo"><div><p>REALTOR® · Sine &amp; Monaghan</p><strong>Sebastian "Frank" Lucido</strong></div><img class="bd" src="img/all-stars.png" alt="Hour Detroit Real Estate All-Stars"></div>
 
@@ -67,6 +67,7 @@ body{background:radial-gradient(ellipse at 50% 35%,#16407a,var(--night) 72%) fix
  <section class="intro" id="intro"><img src="img/photo_crop.png" alt="Sebastian Frank Lucido"><h1>Meet Sebastian "Frank" Lucido</h1><p>Here's my 2026, one home at a time.</p></section>
  <section class="board" id="board" aria-live="polite">
   <div class="tot"><p>2026 sales so far</p><strong id="total">$0</strong><small id="count">0 homes</small></div>
+  <div class="drift" id="drift"></div>
   <div class="list" id="list"></div>
  </section>
 
@@ -152,18 +153,18 @@ function pct(s){if(!s[3])return '<span class="chip">Closed Dec. 4</span>';const 
   return '<span class="chip'+(r>=99.95?' g':'')+'">'+(r>=100.05?'+'+(r-100).toFixed(1)+'% over list':r>=99.95?'Sold at list price':r.toFixed(1)+'% of list')+'</span>'}
 function card(s){return '<div class="sale"><div><div class="a">'+esc(s[0])+'</div><div class="c">'+esc(s[1])+' · '+(s[2]==='Listing'?'My listing':'My buyer')+'</div></div><div class="p">'+money(s[4])+'</div>'+
   '<div class="m">'+(s[3]?'<span>List '+money(s[3])+'</span>':'')+(s[5]!=null?'<span>'+s[5]+(s[5]===1?' day':' days')+' on market</span>':'')+pct(s)+'</div></div>'}
-let qi=0,qt=0;function reviews(){clearInterval(qt);const box=$('drift');box.innerHTML='';if(reduce)return;
-  const one=()=>{const r=REVIEWS[qi++%REVIEWS.length],el=document.createElement('div');el.className='q';el.innerHTML='"'+esc(r[0])+'" <b>'+esc(r[1])+'</b>';
-    el.style.top=(12+Math.random()*76)+'%';el.style.animationDuration=(11+Math.random()*5)+'s';box.appendChild(el);el.addEventListener('animationend',()=>el.remove())};
-  one();qt=setInterval(one,1700)}
+let qi=0,qt=0,qrun=0;function reviews(){clearInterval(qt);const box=$('drift'),me=++qrun;box.innerHTML='';if(reduce)return;
+  const one=()=>{if(me!==qrun)return;const r=REVIEWS[qi++%REVIEWS.length],el=document.createElement('div');el.className='q';el.innerHTML='"'+esc(r[0])+'" <b>'+esc(r[1])+'</b>';
+    box.appendChild(el);const px=el.offsetWidth+box.offsetWidth;el.style.animationDuration=(px/150).toFixed(1)+'s';el.addEventListener('animationend',()=>{el.remove();one()})};
+  one()}
 function finale(){run++;clearInterval(qt);$('intro').classList.add('gone');$('board').classList.add('on');$('list').innerHTML=SALES.slice().reverse().map(card).join('');
   const tot=SALES.reduce((a,s)=>a+s[4],0);$('total').textContent=money(tot);$('count').textContent=SALES.length+' homes';$('ftot').innerHTML=money(tot)+'<br><small style="font-size:.55em;color:var(--ice)">'+SALES.length+' homes</small>';
-  $('fin').classList.add('on');$('skip').hidden=true;$('fin').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});$('drift').innerHTML=''}
+  $('fin').classList.add('on');$('skip').hidden=true;$('fin').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});qrun++;$('drift').innerHTML=''}
 async function play(){const id=++run;size();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);parts=[];
   $('intro').classList.remove('gone');$('board').classList.remove('on');$('fin').classList.remove('on');$('list').innerHTML='';$('total').textContent='$0';$('count').textContent='0 homes';$('skip').hidden=false;scrollTo(0,0);
   if(reduce){finale();return}
-  reviews();burst(W/2,H*.3,'#ffffff',90);await wait(2600);if(id!==run)return;
-  $('intro').classList.add('gone');$('board').classList.add('on');await wait(500);
+  burst(W/2,H*.3,'#ffffff',90);await wait(2600);if(id!==run)return;
+  $('intro').classList.add('gone');$('board').classList.add('on');reviews();await wait(500);
   let tot=0;const J=$('jump');
   for(let i=0;i<SALES.length;i++){if(id!==run)return;const s=SALES[i];tot+=s[4];
     $('list').insertAdjacentHTML('afterbegin',card(s));if($('list').children.length>4)$('list').lastElementChild.remove();
