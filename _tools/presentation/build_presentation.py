@@ -2,8 +2,10 @@
 
 Usage:
   python3 _tools/presentation/build_presentation.py spec.json OUTDIR
+  (for a saved listing, use present.py LISTING: it builds from listings/LISTING/spec.json and publishes to Frank's site)
 
-Writes OUTDIR/agent/index.html, OUTDIR/client/index.html (each with img/ and a US Letter PDF).
+Writes ONE copy: OUTDIR/index.html with img/ and a US Letter PDF. Frank keeps one presentation per listing
+(Dec 4, 2026); his private notes live in the listing tracker, never in the presentation.
 The look and the fixed pages (About Me, Marketing Action Plan, Offer Handling, ...) come from
 the approved 31566 Juniper (Mace) presentation; only the data pages change per home.
 
@@ -21,10 +23,23 @@ spec.json keys
   sold   [{a, beds, baths, sf, lp, sp, date "9/28/26", dom, hoa}]   hoa optional (0/None = none)
   active [{a, beds, baths, sf, lp, listed, dom, hoa}]
   match_beds     bedroom count for the "closest match" table (default subject beds)
-  range          [low, high]  suggested price range (agent copy only)
+  range          [low, high]  suggested price range
+  show_price     true = include the Suggested Price Range page (and the range on the comps table). Default false:
+                 the price page stays switched off until Frank says to show it.
+  hide           page ids to switch off (e.g. ["about","commitment","loyalty","testimonials","resume"] for family)
+  highlights     optional list of short lines about the home, shown on the at-a-glance page
+  facts_extra    optional [[value, label], ...] extra tiles on the at-a-glance page (lot, garage, primary suite...)
+  takeaways      optional [[title, text], ...] "What this tells us" cards under the actives
+  launch_note    optional one-paragraph launch plan shown on the Intelligent Pricing & Timing page
+  market         optional market-trend data for the Market Trends page:
+                 {"area_label": "Grosse Pointe Farms single-family",
+                  "rows": [[label, sales, median, avg_psf, avg_dom, sold_to_list_pct, highlight_bool], ...],
+                  "kpis": [[value, label], ...], "months": {"2024": [12 counts], "2025": [...], "2026": [...]},
+                  "note": "source line", "purchase": {"date": "July 15, 2024", "price": 875000}}
   range_note     optional override for "How I set this range"
   pages          list of page ids (put in Cloud CMA order unless keep_order is true):
-                 cover glance about commitment loyalty map comps actives psf value range time
+                 (optional; default = DEFAULT_PAGES below, minus "hide")
+                 cover glance about commitment loyalty map comps actives psf value range market time
                  highlow choosing intelligent marketing ready offer testimonials resume
                  (ready = the Get Ready to List pages; spec may then also carry prep/skip/intro, see build_ready.py)
                  (map, comps and actives are always included)
@@ -37,15 +52,18 @@ import sys, os, json, html, shutil, re, datetime, statistics as st
 T = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, T)
 E = html.escape
-ORDER = ['cover','glance','about','commitment','loyalty','map','comps','actives','psf','value','range','time',
+ORDER = ['cover','glance','about','commitment','loyalty','map','comps','actives','psf','value','range','market','time',
          'highlow','choosing','intelligent','marketing1','marketing2','ready','offer','testimonials1','testimonials2','resume']
 ALIAS = {'marketing':['marketing1','marketing2'],'testimonials':['testimonials1','testimonials2'],
          'title':['glance'],'suggested':['range'],'pricepersqft':['psf'],'comps':['map','comps','actives']}
 TOCNAME = {'about':'About Me','commitment':'My Personal Commitment','loyalty':'Loyalty &amp; Commitment','map':'{area} Map',
            'comps':'Comparable Sales &amp; Actives','psf':'Average Price per Sq. Ft.','value':'The Value of Your Home',
-           'range':'Suggested Price Range','time':'Time to Sell','highlow':'High / Low Pricing Strategies',
+           'range':'Suggested Price Range','market':'Market Trends','time':'Time to Sell','highlow':'High / Low Pricing Strategies',
            'intelligent':'Intelligent Pricing &amp; Timing',
            'marketing1':'Marketing Action Plan','ready':'Get Ready to List','offer':'Offer Handling Strategy','testimonials1':'Client Testimonials','resume':'Resume'}
+
+DEFAULT_PAGES = ['cover','glance','about','commitment','loyalty','comps','psf','value','range','market','time',
+                 'highlow','intelligent','marketing','ready','offer','testimonials','resume']
 
 def money(v): return '${:,.0f}'.format(v)
 def num(v): return '{:,.0f}'.format(v)
@@ -100,14 +118,16 @@ def scatter(points, xlab, ylab_fmt, w=640, h=330, ref=None, reflabel='', vline=N
         o.append(f'<line x1="{X(vline):.1f}" x2="{X(vline):.1f}" y1="{Tp}" y2="{B}" class="subjl"/><text x="{X(vline)+6:.1f}" y="30" class="subjt">{vlabel}</text>')
     o.append('</svg>'); return ''.join(o)
 
-def build(S, copy):
-    agent = copy == 'agent'
+def build(S, copy='one'):
+    agent = copy == 'agent' or bool(S.get('show_price'))   # 'agent' kept only for old specs
     sub = S['subject']; sold = S['sold']; act = S.get('active', [])
     for i, r in enumerate(sold): r['n'] = i + 1
     for i, r in enumerate(act): r['n'] = len(sold) + i + 1
     area = S.get('area') or S['cityline'].split(',')[0]
     want = []
-    for p in S['pages']:
+    hide = set()
+    for h in S.get('hide', []): hide.update(ALIAS.get(h, [h]))
+    for p in (S.get('pages') or DEFAULT_PAGES):
         k = re.sub(r'[^a-z]', '', p.lower())
         k = {'cover':'cover','titlepage':'glance','averagepricepersqft':'psf','thevalueofyourhome':'value','suggestedlistprice':'range',
              'suggestedpricerange':'range','timetosell':'time','highlowpricingstrategies':'highlow','intelligentpricingandtiming':'intelligent',
@@ -122,6 +142,8 @@ def build(S, copy):
         at = later[0] if later else len(want)
         want[at:at] = ['map', 'comps', 'actives']
     if not agent: want = [w for w in want if w != 'range']
+    if 'market' in want and not S.get('market'): want = [w for w in want if w != 'market']
+    want = [w for w in want if w not in hide or w in ('map', 'comps', 'actives', 'cover')]
     if S.get('keep_order'):
         pages = []
         for w in want:
@@ -175,7 +197,9 @@ def build(S, copy):
       <div><b>{sub['baths']}</b><span>Baths</span></div>
       <div><b>{num(sub['sqft'])}</b><span>Above-grade sq ft</span></div>
       <div><b>{sub.get('year','—')}</b><span>Year built</span></div>
+      {''.join(f'<div><b>{E(str(v))}</b><span>{E(l)}</span></div>' for v, l in S.get('facts_extra', []))}
     </div>
+    {('<ul class="hl">' + ''.join(f'<li>{E(h)}</li>' for h in S['highlights']) + '</ul>') if S.get('highlights') else ''}
     <div class="eyebrow" style="margin-top:28px">What the market says</div>
     <div class="kpis">
       <div class="kpi"><b>{A['n']}</b><span>{E(area)} sales<br>{E(S.get('period_short','in the comparison period'))}</span></div>
@@ -218,6 +242,8 @@ def build(S, copy):
             if match:
                 rows = ''.join(f'<tr><td class="c">{r["n"]}</td><td class="addr">{E(r["a"])}</td><td class="c">{bb(r)}</td><td class="r">{num(r["sf"])}</td><td class="r">{money(r["lp"])}<small>${psf(r["lp"],r["sf"]):.0f}/sf</small></td><td class="r strong">{money(r["sp"])}<small>${psf(r["sp"],r["sf"]):.0f}/sf</small></td><td class="c">{pct(r["sp"]/r["lp"]*100)}</td><td class="c">{E(r["date"])}</td><td class="c">{r.get("dom","—")}</td><td class="r">{money(r["hoa"]) if r.get("hoa") else "—"}</td></tr>' for r in match)
                 c += f'<h3 class="sec">{mb}-bedroom sales — the closest match to your home</h3><table class="comps"><tr><th>#</th><th>Address</th><th>Bed / Bath</th><th>Sq Ft</th><th>List Price<small>$ / sq ft</small></th><th>Sold Price<small>$ / sq ft</small></th><th>Sold / List</th><th>Date</th><th>DOM</th><th>HOA / mo</th></tr>{rows}<tr class="avg"><td></td><td class="addr">Averages — {len(match)} {mb}-bedroom sales</td><td></td><td class="r">{num(avg([r["sf"] for r in match]))}</td><td class="r">{money(avg([r["lp"] for r in match]))}<small>${avg([psf(r["lp"],r["sf"]) for r in match]):.0f}/sf</small></td><td class="r">{money(avg([r["sp"] for r in match]))}<small>${A["msf"]:.0f}/sf</small></td><td class="c">{pct(avg([r["sp"]/r["lp"]*100 for r in match]))}</td><td></td><td class="c">{avg([r.get("dom") for r in match]):.0f}</td><td class="r">{money(avg([r.get("hoa") for r in match])) if any(r.get("hoa") for r in match) else "—"}</td></tr></table>'
+            if S.get('takeaways'):
+                c += '<h3 class="sec">What this tells us</h3><div class="two tight">' + ''.join(f'<div class="card"><b>{E(t)}</b><span>{E(x)}</span></div>' for t, x in S['takeaways']) + '</div>'
             if hoas:
                 c += f'<div class="hoabox"><b>HOA dues in {E(area)}:</b> {money(min(hoas))} – {money(max(hoas))} per month across these homes (average {money(avg(hoas))}). Amounts are as listed in each home’s MLS record.</div>'
             P('The Numbers', f'Active Listings &amp; {mb}-Bedroom Sales', c)
@@ -258,6 +284,34 @@ def build(S, copy):
   <div><h3 class="sec">{mb}-bedroom sales</h3><table class="mini"><tr><th>Home</th><th>Sq ft</th><th>Sold</th><th>$/sf</th></tr>
   {mt}</table></div>
 </div>''')
+        elif p == 'market':
+            M = S['market']; HL = ' class="hl"'
+            kp = ''.join(f'<div class="kpi"><b>{E(str(v))}</b><span>{E(l)}</span></div>' for v, l in M.get('kpis', []))
+            rows = ''.join(f'<tr{HL if (len(r) > 6 and r[6]) else ""}><td>{E(r[0])}</td><td class="c">{r[1]}</td><td class="r">{money(r[2])}</td><td class="r">${r[3]:.0f}</td><td class="c">{r[4]:.0f}</td><td class="c">{pct(r[5])}</td></tr>' for r in M.get('rows', []))
+            tbl = f'<table class="mini"><tr><th>{E(M.get("area_label", area))}</th><th>Sales</th><th>Median price</th><th>Avg $/sq ft</th><th>Avg days</th><th>Sold vs. list</th></tr>{rows}</table>' if rows else ''
+            ch = ''
+            mo = M.get('months') or {}
+            if mo:
+                yrs = sorted(mo); cols = ['#9AA6B6', '#2F6FCC', '#0E2A5C', '#5B7FB8'][-len(yrs):] if len(yrs) <= 3 else ['#9AA6B6', '#5B7FB8', '#2F6FCC', '#0E2A5C']
+                W, H, L, Bm, Tp = 700, 200, 30, 26, 14; mx = max(10, max(max(v) for v in mo.values()))
+                mx = int(-(-mx // 10) * 10); gw = (W - L - 10) / 12; bw = (gw - 12) / len(yrs)
+                yy = lambda v: Tp + (H - Tp - Bm) * (1 - v / mx)
+                o = [f'<svg viewBox="0 0 {W} {H}" class="chart">']
+                for g in range(0, mx + 1, 10):
+                    o.append(f'<line x1="{L}" x2="{W-6}" y1="{yy(g):.1f}" y2="{yy(g):.1f}" class="grid"/><text x="{L-5}" y="{yy(g)+3:.1f}" text-anchor="end" class="ax">{g}</text>')
+                for i in range(12):
+                    for j, y in enumerate(yrs):
+                        arr = mo[y]
+                        if i >= len(arr): continue
+                        x = L + i * gw + 6 + j * bw
+                        o.append(f'<rect x="{x:.1f}" y="{yy(arr[i]):.1f}" width="{bw-1:.1f}" height="{yy(0)-yy(arr[i]):.1f}" fill="{cols[j]}" rx="1.5"/>')
+                    o.append(f'<text x="{L + i*gw + gw/2:.1f}" y="{H-8}" text-anchor="middle" class="ax">{"JFMAMJJASOND"[i]}</text>')
+                o.append('</svg>')
+                leg = ' &nbsp; '.join(f'<span class="key" style="background:{cols[j]}"></span>{E(y)}' for j, y in enumerate(yrs))
+                ch = f'<h3 class="sec">When homes sell in {E(area)} · closings by month</h3>{"".join(o)}<div class="legend2">{leg} · Closings trail the contract by about 30–45 days.</div>'
+            pu = M.get('purchase')
+            pl = f'<div class="callout">You bought on {E(pu["date"])} for {money(pu["price"])}, about ${psf(pu["price"], sub["sqft"]):.0f} per above-grade sq ft.</div>' if pu else ''
+            P('The Market', f'How {E(area)} Is Moving', f'<div class="kpis row">{kp}</div>{tbl}{pl}{ch}<p class="note">{E(M.get("note", ""))}</p>')
         elif p == 'time':
             pts = [(r['dom'], r['sp'] / r['lp'] * 100, r['n'], 'dsold') for r in sold if r.get('dom') is not None]
             fast = [r for r in sold if (r.get('dom') or 0) <= 14]; slow = [r for r in sold if (r.get('dom') or 0) > 14]
@@ -280,18 +334,19 @@ def build(S, copy):
             for k, t, c in build_ready.ready_pages(S): P(k, t, c)
         else:
             d = json.load(open(os.path.join(T, 'static', p + '.json')))
-            P(d['kicker'], d['title'], d['content'], d.get('cls', ''))
+            extra = f'<div class="callout"><b>Your launch plan.</b> {E(S["launch_note"])}</div>' if (p == 'intelligent' and S.get('launch_note')) else ''
+            P(d['kicker'], d['title'], d['content'] + extra, d.get('cls', ''))
     return out
 
-def write(S, copy, od, pdfname):
+def write(S, od, pdfname, copy='one'):
     secs = build(S, copy)
     css = open(os.path.join(T, 'style.css')).read()
     tag = ' · Agent copy' if copy == 'agent' else ''
     title = f"{S['address']} · Listing Presentation"
     doc = f'''<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{E(title)}{tag}</title>
 <style>{css}</style></head><body><div class="bar"><div class="t"><b>{E(title)}{tag}</b><span>Prepared for {E(S['prepared_for'])} · Frank Lucido, REALTOR®</span></div>
-<button class="hb" onclick="shareIt()">Share</button><a class="hb" href="{pdfname}" download>PDF</a><a class="hb" href="tel:5864197607">Call Frank</a></div>
-<div class="help"><b>Share</b> sends this page by text or email · <b>PDF</b> downloads a print-ready copy (US Letter, print at actual size) · <b>Call Frank</b> dials 586-419-7607</div><div class="wrap" id="wrap">{"".join(secs)}</div><script>
+<button class="hb" onclick="shareIt()">Share</button><a class="hb" href="{pdfname}" target="_blank">PDF</a><a class="hb" href="tel:5864197607">Call Frank</a></div>
+<div class="help"><b>Share</b> sends this page by text or email · <b>PDF</b> opens a print-ready copy (US Letter, print at actual size) · <b>Call Frank</b> dials 586-419-7607</div><div class="wrap" id="wrap">{"".join(secs)}</div><script>
 function shareIt(){{var d={{title:{json.dumps(title)},text:{json.dumps('Listing presentation for ' + S['address'] + ' from Frank Lucido')},url:location.href}};
  if(navigator.share){{navigator.share(d).catch(function(){{}})}}else{{try{{navigator.clipboard.writeText(location.href);document.querySelector('.help').textContent='Link copied'}}catch(e){{prompt('Copy this link',location.href)}}}}}}
 function fit(){{var w=document.documentElement.clientWidth-16,pw=816,s=Math.min(1,w/pw),wr=document.getElementById('wrap');
@@ -303,7 +358,7 @@ window.addEventListener('resize',fit);fit();
     for f in os.listdir(os.path.join(T, 'img')): shutil.copy(os.path.join(T, 'img', f), os.path.join(od, 'img', f))
     if S.get('photo'): shutil.copy(S['photo'], os.path.join(od, 'img', 'home.jpg'))
     if S.get('map'): shutil.copy(S['map'], os.path.join(od, 'img', 'map.png'))
-    if copy == 'agent':  # Frank's copy: Home button back to his dashboard (never on client copies)
+    if copy == 'agent':  # old two-copy specs only
         doc = doc.replace('</body>', open(os.path.join(T, 'home_button.html')).read() + '</body>', 1)
     open(os.path.join(od, 'index.html'), 'w').write(doc)
     try:
@@ -321,6 +376,5 @@ if __name__ == '__main__':
     S = json.load(open(sys.argv[1])); od = sys.argv[2]
     S.setdefault('date', datetime.date.today().strftime('%B %-d, %Y'))
     base = re.sub(r'[^A-Za-z0-9]+', '-', S['address']).strip('-')
-    for copy in ('agent', 'client'):
-        n = write(json.loads(json.dumps(S)), copy, os.path.join(od, copy), f'{base}-Listing-Presentation{"-Agent" if copy=="agent" else ""}.pdf')
-        print(copy, n, 'pages ->', os.path.join(od, copy, 'index.html'))
+    n = write(json.loads(json.dumps(S)), od, f'{base}-Listing-Presentation.pdf')
+    print(n, 'pages ->', os.path.join(od, 'index.html'))

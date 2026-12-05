@@ -290,3 +290,7 @@ table.plan .pr { display:inline-block; padding:1px 7px; border-radius:9px; font-
 .pr.must { background:#fde3e3; color:#a3122a; } .pr.should { background:#fff2cc; color:#7a5a00; } .pr.nice { background:#e3f1e6; color:#1E7A3C; }
 table.plan tr.blank td { height:.36in; }
 table.plan small { display:block; color:var(--muted); font-size:7.8pt; }
+
+/* at-a-glance highlights (Dec 4, 2026) */
+ul.hl { margin:14px 0 0; padding-left:18px; font-size:10pt; line-height:1.5; color:#24324a; }
+ul.hl li { margin:2px 0; }
