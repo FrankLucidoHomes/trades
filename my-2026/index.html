@@ -22,7 +22,6 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
 body{background:radial-gradient(ellipse at 50% 35%,#16407a,var(--night) 72%) fixed;color:#fff;font:16px/1.5 Poppins,Arial,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-@media (prefers-reduced-motion:reduce){.drift{display:none}}
 </style></head><body>
 
 <style>
@@ -109,6 +108,7 @@ body{background:radial-gradient(ellipse at 50% 35%,#16407a,var(--night) 72%) fix
 </div>
 <div id="jump"></div>
 <button class="skip" id="skip" type="button">Skip to the end</button>
+<button id="start" type="button" hidden style="position:fixed;left:50%;top:55%;transform:translate(-50%,-50%);z-index:7;min-height:64px;padding:0 30px;border:0;border-radius:16px;background:#fff;color:#12305a;font:800 20px Poppins,Arial,sans-serif;box-shadow:0 0 40px rgba(255,255,255,.6);cursor:pointer">&#9654; Play my 2026</button>
 
 <script>
 {
@@ -153,16 +153,16 @@ function pct(s){if(!s[3])return '<span class="chip">Closed Dec. 4</span>';const 
   return '<span class="chip'+(r>=99.95?' g':'')+'">'+(r>=100.05?'+'+(r-100).toFixed(1)+'% over list':r>=99.95?'Sold at list price':r.toFixed(1)+'% of list')+'</span>'}
 function card(s){return '<div class="sale"><div><div class="a">'+esc(s[0])+'</div><div class="c">'+esc(s[1])+' · '+(s[2]==='Listing'?'My listing':'My buyer')+'</div></div><div class="p">'+money(s[4])+'</div>'+
   '<div class="m">'+(s[3]?'<span>List '+money(s[3])+'</span>':'')+(s[5]!=null?'<span>'+s[5]+(s[5]===1?' day':' days')+' on market</span>':'')+pct(s)+'</div></div>'}
-let qi=0,qt=0,qrun=0;function reviews(){clearInterval(qt);const box=$('drift'),me=++qrun;box.innerHTML='';if(reduce)return;
+let qi=0,qt=0,qrun=0;function reviews(){clearInterval(qt);const box=$('drift'),me=++qrun;box.innerHTML='';
   const one=()=>{if(me!==qrun)return;const r=REVIEWS[qi++%REVIEWS.length],el=document.createElement('div');el.className='q';el.innerHTML='"'+esc(r[0])+'" <b>'+esc(r[1])+'</b>';
     box.appendChild(el);const px=el.offsetWidth+box.offsetWidth;el.style.animationDuration=(px/150).toFixed(1)+'s';el.addEventListener('animationend',()=>{el.remove();one()})};
   one()}
 function finale(){run++;clearInterval(qt);$('intro').classList.add('gone');$('board').classList.add('on');$('list').innerHTML=SALES.slice().reverse().map(card).join('');
   const tot=SALES.reduce((a,s)=>a+s[4],0);$('total').textContent=money(tot);$('count').textContent=SALES.length+' homes';$('ftot').innerHTML=money(tot)+'<br><small style="font-size:.55em;color:var(--ice)">'+SALES.length+' homes</small>';
   $('fin').classList.add('on');$('skip').hidden=true;$('fin').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});qrun++;$('drift').innerHTML=''}
-async function play(){const id=++run;size();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);parts=[];
+async function play(force){$('start').hidden=true;const id=++run;size();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);parts=[];
   $('intro').classList.remove('gone');$('board').classList.remove('on');$('fin').classList.remove('on');$('list').innerHTML='';$('total').textContent='$0';$('count').textContent='0 homes';$('skip').hidden=false;scrollTo(0,0);
-  if(reduce){finale();return}
+  if(reduce&&force!==true){$('skip').hidden=true;$('start').hidden=false;return}
   burst(W/2,H*.3,'#ffffff',90);await wait(2600);if(id!==run)return;
   $('intro').classList.add('gone');$('board').classList.add('on');reviews();await wait(500);
   let tot=0;const J=$('jump');
@@ -174,7 +174,7 @@ async function play(){const id=++run;size();cancelAnimationFrame(raf);raf=reques
     const c=$('list').firstElementChild.getBoundingClientRect(),g=s[3]&&s[4]>=s[3]||(s[2]==='Buyer'&&s[4]<s[3]);burst(c.right-30,c.top+20,g?'#21e06a':'#ffffff',14);
     await wait(i<3?1500:1050)}
   await wait(900);if(id!==run)return;finale();burst(W/2,H*.35,'#ffffff',120)}
-$('skip').addEventListener('click',finale);$('again').addEventListener('click',play);
+$('skip').addEventListener('click',finale);$('again').addEventListener('click',()=>play(true));$('start').addEventListener('click',()=>play(true));
 $('share').addEventListener('click',async()=>{const url='https://franklucidohomes.github.io/trades/my-2026/',b=$('share');
   try{if(navigator.share){await navigator.share({title:'Meet Sebastian "Frank" Lucido',text:'25 homes and $14,966,400 in 2026.',url});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(url);b.textContent='Link copied ✓'}catch(e){b.textContent=url}});
