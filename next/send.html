@@ -24,6 +24,7 @@ body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sa
 <p class="s" id="note">Messages opens with this filled in. You hit send there.</p>
 </div>
 <script>
+window.addEventListener("hashchange",function(){location.reload()});
 (function(){
 function dec(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var bin=atob(s),a=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new TextDecoder().decode(a)}
 var raw=(location.hash||'').slice(1)||(new URLSearchParams(location.search).get('d')||''),p=null;
