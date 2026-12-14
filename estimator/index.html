@@ -154,6 +154,7 @@ details.more .field{margin-top:12px}
 .pdfgo{display:flex;flex-direction:column;gap:8px}
 .sharerow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .sharerow .btn{width:100%}
+.pdftax{color:var(--ink);font-size:13px;display:flex;align-items:center;gap:8px;margin-top:8px}
 .pdfgo .btn{font-size:17px;padding:14px 18px;width:100%}
 .pdfgo .pdfopt{color:var(--ink);font-size:14px;display:flex;align-items:center;gap:8px}
 .bandmore{border-top:0;padding-top:4px;flex:1 1 100%;order:3}
@@ -295,7 +296,6 @@ textarea#fallback{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospa
       <details class="bandmore">
         <summary>More: share, save, copy</summary>
         <div class="row reachbtns" id="bandMoreRow"><a href="mailto:frankjr@fjlucido.com?subject=Buyer%20Cost%20Estimator&amp;body=Hi%20Frank%2C%0A%0A">Email Frank</a><a class="save" href="frank-lucido.vcf" download="Frank Lucido.vcf">Save Frank to my contacts</a>
-          <button class="btn ghost" type="button" id="shareBtn">Share</button>
           <button class="btn ghost" type="button" id="homeBtn" aria-expanded="false" aria-controls="homePanel">Add to my home screen</button>
           <button class="btn ghost" id="copyBtn" type="button">Copy summary</button>
         </div>
@@ -430,11 +430,6 @@ textarea#fallback{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospa
       </div>
       </details>
 
-      <div class="pdfgo">
-        <button class="btn" type="button" id="pdfGo">Done? Get my PDF</button>
-        <button class="btn ghost shareNums" type="button">Share these numbers</button>
-        <label class="pdfopt"><input type="checkbox" id="pdfTax"> Include property tax details</label>
-      </div>
     </form>
 
     <!-- RESULTS -->
@@ -454,6 +449,7 @@ textarea#fallback{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospa
           <div class="fig" id="cTotal">$0</div>
           <div class="lines" id="cLines"></div>
           <div class="sharerow"><button class="btn" id="pdfBtn" type="button">Get my PDF</button><button class="btn ghost shareNums" type="button">Share these numbers</button></div>
+          <label class="pdfopt pdftax"><input type="checkbox" id="pdfTax"> Include property tax details in the PDF</label>
         </div>
       </section>
 
@@ -1211,7 +1207,6 @@ $("income").addEventListener("blur",render);
 $("debts").addEventListener("input",e=>{state.debts=num(e.target.value);render();refreshReachSafe();});
 $("debts").addEventListener("blur",render);
 function refreshReachSafe(){try{refreshReach();}catch(e){}}
-$("pdfGo").addEventListener("click",()=>$("pdfBtn").click());
 $("pinPdf").addEventListener("click",()=>$("pdfBtn").click());
 $("emdMain").addEventListener("input",e=>{const v=e.target.value.trim(); if(v===""){state.pp.emdMode="pct";state.pp.emdAmt=null;} else {state.pp.emdMode="amt";state.pp.emdAmt=num(v);} render();});
 $("emdMain").addEventListener("blur",render);
@@ -1338,14 +1333,13 @@ function applyScenario(){
 async function shareNumbers(btn){
   const q=scenarioParams(), has=[...q.keys()].length>0, r=calc();
   const url=SHARE_URL+(has?"#"+q.toString():"");
-  const who=$("propAddr").value.trim()||fmt(r.s.price)+" home in "+r.city.n;
+  const who=$("propAddr").value.trim()||"a "+fmt(r.s.price)+" home in "+r.city.n;
   const text= has ? `Here are the numbers for ${who} from Frank Lucido's Buyer Cost Estimator: about ${fmt(r.total)} a month and ${fmt(r.bring)} cash to close. Tap to see the details or try your own numbers:` : SHARE_TEXT;
   try{ if(navigator.share){ await navigator.share({title:"Lucido Sales Buyer Cost Estimator",text,url}); return; } }
   catch(e){ if(e&&e.name==="AbortError") return; }
   try{ await navigator.clipboard.writeText(text+" "+url); flash(btn,"Link copied ✓"); pdfStatus("<span>Link copied with your numbers. Paste it into a text or email.</span>"); }
   catch(_){ pdfStatus(`<span>Copy this link and send it by text or email: <b style="user-select:all;overflow-wrap:anywhere">${esc(url)}</b></span>`); }
 }
-$("shareBtn").addEventListener("click",()=>shareNumbers($("shareBtn")));
 document.querySelectorAll(".shareNums").forEach(b=>b.addEventListener("click",()=>shareNumbers(b)));
 
 /* ---------- Save to home screen ---------- */
