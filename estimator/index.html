@@ -139,6 +139,8 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .taxsteps .st .n{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
 .taxsteps .st.hl{border:2px solid var(--brass);background:var(--brass-soft)}
 .taxsteps .st.hl .n{color:var(--brass)}
+.myears{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin:2px 0 8px;font-variant-numeric:tabular-nums}
+.myears b{color:var(--brass)}
 .emdcash{margin-top:8px;border:2px solid var(--brass);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;background:var(--brass-soft)}
 .emdcash .k{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
 .emdcash .v{font-size:26px;font-weight:800;color:var(--brass);font-variant-numeric:tabular-nums}
@@ -336,6 +338,13 @@ textarea#fallback{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospa
           <button type="button" id="rateUp" aria-label="Raise rate by one-eighth">+</button>
         </div>
         <div class="hint" id="rateHint"></div>
+        <span class="label" style="margin-top:10px">Seller-paid rate buydown</span>
+        <div class="seg" role="group" aria-label="Rate buydown" id="bdSeg">
+          <button type="button" data-bd="none" aria-pressed="true">None</button>
+          <button type="button" data-bd="10" aria-pressed="false">1-0 buydown</button>
+          <button type="button" data-bd="21" aria-pressed="false">2-1 buydown</button>
+        </div>
+        <div class="hint" id="bdHint"></div>
       </div>
 
       <div class="field">
@@ -385,6 +394,7 @@ textarea#fallback{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospa
         <div>
           <span class="label">Expected monthly payment</span>
           <div class="fig" id="mTotal">$0</div>
+          <div class="myears" id="mYears"></div>
           <div class="bar" id="mBar"></div>
           <div class="lines" id="mLines"></div>
           <div class="compare" id="pmiCompare"></div>
@@ -395,6 +405,32 @@ textarea#fallback{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospa
           <div class="fig" id="cTotal">$0</div>
           <div class="lines" id="cLines"></div>
         </div>
+      </section>
+
+      <section class="panel" id="yearPanel">
+        <div class="sechead"><h2>Your payment over time</h2><span class="hint" id="yearHint"></span></div>
+        <div class="taxsteps" id="yearSteps"></div>
+        <div class="taxsteps" style="margin-top:12px">
+          <div class="st hl" style="grid-column:1/-1">
+            <span class="hint">First-year total cost</span>
+            <div class="n" id="fyTotal">$0</div>
+            <span class="hint" id="fySub"></span>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap">
+              <label class="hint" for="reservePct">Repairs &amp; upkeep reserve (% of price per year)</label>
+              <input type="number" id="reservePct" step="0.5" min="0" max="5" value="1" style="width:90px">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="affordPanel">
+        <div class="sechead"><h2>What can I afford?</h2><span class="hint">Optional. Your numbers stay on your device unless you send them to Frank.</span></div>
+        <div class="two" style="margin-top:8px">
+          <div class="field"><label class="hint" for="income">Household income per year (before taxes)</label><input type="text" id="income" inputmode="numeric" placeholder="e.g. $150,000"></div>
+          <div class="field"><label class="hint" for="debts">Monthly debt payments (car, student loans, cards)</label><input type="text" id="debts" inputmode="numeric" placeholder="e.g. $600"></div>
+        </div>
+        <div class="taxsteps" id="affordOut" style="margin-top:10px"></div>
+        <div class="hint" id="affordNote" style="margin-top:8px"></div>
       </section>
 
       <section class="panel" id="taxPanel">
@@ -642,7 +678,8 @@ const defaultClose=(()=>{const d=new Date();d.setDate(d.getDate()+30);return iso
 const state = {
   price:450000, downPct:20, loan:"conv", term:30, rate:RATES.r30, cityId:5, pre:true,
   insOverride:null, hoa:0, credit:1.25, flood:0, closeDate:defaultClose, sumBill:null, winBill:null,
-  cc:Object.fromEntries(DEFAULT_CC.map(x=>[x.k,x.v])), pp:{...DEFAULT_PP}, comm:{list:3, buyer:3}
+  cc:Object.fromEntries(DEFAULT_CC.map(x=>[x.k,x.v])), pp:{...DEFAULT_PP}, comm:{list:3, buyer:3},
+  buydown:"none", income:null, debts:0, reservePct:1
 };
 const INITIAL = JSON.parse(JSON.stringify(state));
 
@@ -661,7 +698,44 @@ function pmiRate(ltv, mult){
 }
 function minDown(loan){return loan==="cash"?100:loan==="fha"?3.5:loan==="va"?0:3;}
 const CASH_ZERO=["orig","points","appr","credit","flood","titleL","survey"]; // lender-only costs a cash buyer doesn't pay
-function loanDesc(r){const s=r.s; return s.loan==="cash" ? `Cash purchase (no mortgage) · ${fmt(s.price)}` : `${({conv:"Conventional",fha:"FHA",va:"VA"})[s.loan]} ${s.term}-yr at ${s.rate}% · ${+s.downPct.toFixed(2)}% down (${fmt(r.down)})`;}
+/* Seller concession limit, % of price */
+function concLimit(s){ if(s.loan==="cash") return null; if(s.loan==="fha") return 6; if(s.loan==="va") return 4;
+  if(!s.pre) return 2; return s.downPct<10?3:s.downPct<25?6:9; }
+/* Year-by-year payment: buydown rates + Michigan tax reset after a sale */
+function yearPlan(r){
+  const s=r.s, cash=r.cash;
+  const bd = cash ? "none" : s.buydown;
+  const cuts = bd==="21" ? [2,1,0] : bd==="10" ? [1,0,0] : [0,0,0];
+  const sellerBills = (s.sumBill!=null && s.winBill!=null) ? (s.sumBill+s.winBill) : null;
+  const tax1 = sellerBills!=null ? sellerBills/12 : r.tax;
+  const rows = cuts.map((c,i)=>{
+    const rate=Math.max(0,s.rate-c);
+    const pi = cash?0:pmt(r.loan,rate,s.term);
+    const tax = i===0 ? tax1 : r.tax;
+    return {label:i===0?"Year 1":i===1?"Year 2":"Year 3 on", rate, pi, tax, total:pi+tax+r.ins+r.mi+r.hoa};
+  });
+  let bdCost=0;
+  if(!cash){ for(let m=0;m<24;m++){ const c=m<12?cuts[0]:cuts[1]; if(c>0) bdCost+=r.pi-pmt(r.loan,s.rate-c,s.term); } }
+  const reserve = s.price*(s.reservePct||0)/100;
+  const firstYear = r.funds + rows[0].total*12 + reserve;
+  return {rows, bd, bdCost, sellerBills, tax1, reserve, firstYear, knowsYear1: sellerBills!=null};
+}
+/* Max price for a target monthly payment, keeping every other input the same */
+function priceFor(target){
+  if(!(target>0)) return 0;
+  let lo=0, hi=10000000;
+  for(let i=0;i<40;i++){ const mid=(lo+hi)/2; const t=calc({price:mid}).total; if(t>target) hi=mid; else lo=mid; }
+  return Math.floor(lo/1000)*1000;
+}
+function affordability(r){
+  const s=r.s; if(!(s.income>0)) return null;
+  const mi=s.income/12, debts=s.debts||0;
+  const comfy=Math.max(0,Math.min(mi*0.28, mi*0.36-debts));
+  const stretch=Math.max(0,mi*0.45-debts);
+  return {mi, debts, comfy, stretch, comfyPrice:priceFor(comfy), stretchPrice:priceFor(stretch),
+    front:r.total/mi*100, back:(r.total+debts)/mi*100};
+}
+function loanDesc(r){const s=r.s; return s.loan==="cash" ? `Cash purchase (no mortgage) · ${fmt(s.price)}` : `${({conv:"Conventional",fha:"FHA",va:"VA"})[s.loan]} ${s.term}-yr at ${s.rate}% · ${+s.downPct.toFixed(2)}% down (${fmt(r.down)})${s.buydown!=="none"?` · ${s.buydown==="21"?"2-1":"1-0"} seller-paid buydown`:""}`;}
 
 /* Core calculation for a scenario */
 function calc(o){
@@ -888,6 +962,10 @@ function render(){
 
   // monthly
   $("mTotal").innerHTML=`${fmt(r.total)} <small>/ month</small>`;
+  {const Yh=yearPlan(r); const y1=Yh.rows[0].total;
+   $("mYears").innerHTML = Math.abs(y1-r.total)>=1
+     ? `<span>Year 1: <b>${fmt(y1)}</b>/mo</span><span>After taxes reset${Yh.bd!=="none"?" &amp; buydown ends":""}: <b>${fmt(r.total)}</b>/mo</span>`
+     : `<span class="hint">${Yh.knowsYear1?"Year 1 and later payments are about the same.":"Add the seller's tax bills to see your lower Year 1 payment."}</span>`;}
   const segs=[["Principal & interest",r.pi,"var(--seg-pi)"],["Property taxes",r.tax,"var(--seg-tax)"],[r.floodYr?"Insurance (home + flood)":"Homeowners insurance",r.ins,"var(--seg-ins)"],[r.miLabel,r.mi,"var(--seg-pmi)"],["HOA",r.hoa,"var(--seg-hoa)"]];
   $("mBar").innerHTML=segs.filter(x=>x[1]>0).map(x=>`<span style="width:${x[1]/r.total*100}%;background:${x[2]}" title="${x[0]}"></span>`).join("");
   $("mLines").innerHTML=segs.filter(x=>x[1]>0||(x[0]==="Principal & interest"&&!r.cash)).map(x=>lineHTML(x[0],fmt(x[1]),x[2])).join("")
@@ -920,6 +998,36 @@ function render(){
   if(r.cash) fl.push(`<span class="pill good">Cash purchase</span>`);
   if(!r.cash && rateAgeDays()>14) fl.push(`<span class="pill warn">Market rate last updated ${rateAsOfTxt()}; check today's rate with your lender</span>`);
   $("flags").innerHTML=fl.join("");
+
+  // payment over time
+  const Y=yearPlan(r);
+  document.querySelectorAll("#bdSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.bd===s.buydown));
+  const lim=concLimit(s), concPct=s.price?(s.pp.sellerCredit+Y.bdCost)/s.price*100:0;
+  $("bdHint").textContent = Y.bd==="none" ? "A buydown lowers the rate for the first year or two. The seller usually pays for it as a concession; lenders still qualify the buyer at the full rate."
+    : `Buydown cost about ${fmt(Y.bdCost)}, usually paid by the seller. Year 1 at ${Y.rows[0].rate.toFixed(3)}%${Y.bd==="21"?`, Year 2 at ${Y.rows[1].rate.toFixed(3)}%`:""}, then ${s.rate}% for the rest of the loan.`;
+  $("yearHint").textContent = Y.knowsYear1 ? "Year 1 uses the seller's current tax bills; taxes reset the year after you buy." : "Enter the seller's tax bills (left) to see your lower Year 1 taxes.";
+  $("yearSteps").innerHTML = Y.rows.map((x,i)=>{
+    const sub=[r.cash?"":`${x.rate.toFixed(3)}% rate`, i===0?(Y.knowsYear1?"seller's taxes":"taxes after reset (est.)"):"taxes after reset"].filter(Boolean).join(" · ");
+    return `<div class="st${i===2?" hl":""}"><span class="hint">${x.label}</span><div class="n">${fmt(x.total)}<small style="font-size:13px;font-weight:600"> /mo</small></div><span class="hint">${sub} · taxes ${fmt(x.tax)}/mo</span></div>`;}).join("");
+  const reserveEl=$("reservePct"); if(act!==reserveEl) reserveEl.value=s.reservePct;
+  $("fyTotal").textContent=fmt(Y.firstYear);
+  $("fySub").textContent=`Money at closing incl. EMD ${fmt(r.funds)} + 12 months of Year 1 payments ${fmt(Y.rows[0].total*12)} + repairs & upkeep ${fmt(Y.reserve)}`;
+
+  // affordability
+  if(act!==$("income")) $("income").value = s.income>0?fmt(s.income):"";
+  if(act!==$("debts")) $("debts").value = s.debts>0?fmt(s.debts):"";
+  const A=affordability(r);
+  if(!A){ $("affordOut").innerHTML=""; $("affordNote").textContent = r.cash ? "Paying cash: no loan to qualify for. Enter income anyway to see how the monthly costs fit." : "Type your household income to see a comfortable price range and the most lenders usually allow, using this loan, rate, down payment and city."; }
+  else {
+    const boxes = r.cash ? [] : [
+      ["Comfortable price",fmt(A.comfyPrice),`payment up to ${fmt(A.comfy)}/mo`],
+      ["Most lenders allow",fmt(A.stretchPrice),`payment up to ${fmt(A.stretch)}/mo`]];
+    boxes.push(["This home",`${A.front.toFixed(0)}% of income`,`${A.back.toFixed(0)}% with your other debts`,1]);
+    $("affordOut").innerHTML=boxes.map(x=>`<div class="st${x[3]?" hl":""}"><span class="hint">${x[0]}</span><div class="n">${x[1]}</div><span class="hint">${x[2]}</span></div>`).join("");
+    $("affordNote").textContent = r.cash ? "Housing costs as a share of income." : `Comfortable = housing up to 28% of gross monthly income and all debts up to 36%. "Most lenders allow" = all debts up to about 45%. Your lender's approval is final; credit, savings and loan type can move these numbers.`;
+  }
+  // concession warning goes with the flags below
+  if(lim!=null && concPct>lim) $("flags").insertAdjacentHTML("beforeend",`<span class="pill warn">Seller credit + buydown = ${concPct.toFixed(1)}% of price; this loan allows about ${lim}%</span>`);
 
   // property tax explainer
   $("taxCity").textContent=`${cityLabel(r.city)} · ${s.pre?"primary home (homestead)":"investment / 2nd home"}`;
@@ -1030,6 +1138,13 @@ cd.addEventListener("click",()=>{try{cd.showPicker&&cd.showPicker();}catch(e){}}
   $(id).addEventListener("input",e=>{const v=e.target.value.trim();state[id]=v===""?null:num(v);render();});
   $(id).addEventListener("blur",render);
 });
+document.querySelectorAll("#bdSeg button").forEach(b=>b.addEventListener("click",()=>{state.buydown=b.dataset.bd;render();}));
+$("reservePct").addEventListener("input",e=>{state.reservePct=num(e.target.value);render();});
+$("income").addEventListener("input",e=>{const v=e.target.value.trim();state.income=v===""?null:num(v);render();refreshReachSafe();});
+$("income").addEventListener("blur",render);
+$("debts").addEventListener("input",e=>{state.debts=num(e.target.value);render();refreshReachSafe();});
+$("debts").addEventListener("blur",render);
+function refreshReachSafe(){try{refreshReach();}catch(e){}}
 $("emdMain").addEventListener("input",e=>{const v=e.target.value.trim(); if(v===""){state.pp.emdMode="pct";state.pp.emdAmt=null;} else {state.pp.emdMode="amt";state.pp.emdAmt=num(v);} render();});
 $("emdMain").addEventListener("blur",render);
 $("inputs").addEventListener("submit",e=>e.preventDefault());
@@ -1078,6 +1193,7 @@ pa?`Property: ${pa}`:null,
 loanDesc(r),
 ``,
 `Expected monthly payment: ${fmt(r.total)}`,
+(()=>{const Y=yearPlan(r);return Math.abs(Y.rows[0].total-r.total)>=1?`  Year 1: ${fmt(Y.rows[0].total)}/mo${Y.bd==="21"?` · Year 2: ${fmt(Y.rows[1].total)}/mo`:""} · after taxes reset: ${fmt(r.total)}/mo`:null;})(),
 r.cash?null:`  Principal & interest: ${fmt(r.pi)}`,
 `  Property taxes: ${fmt(r.tax)} (${r.mills.toFixed(2)} mills, ${s.pre?"homestead":"non-homestead"})`,
 `  Homeowners insurance: ${fmt(r.ins)}`,
@@ -1085,6 +1201,7 @@ r.mi?`  ${r.miLabel}: ${fmt(r.mi)}  (without it: ${fmt(r.total-r.mi)})`:null,
 s.hoa?`  HOA: ${fmt(s.hoa)}`:null,
 ``,
 `Cash to close: ${fmt(r.bring)}`,
+`First-year total cost: ${fmt(yearPlan(r).firstYear)} (closing money + 12 months of payments + ${+(s.reservePct||0)}% repair reserve)`,
 `  ${r.cash?"Purchase price":"Down payment"} ${fmt(r.down)} + closing costs ${fmt(r.ccTotal)} + ${r.cash?"prepaid insurance":"prepaids/escrow"} ${fmt(r.ppTotal)}${r.proTotal?` + tax reimbursement to seller ${fmt(r.proTotal)}`:""}${s.pp.sellerCredit?` − seller credit ${fmt(s.pp.sellerCredit)}`:""} − earnest money ${fmt(r.emd)}`,
 ``,
 `Estimates only; your lender's Loan Estimate is final.`,
@@ -1162,7 +1279,8 @@ function requestText(short){
   const scen=[prop&&`Property: ${prop}`,`${r.city.n} (${r.city.s} schools) · ${fmt(s.price)}`,
     loanDesc(r),
     `Expected monthly payment: ${fmt(r.total)}${r.mi?` (${fmt(r.total-r.mi)} without ${s.loan==="fha"?"MIP":"PMI"})`:""}`,
-    `Est. cash to close: ${fmt(r.bring)}`].filter(Boolean);
+    `Est. cash to close: ${fmt(r.bring)}`,
+    ...(()=>{const A=affordability(r); return A?[`Household income: ${fmt(s.income)}/yr · Monthly debts: ${fmt(A.debts)}`, r.cash?null:`Comfortable price: ${fmt(A.comfyPrice)} · Most lenders allow: ${fmt(A.stretchPrice)}`]:[];})()].filter(Boolean);
   const msg=v("rMsg");
   return (short?"Hi Frank, please reach out to me.":"Hi Frank,\n\nI used your Buyer Cost Estimator and would like you to reach out.")+"\n\n"+who.join("\n")+(msg?`\n\n${msg}`:"")+"\n\nWhat I looked at:\n"+scen.join("\n");
 }
@@ -1173,7 +1291,8 @@ function leadDetails(){
     $("rConsent").checked?`OK to call or text`:`Email only, please`, v("rMsg")&&`Message: ${v("rMsg")}`,
     ` `, `Estimator scenario:`, `${r.city.n} (${r.city.s} schools) · ${fmt(s.price)} · ${s.pre?"primary home":"investment/2nd home"}`,
     loanDesc(r),
-    `Expected monthly ${fmt(r.total)}${r.mi?` (${fmt(r.total-r.mi)} without ${s.loan==="fha"?"MIP":"PMI"})`:""} · Est. cash to close ${fmt(r.bring)}`
+    `Expected monthly ${fmt(r.total)}${r.mi?` (${fmt(r.total-r.mi)} without ${s.loan==="fha"?"MIP":"PMI"})`:""} · Est. cash to close ${fmt(r.bring)}`,
+    ...(()=>{const A=affordability(r); return A?[`Income ${fmt(s.income)}/yr · debts ${fmt(A.debts)}/mo${r.cash?"":` · comfortable ${fmt(A.comfyPrice)} · max ${fmt(A.stretchPrice)}`}`]:[];})()
   ].filter(Boolean).join("\n").replace(/^ $/m,"").slice(0,3500);
 }
 function refreshReach(){
@@ -1301,13 +1420,26 @@ async function buildPDF(){
   const ppItems=r.pp.concat(r.pro);
   const e2=list(M+colW+24,"Prepaids, escrow & prorations",ppItems,"Total",r.ppTotal+r.proTotal);
   y=Math.max(e1,e2)+14;
-
   const newPage=()=>{doc.addPage();
     txt("Frank Lucido, REALTOR® · Sine & Monaghan LLC",M,40,{sz:9,b:1,c:NAVY});
     txt(`${CONTACT.phone} · ${CONTACT.email}`,W-M,40,{sz:9,b:1,c:NAVY,a:"right"});
     doc.setDrawColor(...LINE);doc.setLineWidth(.8);doc.line(M,48,W-M,48);
     txt([cn?`Prepared for ${cn}`:null,pa||null,`${r.city.n} · ${pm(s.price)}`].filter(Boolean).join("   ·   "),M,68,{sz:10,b:1});
     y=96;};
+  // payment over time
+  {const Y=yearPlan(r);
+   if(y+92>792-110){newPage();}
+   y+=10; txt("Your payment over time",M,y,{sz:12,b:1,c:NAVY});
+   const cw=(W-2*M-24)/4;
+   const cells=Y.rows.map(x=>({h:x.label,v:pm(x.total)+" /mo",sub:(r.cash?"":`${x.rate.toFixed(3)}% · `)+`taxes ${pm(x.tax)}`}))
+     .concat([{h:"First-year total cost",v:pm(Y.firstYear),sub:`incl. ${+(s.reservePct||0)}% repair reserve`}]);
+   cells.forEach((c,i)=>{const x=M+i*(cw+8); doc.setDrawColor(...LINE);doc.setFillColor(...(i===3?SOFT:[255,255,255]));doc.roundedRect(x,y+8,cw,52,6,6,"FD");
+     txt(c.h,x+8,y+22,{sz:8,b:1,c:MUTED}); txt(c.v,x+8,y+40,{sz:12,b:1,c:i===3?BLUE:NAVY}); txt(c.sub,x+8,y+53,{sz:7.5,c:MUTED});});
+   y+=74;
+   if(!Y.knowsYear1){txt("Year 1 uses taxes after the reset until the seller's actual tax bills are entered.",M,y,{sz:8,c:MUTED});y+=14;}
+   if(Y.bd!=="none"){txt(`${Y.bd==="21"?"2-1":"1-0"} buydown: about ${pm(Y.bdCost)}, usually paid by the seller as a concession.`,M,y,{sz:8.5});y+=14;}
+   y+=10;
+  }
   // optional property tax totals
   if($("pdfTax").checked){
     if(y+120>792-110){newPage();}
