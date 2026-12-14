@@ -334,7 +334,7 @@ textarea#fallback{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospa
       </div>
 
       <div class="field">
-        <span class="label">Insurance, HOA, credit</span>
+        <span class="label" id="insLabel">Insurance, HOA, credit</span>
         <div class="two">
           <div class="field"><label class="hint" for="ins">Homeowners ins. / yr</label><input type="text" id="ins" inputmode="numeric"></div>
           <div class="field"><label class="hint" for="hoa">HOA / month</label><input type="text" id="hoa" inputmode="numeric" value="$0"></div>
@@ -348,7 +348,7 @@ textarea#fallback{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospa
             <option value="3">620–659</option>
           </select>
         </div>
-        <div class="field"><label class="hint" for="flood">Flood insurance / yr (lakefront, canal homes)</label><input type="text" id="flood" inputmode="numeric" value="$0"></div>
+        <div class="field" id="floodField"><label class="hint" for="flood">Flood insurance / yr (lakefront, canal homes)</label><input type="text" id="flood" inputmode="numeric" value="$0"></div>
         <div class="hint" id="insHint">Insurance auto-estimates at 0.45% of price until you type your own figure.</div>
       </div>
 
@@ -618,7 +618,7 @@ const DEFAULT_CC = [
   {k:"extraInsp", n:"Other inspections (sewer scope, radon)", v:0},
   {k:"survey", n:"Mortgage survey / inspection", v:0},
   {k:"buyerAgent", n:"Buyer agent pay not covered by seller (% of price)", v:0, pctPrice:true},
-  {k:"brokerFee", n:"Brokerage transaction fee", v:0},
+  {k:"brokerFee", n:"Sine & Monaghan brokerage fee", v:245},
   {k:"warranty", n:"Home warranty (if buyer pays)", v:0},
   {k:"hoaXfer", n:"HOA / condo transfer & capital fee", v:0}
 ];
@@ -688,7 +688,7 @@ function calc(o){
   const ccItems = DEFAULT_CC.map(d=>{
     let v=s.cc[d.k], n=d.n;
     if(cash && CASH_ZERO.includes(d.k)) return {n, v:0};
-    if(cash && d.k==="record") return {n:"Recording fee (deed only)", v:30};
+    if(cash && d.k==="record") return {n:"Recording fee (deed only)", v:(s.cc.record===60?30:(s.cc.record||0))};
     if(d.pct){ v = loan*(v||0)/100; n=`Discount points (${s.cc[d.k]||0}%)`; }
     if(d.pctPrice){ v = price*(v||0)/100; n=`Buyer agent pay not covered by seller (${s.cc[d.k]||0}%)`; }
     if(d.auto==="title" && v==null) v = Math.round((250+loan*0.0015)/5)*5;
@@ -837,7 +837,14 @@ function render(){
   // clamp
   if(state.loan!=="cash") state.downPct=Math.max(minDown(state.loan),Math.min(100,state.downPct));
   const r=calc();
-  ["downField","rateField","creditField","downPanel","ratePanel"].forEach(id=>{const el=$(id); if(el) el.style.display=r.cash?"none":"";});
+  ["downField","rateField","creditField","downPanel","ratePanel","loanLimits"].forEach(id=>{const el=$(id); if(el) el.style.display=r.cash?"none":"";});
+  $("insLabel").textContent = r.cash ? "Insurance & HOA" : "Insurance, HOA, credit";
+  // closing-cost and prepaid rows a cash buyer never pays
+  CASH_ZERO.forEach(k=>{const el=$("cc_"+k); const row=el&&el.closest(".line"); if(row) row.style.display=r.cash?"none":"";});
+  ["pp_days","pp_cush"].forEach(id=>{const row=$(id)&&$(id).closest(".line"); if(row) row.style.display=r.cash?"none":"";});
+  {const rl=$("cc_record")&&$("cc_record").closest(".line").querySelector(".k"); if(rl) rl.textContent=r.cash?"Recording fee (deed only)":"Recording fees (deed + mortgage)";}
+  if(r.cash && !$("rPre").value) $("rPre").value="Paying cash";
+  if(!r.cash && $("rPre").value==="Paying cash") $("rPre").value="";
   const {s}=r;
 
   // inputs sync (skip focused)
