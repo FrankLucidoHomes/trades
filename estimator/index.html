@@ -1600,7 +1600,27 @@ async function buildPDF(){
 
 function pdfStatus(html,err){const el=$("pdfStatus");el.innerHTML=html;el.classList.toggle("err",!!err);el.hidden=false;}
 let lastPdf=null;
+/* Phones: hand the PDF file itself to the share sheet (no temporary "blob:" link) */
+function pdfFile(){ try{ return new File([lastPdf.blob], lastPdf.filename, {type:"application/pdf"}); }catch(e){ return null; } }
+function canSharePdf(){ const f=pdfFile(); try{ return !!(f && navigator.canShare && navigator.canShare({files:[f]})); }catch(e){ return false; } }
+async function sharePdf(){
+  const f=pdfFile(); const who=$("clientName").value.trim();
+  await navigator.share({files:[f], title:lastPdf.filename.replace(/\.pdf$/i,""), text:`Payment estimate${who?" for "+who:""} from Frank Lucido, REALTOR® · 586-419-7607`});
+}
+function pdfSendButtons(note){
+  pdfStatus(`<span>${note||`<b>${esc(lastPdf.filename)}</b> is ready.`}</span><button class="btn" type="button" id="sendPdfNow">Text or email this PDF</button><button class="btn ghost" type="button" id="savePdfNow">Save a copy</button>`);
+  $("sendPdfNow").addEventListener("click",async()=>{ try{ await sharePdf(); }catch(e){ if(!e||e.name!=="AbortError") pdfStatus("Your phone wouldn't open the share menu. Tap Save a copy, then share it from Files.",true); } });
+  $("savePdfNow").addEventListener("click",()=>offerSave());
+}
 async function offerDownload(){
+  if(!lastPdf) return;
+  if(canSharePdf() && /iPhone|iPad|iPod|Android/i.test(navigator.userAgent||"")){
+    try{ await sharePdf(); pdfSendButtons(); return; }
+    catch(e){ pdfSendButtons(e&&e.name==="AbortError"?null:`<b>${esc(lastPdf.filename)}</b> is ready. Tap below to send it.`); return; }
+  }
+  return offerSave();
+}
+async function offerSave(){
   if(!lastPdf) return;
   const dl=(window.claude&&window.claude.use)?await window.claude.use("downloads").catch(()=>null):null;
   if(!dl){const a=document.createElement("a");a.href=URL.createObjectURL(lastPdf.blob);a.download=lastPdf.filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);pdfStatus(`<span><b>${esc(lastPdf.filename)}</b> is ready. If it opened in a new screen, tap Share to save it or send it to Frank.</span>`);return;}
