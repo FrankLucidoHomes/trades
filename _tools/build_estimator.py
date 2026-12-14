@@ -42,8 +42,8 @@ HEAD = f"""<!doctype html>
 """
 
 EXTRA_CSS = """
-.reachbtns{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px;order:1}
-.contact .addbtn{order:2}
+.reachbtns{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.reachbtns a#reachJump{border:2px solid #fff}
 .reachbtns a{font:inherit;font-size:15px;font-weight:700;text-decoration:none;border-radius:999px;padding:10px 16px;display:inline-flex;align-items:center;gap:6px;border:2px solid #fff;color:#fff;background:transparent}
 .reachbtns a.call{background:#2e9e62;border-color:#2e9e62}
 .reachbtns a.save{background:#fff;color:#0f2d5c}
@@ -70,14 +70,16 @@ def build(src: str) -> str:
             f'<div><span class="lbl">Call or text</span><a class="big" href="{TEL}">586-419-7607</a></div>')
     s = sub(s, '<div><span class="lbl">Email</span><span class="big mail">frankjr@fjlucido.com</span></div>',
             f'<div><span class="lbl">Email</span><a class="big mail" href="{MAIL}">frankjr@fjlucido.com</a></div>')
-    s = sub(s, '<a class="btn" href="#reach" id="reachJump">Request Frank to reach out</a>\n      </div>\n',
-            '<a class="btn" href="#reach" id="reachJump">Request Frank to reach out</a>\n      </div>\n'
-            '      <div class="reachbtns">'
+    # Front: Call + Text + Request. Email + Save contact go under "More".
+    s = sub(s, '<div class="row addbtn">\n        <a class="btn" href="#reach" id="reachJump">Request Frank to reach out</a>',
+            '<div class="row addbtn reachbtns">'
             f'<a class="call" href="{TEL}">Call Frank</a>'
             f'<a href="{SMS}Hi%20Frank%2C%20I%20was%20using%20your%20Buyer%20Cost%20Estimator%20and%20have%20a%20question%3A%20">Text Frank</a>'
+            '\n        <a class="btn" href="#reach" id="reachJump">Request Frank to reach out</a>')
+    s = sub(s, '<div class="row" id="bandMoreRow">',
+            '<div class="row reachbtns" id="bandMoreRow">'
             f'<a href="{MAIL}?subject=Buyer%20Cost%20Estimator&amp;body=Hi%20Frank%2C%0A%0A">Email Frank</a>'
-            '<a class="save" href="frank-lucido.vcf" download="Frank Lucido.vcf">Save Frank to my contacts</a>'
-            '</div>\n')
+            '<a class="save" href="frank-lucido.vcf" download="Frank Lucido.vcf">Save Frank to my contacts</a>')
 
     # 3. Contact card: real "Save to contacts" instead of copy-and-paste
     s = sub(s, "On a computer or tablet: point your phone's camera at the code and tap <b>Add contact</b>. On your phone: tap Copy contact info and paste it into a new contact.",

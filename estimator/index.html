@@ -139,6 +139,33 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .taxsteps .st .n{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
 .taxsteps .st.hl{border:2px solid var(--brass);background:var(--brass-soft)}
 .taxsteps .st.hl .n{color:var(--brass)}
+details.fold{border-top:0;padding-top:0}
+details.fold>summary{list-style:none;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary h2{display:inline;margin:0}
+details.fold>summary::after{content:"Show ▾";margin-left:auto;font-size:13px;font-weight:700;color:var(--brass)}
+details.fold[open]>summary::after{content:"Hide ▴"}
+details.fold[open]>summary{margin-bottom:10px}
+details.more{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+details.more>summary{font-weight:700;color:var(--brass)}
+details.more>summary .hint{display:block;font-weight:400}
+details.more[open]>summary{margin-bottom:10px}
+details.more .field{margin-top:12px}
+.pdfgo{display:flex;flex-direction:column;gap:8px}
+.pdfgo .btn{font-size:17px;padding:14px 18px;width:100%}
+.pdfgo .pdfopt{color:var(--ink);font-size:14px;display:flex;align-items:center;gap:8px}
+.bandmore{border-top:0;padding-top:4px;flex:1 1 100%;order:3}
+.bandmore>summary{color:var(--band-muted);font-weight:700;font-size:14px}
+.bandmore .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pinbar{display:none}
+#viewBtn{display:none!important}
+@media (max-width:860px){
+  .pinbar{display:flex;position:sticky;top:0;z-index:30;align-items:center;gap:14px;background:var(--band);color:#fff;padding:8px 12px;border-radius:0 0 12px 12px;margin:0 0 10px;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+  .pinbar span{display:flex;flex-direction:column;line-height:1.1}
+  .pinbar small{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--band-muted)}
+  .pinbar b{font-size:20px;font-variant-numeric:tabular-nums}
+  .pinbar .btn{margin-left:auto;background:#fff;color:var(--accent);padding:8px 14px}
+}
 .myears{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin:2px 0 8px;font-variant-numeric:tabular-nums}
 .myears b{color:var(--brass)}
 .emdcash{margin-top:8px;border:2px solid var(--brass);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;background:var(--brass-soft)}
@@ -233,8 +260,8 @@ summary{cursor:pointer;font-weight:600;color:var(--accent)}
 textarea#fallback{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;background:var(--sunk);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px}
 @media (prefers-reduced-motion:no-preference){.bar span{transition:width .25s ease}}
 
-.reachbtns{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px;order:1}
-.contact .addbtn{order:2}
+.reachbtns{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.reachbtns a#reachJump{border:2px solid #fff}
 .reachbtns a{font:inherit;font-size:15px;font-weight:700;text-decoration:none;border-radius:999px;padding:10px 16px;display:inline-flex;align-items:center;gap:6px;border:2px solid #fff;color:#fff;background:transparent}
 .reachbtns a.call{background:#2e9e62;border-color:#2e9e62}
 .reachbtns a.save{background:#fff;color:#0f2d5c}
@@ -254,21 +281,23 @@ textarea#fallback{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospa
     </div>
     <div class="tile stars-tile"><img src="img/all-stars.png" alt="Hour Media Real Estate All-Stars" width="92"></div>
     <div class="band-actions">
-      <button class="btn ghost" id="viewBtn" type="button">Client view</button>
+      <button class="btn ghost" id="viewBtn" type="button" hidden>Client view</button>
       <button class="btn ghost agent-only" id="resetBtn" type="button">Reset</button>
-      <button class="btn ghost" id="copyBtn" type="button">Copy summary</button>
-      <button class="btn" id="pdfBtn" type="button">Create PDF</button>
-      <label class="pdfopt"><input type="checkbox" id="pdfTax"> Add property tax totals to PDF</label>
     </div>
     <div class="contact">
       <div><span class="lbl">Call or text</span><a class="big" href="tel:+15864197607">586-419-7607</a></div>
       <div><span class="lbl">Email</span><a class="big mail" href="mailto:frankjr@fjlucido.com">frankjr@fjlucido.com</a></div>
-      <div class="row addbtn">
-        <button class="btn ghost" type="button" id="shareBtn">Share this app</button>
-        <button class="btn ghost" type="button" id="homeBtn" aria-expanded="false" aria-controls="homePanel">Add to my home screen</button>
+      <div class="row addbtn reachbtns"><a class="call" href="tel:+15864197607">Call Frank</a><a href="sms:+15864197607?&body=Hi%20Frank%2C%20I%20was%20using%20your%20Buyer%20Cost%20Estimator%20and%20have%20a%20question%3A%20">Text Frank</a>
         <a class="btn" href="#reach" id="reachJump">Request Frank to reach out</a>
       </div>
-      <div class="reachbtns"><a class="call" href="tel:+15864197607">Call Frank</a><a href="sms:+15864197607?&body=Hi%20Frank%2C%20I%20was%20using%20your%20Buyer%20Cost%20Estimator%20and%20have%20a%20question%3A%20">Text Frank</a><a href="mailto:frankjr@fjlucido.com?subject=Buyer%20Cost%20Estimator&amp;body=Hi%20Frank%2C%0A%0A">Email Frank</a><a class="save" href="frank-lucido.vcf" download="Frank Lucido.vcf">Save Frank to my contacts</a></div>
+      <details class="bandmore">
+        <summary>More: share, save, copy</summary>
+        <div class="row reachbtns" id="bandMoreRow"><a href="mailto:frankjr@fjlucido.com?subject=Buyer%20Cost%20Estimator&amp;body=Hi%20Frank%2C%0A%0A">Email Frank</a><a class="save" href="frank-lucido.vcf" download="Frank Lucido.vcf">Save Frank to my contacts</a>
+          <button class="btn ghost" type="button" id="shareBtn">Share this app</button>
+          <button class="btn ghost" type="button" id="homeBtn" aria-expanded="false" aria-controls="homePanel">Add to my home screen</button>
+          <button class="btn ghost" id="copyBtn" type="button">Copy summary</button>
+        </div>
+      </details>
     </div>
   </header>
   <section class="panel homepanel" id="homePanel" hidden>
@@ -282,6 +311,12 @@ textarea#fallback{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospa
   </section>
   <div class="prepared" id="prepared"></div>
   <div class="pdfstatus" id="pdfStatus" role="status" hidden></div>
+
+  <div class="pinbar" id="pinbar" aria-live="polite">
+    <span><small>Monthly</small><b id="pinM">$0</b></span>
+    <span><small>Cash to close</small><b id="pinC">$0</b></span>
+    <button class="btn" type="button" id="pinPdf">PDF</button>
+  </div>
 
   <div class="grid">
     <!-- INPUTS -->
@@ -338,7 +373,23 @@ textarea#fallback{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospa
           <button type="button" id="rateUp" aria-label="Raise rate by one-eighth">+</button>
         </div>
         <div class="hint" id="rateHint"></div>
-        <span class="label" style="margin-top:10px">Seller-paid rate buydown</span>
+      </div>
+
+      <div class="field">
+        <label class="label" for="emdMain">Earnest money deposit (EMD)</label>
+        <input type="text" id="emdMain" inputmode="numeric" placeholder="What was the EMD?">
+        <div class="hint" id="emdHint"></div>
+        <div class="emdcash" aria-live="polite">
+          <span class="k">Estimated cash to close after EMD</span>
+          <span class="v" id="emdCash">$0</span>
+          <span class="hint" id="emdCashSub"></span>
+        </div>
+      </div>
+
+      <details class="more" id="moreInputs">
+        <summary>More options <span class="hint">insurance, HOA, credit score, buydown, closing date, seller's tax bills</span></summary>
+      <div class="field" id="bdField">
+        <span class="label">Seller-paid rate buydown</span>
         <div class="seg" role="group" aria-label="Rate buydown" id="bdSeg">
           <button type="button" data-bd="none" aria-pressed="true">None</button>
           <button type="button" data-bd="10" aria-pressed="false">1-0 buydown</button>
@@ -367,17 +418,6 @@ textarea#fallback{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospa
       </div>
 
       <div class="field">
-        <label class="label" for="emdMain">Earnest money deposit (EMD)</label>
-        <input type="text" id="emdMain" inputmode="numeric" placeholder="What was the EMD?">
-        <div class="hint" id="emdHint"></div>
-        <div class="emdcash" aria-live="polite">
-          <span class="k">Estimated cash to close after EMD</span>
-          <span class="v" id="emdCash">$0</span>
-          <span class="hint" id="emdCashSub"></span>
-        </div>
-      </div>
-
-      <div class="field">
         <span class="label">Closing &amp; seller's taxes</span>
         <div class="field"><label class="hint" for="closeDate">Closing date</label><input type="date" id="closeDate"></div>
         <div class="two">
@@ -385,6 +425,12 @@ textarea#fallback{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospa
           <div class="field"><label class="hint" for="winBill">Seller's winter tax bill</label><input type="text" id="winBill" inputmode="numeric"></div>
         </div>
         <div class="hint" id="billHint"></div>
+      </div>
+      </details>
+
+      <div class="pdfgo">
+        <button class="btn" type="button" id="pdfGo">Done? Get my PDF</button>
+        <label class="pdfopt"><input type="checkbox" id="pdfTax"> Include property tax details</label>
       </div>
     </form>
 
@@ -404,6 +450,7 @@ textarea#fallback{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospa
           <span class="label">Bring to closing</span>
           <div class="fig" id="cTotal">$0</div>
           <div class="lines" id="cLines"></div>
+          <button class="btn" id="pdfBtn" type="button" style="margin-top:12px;width:100%">Get my PDF</button>
         </div>
       </section>
 
@@ -436,7 +483,7 @@ textarea#fallback{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospa
       <section class="panel" id="taxPanel">
         <div class="sechead"><h2>How your property taxes are figured</h2><span class="hint" id="taxCity"></span></div>
         <div class="taxsteps" id="taxSteps"></div>
-        <div class="note" id="taxExplain" style="margin:10px 0 0"></div>
+        <details class="fold" style="margin-top:10px"><summary>How Michigan figures it</summary><div class="note" id="taxExplain" style="margin:6px 0 0"></div></details>
       </section>
 
       <section class="panel" id="loanLimits">
@@ -501,27 +548,35 @@ textarea#fallback{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospa
       </section>
 
       <section class="panel" id="downPanel">
-        <div class="sechead"><h2>Down payment options</h2><button class="moreBtn" type="button" id="downMore" aria-expanded="false"></button></div>
+        <details class="fold"><summary><h2>Down payment options</h2> <span class="hint">compare</span></summary>
+        <div class="sechead"><button class="moreBtn" type="button" id="downMore" aria-expanded="false"></button></div>
         <div class="tablewrap"><table id="downTable"></table></div>
+      </details>
       </section>
 
       <section class="panel" id="ratePanel">
-        <div class="sechead"><h2>Rate options</h2><button class="moreBtn" type="button" id="rateMore" aria-expanded="false"></button></div>
+        <details class="fold"><summary><h2>Rate options</h2> <span class="hint">compare</span></summary>
+        <div class="sechead"><button class="moreBtn" type="button" id="rateMore" aria-expanded="false"></button></div>
         <div class="tablewrap"><table id="rateTable"></table></div>
+      </details>
       </section>
 
       <section class="panel">
-        <div class="sechead"><h2>Same house, every city</h2><button class="moreBtn" type="button" id="cityMore" aria-expanded="false"></button></div>
+        <details class="fold"><summary><h2>Same house, every city</h2> <span class="hint">compare</span></summary>
+        <div class="sechead"><button class="moreBtn" type="button" id="cityMore" aria-expanded="false"></button></div>
         <span class="hint" id="cityHint"></span>
         <div class="tablewrap"><table id="cityTable"></table></div>
+      </details>
       </section>
 
       <section class="panel">
-        <div class="sechead"><h2>Closing costs, prepaids &amp; prorations</h2><span class="hint">Typical Michigan buyer figures. Type over any amount to change it.</span></div>
+        <details class="fold"><summary><h2>Closing costs, prepaids &amp; prorations</h2> <span class="hint" id="ccSum"></span></summary>
+        <div class="sechead"><span class="hint">Typical Michigan buyer figures. Type over any amount to change it.</span></div>
         <div class="ccols">
           <div class="lines" id="ccEdit"></div>
           <div class="lines"><div class="lines" id="ppDetail"></div><div class="lines edit-sep" id="ppEdit"></div></div>
         </div>
+      </details>
       </section>
 
       <section class="panel agent-only">
@@ -1005,8 +1060,11 @@ function render(){
   const lim=concLimit(s), concPct=s.price?(s.pp.sellerCredit+Y.bdCost)/s.price*100:0;
   $("bdHint").textContent = Y.bd==="none" ? "A buydown lowers the rate for the first year or two. The seller usually pays for it as a concession; lenders still qualify the buyer at the full rate."
     : `Buydown cost about ${fmt(Y.bdCost)}, usually paid by the seller. Year 1 at ${Y.rows[0].rate.toFixed(3)}%${Y.bd==="21"?`, Year 2 at ${Y.rows[1].rate.toFixed(3)}%`:""}, then ${s.rate}% for the rest of the loan.`;
-  $("yearHint").textContent = Y.knowsYear1 ? "Year 1 uses the seller's current tax bills; taxes reset the year after you buy." : "Enter the seller's tax bills (left) to see your lower Year 1 taxes.";
-  $("yearSteps").innerHTML = Y.rows.map((x,i)=>{
+  $("yearHint").textContent = Y.knowsYear1 ? "Year 1 uses the seller's current tax bills; taxes reset the year after you buy." : "Taxes reset the year after you buy.";
+  const sameAll = Y.rows.every(x=>Math.abs(x.total-Y.rows[0].total)<1);
+  $("yearSteps").innerHTML = sameAll
+    ? `<div class="st" style="grid-column:1/-1"><span class="hint">Every year</span><div class="n">${fmt(r.total)}<small style="font-size:13px;font-weight:600"> /mo</small></div><span class="hint">Add the seller's tax bills under More options to see your lower Year 1 payment.</span></div>`
+    : Y.rows.map((x,i)=>{
     const sub=[r.cash?"":`${x.rate.toFixed(3)}% rate`, i===0?(Y.knowsYear1?"seller's taxes":"taxes after reset (est.)"):"taxes after reset"].filter(Boolean).join(" · ");
     return `<div class="st${i===2?" hl":""}"><span class="hint">${x.label}</span><div class="n">${fmt(x.total)}<small style="font-size:13px;font-weight:600"> /mo</small></div><span class="hint">${sub} · taxes ${fmt(x.tax)}/mo</span></div>`;}).join("");
   const reserveEl=$("reservePct"); if(act!==reserveEl) reserveEl.value=s.reservePct;
@@ -1029,6 +1087,11 @@ function render(){
   // concession warning goes with the flags below
   if(lim!=null && concPct>lim) $("flags").insertAdjacentHTML("beforeend",`<span class="pill warn">Seller credit + buydown = ${concPct.toFixed(1)}% of price; this loan allows about ${lim}%</span>`);
 
+  // pinned bar + folded-section totals
+  $("pinM").textContent=fmt(r.total); $("pinC").textContent=fmt(r.bring);
+  $("ccSum").textContent=`${fmt(r.ccTotal)} closing costs · ${fmt(r.ppTotal+r.proTotal)} prepaids & prorations`;
+  {const el=$("bdField"); if(el) el.style.display=r.cash?"none":"";}
+
   // property tax explainer
   $("taxCity").textContent=`${cityLabel(r.city)} · ${s.pre?"primary home (homestead)":"investment / 2nd home"}`;
   $("taxSteps").innerHTML=[
@@ -1037,7 +1100,7 @@ function render(){
     [`3 · ${r.city.n} millage`,`${r.mills.toFixed(2)} mills`,`$${(r.mills).toFixed(2)} per $1,000 of taxable value`],
     ["4 · Your yearly taxes",fmt(r.taxYr),`${fmt(r.tax)} a month`,1]
   ].map(x=>`<div class="st${x[3]?" hl":""}"><span class="hint">${x[0]}</span><div class="n">${x[1]}</div>${x[2]?`<span class="hint">${x[2]}</span>`:""}</div>`).join("");
-  $("taxExplain").innerHTML=`<b>How Michigan figures it</b><ul style="margin:6px 0 0;padding-left:18px">`
+  $("taxExplain").innerHTML=`<ul style="margin:0;padding-left:18px">`
     +`<li>When a home sells, the assessor resets its taxable value the next year to half its market value. Your purchase price is the best guide to that value.</li>`
     +`<li>Your taxes = taxable value × ${esc(r.city.n)}${/s$/.test(r.city.n)?"'":"'s"} millage (${r.mills.toFixed(2)} mills = $${r.mills.toFixed(2)} for every $1,000).</li>`
     +`<li>After that reset, your taxable value can only go up each year by the <b>lower</b> of two numbers: inflation or 5%. For 2026 that cap was 2.7%.</li>`
@@ -1145,6 +1208,8 @@ $("income").addEventListener("blur",render);
 $("debts").addEventListener("input",e=>{state.debts=num(e.target.value);render();refreshReachSafe();});
 $("debts").addEventListener("blur",render);
 function refreshReachSafe(){try{refreshReach();}catch(e){}}
+$("pdfGo").addEventListener("click",()=>$("pdfBtn").click());
+$("pinPdf").addEventListener("click",()=>$("pdfBtn").click());
 $("emdMain").addEventListener("input",e=>{const v=e.target.value.trim(); if(v===""){state.pp.emdMode="pct";state.pp.emdAmt=null;} else {state.pp.emdMode="amt";state.pp.emdAmt=num(v);} render();});
 $("emdMain").addEventListener("blur",render);
 $("inputs").addEventListener("submit",e=>e.preventDefault());
@@ -1168,9 +1233,7 @@ setClientView(true);$("viewBtn").hidden=true;
     const u=window.claude&&window.claude.use?await window.claude.use("user"):null;
     if(u&&await u.isOwner()){
       document.body.classList.add("owner");
-      $("viewBtn").hidden=false;
-      setClientView(location.hash==="#client");
-      const tag=document.createElement("span");tag.className="ownertag";tag.textContent="Only you see this";$("eyebrow").after(tag);
+      setClientView(false); // one view: Frank also sees his seller-costs section and Reset
     }
   }catch(e){}
 })();
@@ -1391,8 +1454,31 @@ async function buildPDF(){
   cLines.push({k:`Less earnest money (${emdLabel(r)})`,v:pm(-r.emd),m:1});
   box(M+bw+16,"BRING TO CLOSING",pm(r.bring),cLines,SOFT);
 
-  // down payment table
+  const newPage=()=>{doc.addPage();
+    txt("Frank Lucido, REALTOR® · Sine & Monaghan LLC",M,40,{sz:9,b:1,c:NAVY});
+    txt(`${CONTACT.phone} · ${CONTACT.email}`,W-M,40,{sz:9,b:1,c:NAVY,a:"right"});
+    doc.setDrawColor(...LINE);doc.setLineWidth(.8);doc.line(M,48,W-M,48);
+    txt([cn?`Prepared for ${cn}`:null,pa||null,`${r.city.n} · ${pm(s.price)}`].filter(Boolean).join("   ·   "),M,68,{sz:10,b:1});
+    y=96;};
   y+=bh+26;
+  // payment over time
+  {const Y=yearPlan(r);
+   if(y+92>792-110){newPage();}
+   txt("Your payment over time",M,y,{sz:12,b:1,c:NAVY});
+   const cw=(W-2*M-24)/4;
+   const same=Y.rows.every(x=>Math.abs(x.total-Y.rows[0].total)<1);
+   const rowsP=same?[{...Y.rows[2],label:"Every year"}]:Y.rows;
+   const cells=rowsP.map(x=>({h:x.label,v:pm(x.total)+" /mo",sub:(r.cash?"":`${x.rate.toFixed(3)}% · `)+`taxes ${pm(x.tax)}`}))
+     .concat([{h:"First-year total cost",v:pm(Y.firstYear),sub:`incl. ${+(s.reservePct||0)}% repair reserve`}]);
+   cells.forEach((c,i)=>{const last=i===cells.length-1, x=M+i*(cw+8); doc.setDrawColor(...LINE);doc.setFillColor(...(last?SOFT:[255,255,255]));doc.roundedRect(x,y+8,cw,52,6,6,"FD");
+     txt(c.h,x+8,y+22,{sz:8,b:1,c:MUTED}); txt(c.v,x+8,y+40,{sz:12,b:1,c:last?BLUE:NAVY}); txt(c.sub,x+8,y+53,{sz:7.5,c:MUTED});});
+   y+=74;
+   if(!Y.knowsYear1){txt("Taxes shown are after the reset (50% of price x millage). Year 1 is usually lower: it uses the seller's current tax bills.",M,y,{sz:8,c:MUTED});y+=14;}
+   if(Y.bd!=="none"){txt(`${Y.bd==="21"?"2-1":"1-0"} buydown: about ${pm(Y.bdCost)}, usually paid by the seller as a concession.`,M,y,{sz:8.5});y+=14;}
+   y+=10;
+  }
+  y+=6;
+  // down payment table
   if(!r.cash){ txt("Down payment options",M,y,{sz:12,b:1,c:NAVY}); y+=8;
   const cols=[{h:"Down",x:M+6,a:"left"},{h:"Down $",x:M+130},{h:"Loan",x:M+210},{h:"P&I",x:M+280},{h:s.loan==="fha"?"MIP":"PMI",x:M+335},{h:"Monthly",x:M+398},{h:"No PMI",x:M+452},{h:"Cash to close",x:W-M-6}];
   y+=14; cols.forEach(c=>txt(c.h.toUpperCase(),c.x,y,{sz:7.5,b:1,c:MUTED,a:c.a||"right"}));
@@ -1407,8 +1493,8 @@ async function buildPDF(){
   });
   } else { y-=24; }
 
-  // closing detail
-  y+=24; const colW=(W-2*M-24)/2;
+  // closing detail on page 2
+  newPage(); const colW=(W-2*M-24)/2;
   const list=(x,title,items,totLabel,tot)=>{
     let ly=y; txt(title,x,ly,{sz:12,b:1,c:NAVY}); ly+=16;
     items.forEach(i=>{txt(i.n,x,ly,{sz:8.5});txt(pm(i.v),x+colW,ly,{sz:8.5,a:"right"});ly+=12;});
@@ -1420,26 +1506,6 @@ async function buildPDF(){
   const ppItems=r.pp.concat(r.pro);
   const e2=list(M+colW+24,"Prepaids, escrow & prorations",ppItems,"Total",r.ppTotal+r.proTotal);
   y=Math.max(e1,e2)+14;
-  const newPage=()=>{doc.addPage();
-    txt("Frank Lucido, REALTOR® · Sine & Monaghan LLC",M,40,{sz:9,b:1,c:NAVY});
-    txt(`${CONTACT.phone} · ${CONTACT.email}`,W-M,40,{sz:9,b:1,c:NAVY,a:"right"});
-    doc.setDrawColor(...LINE);doc.setLineWidth(.8);doc.line(M,48,W-M,48);
-    txt([cn?`Prepared for ${cn}`:null,pa||null,`${r.city.n} · ${pm(s.price)}`].filter(Boolean).join("   ·   "),M,68,{sz:10,b:1});
-    y=96;};
-  // payment over time
-  {const Y=yearPlan(r);
-   if(y+92>792-110){newPage();}
-   y+=10; txt("Your payment over time",M,y,{sz:12,b:1,c:NAVY});
-   const cw=(W-2*M-24)/4;
-   const cells=Y.rows.map(x=>({h:x.label,v:pm(x.total)+" /mo",sub:(r.cash?"":`${x.rate.toFixed(3)}% · `)+`taxes ${pm(x.tax)}`}))
-     .concat([{h:"First-year total cost",v:pm(Y.firstYear),sub:`incl. ${+(s.reservePct||0)}% repair reserve`}]);
-   cells.forEach((c,i)=>{const x=M+i*(cw+8); doc.setDrawColor(...LINE);doc.setFillColor(...(i===3?SOFT:[255,255,255]));doc.roundedRect(x,y+8,cw,52,6,6,"FD");
-     txt(c.h,x+8,y+22,{sz:8,b:1,c:MUTED}); txt(c.v,x+8,y+40,{sz:12,b:1,c:i===3?BLUE:NAVY}); txt(c.sub,x+8,y+53,{sz:7.5,c:MUTED});});
-   y+=74;
-   if(!Y.knowsYear1){txt("Year 1 uses taxes after the reset until the seller's actual tax bills are entered.",M,y,{sz:8,c:MUTED});y+=14;}
-   if(Y.bd!=="none"){txt(`${Y.bd==="21"?"2-1":"1-0"} buydown: about ${pm(Y.bdCost)}, usually paid by the seller as a concession.`,M,y,{sz:8.5});y+=14;}
-   y+=10;
-  }
   // optional property tax totals
   if($("pdfTax").checked){
     if(y+120>792-110){newPage();}
@@ -1534,7 +1600,7 @@ $("pdfBtn").addEventListener("click",async()=>{
       $("dlAgain").addEventListener("click",offerDownload);
     }
   }catch(e){ pdfStatus("Something went wrong building the PDF"+(e&&e.message?": "+esc(e.message):"")+".",true); }
-  finally{ btn.disabled=false; btn.textContent="Create PDF"; }
+  finally{ btn.disabled=false; btn.textContent="Get my PDF"; }
 });
 
 buildCitySelect();buildDownChips();buildCostEditor();renderContactQR();render();
