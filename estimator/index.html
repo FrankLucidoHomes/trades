@@ -302,10 +302,11 @@ textarea#fallback{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospa
           <button type="button" data-loan="conv" aria-pressed="true">Conventional</button>
           <button type="button" data-loan="fha" aria-pressed="false">FHA</button>
           <button type="button" data-loan="va" aria-pressed="false">VA</button>
+          <button type="button" data-loan="cash" aria-pressed="false">Cash</button>
         </div>
       </div>
 
-      <div class="field">
+      <div class="field" id="downField">
         <span class="label">Down payment</span>
         <div class="chips" id="downChips"></div>
         <div class="two">
@@ -314,7 +315,7 @@ textarea#fallback{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospa
         </div>
       </div>
 
-      <div class="field">
+      <div class="field" id="rateField">
         <span class="label">Term &amp; rate</span>
         <div class="seg" role="group" aria-label="Term" id="termSeg">
           <button type="button" data-term="30" aria-pressed="true">30-year</button>
@@ -335,7 +336,7 @@ textarea#fallback{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospa
           <div class="field"><label class="hint" for="ins">Homeowners ins. / yr</label><input type="text" id="ins" inputmode="numeric"></div>
           <div class="field"><label class="hint" for="hoa">HOA / month</label><input type="text" id="hoa" inputmode="numeric" value="$0"></div>
         </div>
-        <div class="field"><label class="hint" for="credit">Credit score (drives PMI estimate)</label>
+        <div class="field" id="creditField"><label class="hint" for="credit">Credit score (drives PMI estimate)</label>
           <select id="credit">
             <option value="1">760+</option>
             <option value="1.25" selected>740–759</option>
@@ -375,6 +376,17 @@ textarea#fallback{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospa
           <div class="fig" id="cTotal">$0</div>
           <div class="lines" id="cLines"></div>
         </div>
+      </section>
+
+      <section class="panel" id="loanLimits">
+        <div class="sechead"><h2>2027 conforming loan limits</h2><span class="hint">Updated Dec 3, 2026 · set nationally by the FHFA</span></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px">
+          <div style="border:1px solid var(--line,#d6dde6);border-radius:12px;padding:10px 12px"><span class="hint">1 unit (single-family)</span><div style="font-size:22px;font-weight:800">$855,400</div></div>
+          <div style="border:1px solid var(--line,#d6dde6);border-radius:12px;padding:10px 12px"><span class="hint">2 units (duplex)</span><div style="font-size:22px;font-weight:800">$1,095,250</div></div>
+          <div style="border:1px solid var(--line,#d6dde6);border-radius:12px;padding:10px 12px"><span class="hint">3 units (triplex)</span><div style="font-size:22px;font-weight:800">$1,323,900</div></div>
+          <div style="border:1px solid var(--line,#d6dde6);border-radius:12px;padding:10px 12px"><span class="hint">4 units (fourplex)</span><div style="font-size:22px;font-weight:800">$1,645,350</div></div>
+        </div>
+        <p class="note" style="margin:10px 0 0">This is the biggest loan Fannie Mae and Freddie Mac will buy. It's the same with every lender, not just one. It went up from $832,750 in 2026. All of Metro Detroit, the Grosse Pointes included, uses these standard limits. A conventional loan above $855,400 on a single-family home is a jumbo loan, which usually has stricter qualifying rules. Some lenders are already using the 2027 limits now. Questions? Call or text Frank.</p>
       </section>
 
       <section class="panel reach" id="reach">
@@ -427,12 +439,12 @@ textarea#fallback{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospa
         </div>
       </section>
 
-      <section class="panel">
+      <section class="panel" id="downPanel">
         <div class="sechead"><h2>Down payment options</h2><button class="moreBtn" type="button" id="downMore" aria-expanded="false"></button></div>
         <div class="tablewrap"><table id="downTable"></table></div>
       </section>
 
-      <section class="panel">
+      <section class="panel" id="ratePanel">
         <div class="sechead"><h2>Rate options</h2><button class="moreBtn" type="button" id="rateMore" aria-expanded="false"></button></div>
         <div class="tablewrap"><table id="rateTable"></table></div>
       </section>
@@ -478,7 +490,7 @@ textarea#fallback{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospa
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 /* ===== DATA BLOCK — the weekly update edits only this block ===== */
-const RATES = {asOf:"2026-10-29", r30:7.24, r15:6.60, source:"Freddie Mac PMMS"};
+const RATES = {asOf:"2026-12-03", r30:7.21, r15:6.50, source:"Freddie Mac PMMS"};
 const MILLAGE_YEAR = 2025;
 const CONTACT = {first:"Frank", last:"Lucido", phone:"586-419-7607", phoneIntl:"+15864197607", email:"frankjr@fjlucido.com", org:"Sine & Monaghan LLC", title:"REALTOR", city:"Grosse Pointe", state:"MI"};
 const LEAD_FORM = {base:"https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=i9BQx0PQNkCjJwjMptqkHEtGTma5L_FMhGDuB7NnE2lURFJLSDZDVkgwQTEwQzVYNU5SMktCTTNMRy4u",
@@ -573,7 +585,7 @@ const CITIES = [
 ];
 CITIES.forEach((c,i)=>c.id=i);
 
-const CONFORMING = 832750;
+const CONFORMING = 855400; // 2027 FHFA baseline one-unit limit (announced Nov 24, 2026; was $832,750 in 2026)
 const FHA_LIMIT = 541287; // 2026 FHA one-unit limit, Wayne / Macomb / Oakland
 const rateAgeDays = ()=>Math.floor((new Date()-parseDate(RATES.asOf))/864e5);
 const rateAsOfTxt = ()=>{const d=parseDate(RATES.asOf);return `${d.getMonth()+1}/${d.getDate()}/${String(d.getFullYear()).slice(2)}`;};
@@ -622,14 +634,18 @@ function pmiRate(ltv, mult){
   if(ltv<=85) base=0.17; else if(ltv<=90) base=0.28; else if(ltv<=95) base=0.40; else base=0.52;
   return base*mult;
 }
-function minDown(loan){return loan==="fha"?3.5:loan==="va"?0:3;}
+function minDown(loan){return loan==="cash"?100:loan==="fha"?3.5:loan==="va"?0:3;}
+const CASH_ZERO=["orig","points","appr","credit","flood","titleL","survey"]; // lender-only costs a cash buyer doesn't pay
+function loanDesc(r){const s=r.s; return s.loan==="cash" ? `Cash purchase (no mortgage) · ${fmt(s.price)}` : `${({conv:"Conventional",fha:"FHA",va:"VA"})[s.loan]} ${s.term}-yr at ${s.rate}% · ${+s.downPct.toFixed(2)}% down (${fmt(r.down)})`;}
 
 /* Core calculation for a scenario */
 function calc(o){
   const s = Object.assign({}, state, o||{});
   const city = CITIES[s.cityId];
   const price = s.price;
-  const down = price*s.downPct/100;
+  const cash = s.loan==="cash";
+  const downPct = cash?100:s.downPct;
+  const down = price*downPct/100;
   let base = price-down;
   let financedFee=0, feeLabel="";
   if(s.loan==="fha"){financedFee=base*0.0175;feeLabel="FHA upfront MIP (1.75%, financed)";}
@@ -657,6 +673,8 @@ function calc(o){
   // Closing costs
   const ccItems = DEFAULT_CC.map(d=>{
     let v=s.cc[d.k], n=d.n;
+    if(cash && CASH_ZERO.includes(d.k)) return {n, v:0};
+    if(cash && d.k==="record") return {n:"Recording fee (deed only)", v:30};
     if(d.pct){ v = loan*(v||0)/100; n=`Discount points (${s.cc[d.k]||0}%)`; }
     if(d.pctPrice){ v = price*(v||0)/100; n=`Buyer agent pay not covered by seller (${s.cc[d.k]||0}%)`; }
     if(d.auto==="title" && v==null) v = Math.round((250+loan*0.0015)/5)*5;
@@ -702,7 +720,9 @@ function calc(o){
   const cushion = escMo*s.pp.cushion;
   const escrowDeposit = Math.max(0, cushion - low);
 
-  const pp = [
+  const pp = cash ? [
+    {n:floodYr?"First-year home + flood insurance":"First-year homeowners insurance", v:insYr+floodYr},
+  ] : [
     {n:`Prepaid interest (${intDays} day${intDays===1?"":"s"}, to month end)`, v:dayInt*intDays},
     {n:floodYr?"First-year home + flood insurance":"First-year homeowners insurance", v:insYr+floodYr},
     {n:`Initial escrow deposit (${s.pp.cushion}-mo cushion)`, v:escrowDeposit},
@@ -729,7 +749,7 @@ function calc(o){
     {n:"Owner's title policy (est.)", v:Math.round((400+price*0.003)/5)*5},
     {n:"Tax reimbursement received from buyer", v:-(proS+proW)},
   ];
-  return {intDays,s,city,price,down,base,loan,ltv,pi,mills,taxYr,insYr,floodYr,tax,ins,mi,miLabel,hoa,total,financedFee,feeLabel,pmiOffMonth,ccItems,ccTotal,pp,ppTotal,pro,proTotal,proS,proW,sumBill,winBill,escrowDeposit,emd,emdPctEff,funds,bring,seller,D};
+  return {cash,downPct,intDays,s,city,price,down,base,loan,ltv,pi,mills,taxYr,insYr,floodYr,tax,ins,mi,miLabel,hoa,total,financedFee,feeLabel,pmiOffMonth,ccItems,ccTotal,pp,ppTotal,pro,proTotal,proS,proW,sumBill,winBill,escrowDeposit,emd,emdPctEff,funds,bring,seller,D};
 }
 function parseDate(str){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(str||"");if(!m){const d=new Date();d.setHours(0,0,0,0);return d;}return new Date(+m[1],+m[2]-1,+m[3]);}
 function daysBetween(a,b){return Math.round((b-a)/864e5);}
@@ -801,8 +821,9 @@ function lineHTML(k,v,color,cls=""){
 }
 function render(){
   // clamp
-  state.downPct=Math.max(minDown(state.loan),Math.min(100,state.downPct));
+  if(state.loan!=="cash") state.downPct=Math.max(minDown(state.loan),Math.min(100,state.downPct));
   const r=calc();
+  ["downField","rateField","creditField","downPanel","ratePanel"].forEach(id=>{const el=$(id); if(el) el.style.display=r.cash?"none":"";});
   const {s}=r;
 
   // inputs sync (skip focused)
@@ -837,13 +858,15 @@ function render(){
   $("mTotal").innerHTML=`${fmt(r.total)} <small>/ month</small>`;
   const segs=[["Principal & interest",r.pi,"var(--seg-pi)"],["Property taxes",r.tax,"var(--seg-tax)"],[r.floodYr?"Insurance (home + flood)":"Homeowners insurance",r.ins,"var(--seg-ins)"],[r.miLabel,r.mi,"var(--seg-pmi)"],["HOA",r.hoa,"var(--seg-hoa)"]];
   $("mBar").innerHTML=segs.filter(x=>x[1]>0).map(x=>`<span style="width:${x[1]/r.total*100}%;background:${x[2]}" title="${x[0]}"></span>`).join("");
-  $("mLines").innerHTML=segs.filter(x=>x[1]>0||x[0]==="Principal & interest").map(x=>lineHTML(x[0],fmt(x[1]),x[2])).join("")
-    + lineHTML(`Loan ${fmt(r.loan)} · ${s.term}-yr at ${s.rate}%`, `LTV ${r.ltv.toFixed(1)}%`, null, "muted")
-    + lineHTML(`Rates: ${RATES.source} average as of ${rateAsOfTxt()}. Your rate depends on credit, loan type and lock.`, "", null, "muted");
+  $("mLines").innerHTML=segs.filter(x=>x[1]>0||(x[0]==="Principal & interest"&&!r.cash)).map(x=>lineHTML(x[0],fmt(x[1]),x[2])).join("")
+    + (r.cash ? lineHTML("Cash purchase: no mortgage payment. Monthly cost is taxes, insurance and any HOA.","",null,"muted") : lineHTML(`Loan ${fmt(r.loan)} · ${s.term}-yr at ${s.rate}%`, `LTV ${r.ltv.toFixed(1)}%`, null, "muted")
+    + lineHTML(`Rates: ${RATES.source} average as of ${rateAsOfTxt()}. Your rate depends on credit, loan type and lock.`, "", null, "muted"));
 
   // PMI compare
   let cmp="";
-  if(r.mi>0){
+  if(r.cash){
+    cmp=`<div class="cbox" style="grid-column:1/-1"><div class="hint">Paying cash: no loan, no PMI, no appraisal or lender fees, no escrow account. Taxes and insurance are paid directly by the owner.</div></div>`;
+  } else if(r.mi>0){
     const off = r.pmiOffMonth? `${r.miLabel.startsWith("FHA")?"":`Drops off around year ${Math.ceil(r.pmiOffMonth/12)} (78% LTV) without extra payments`}` : "";
     const fhaNote = s.loan==="fha" ? (s.downPct>=10?"FHA MIP ends after 11 years at 10%+ down":"FHA MIP stays for the life of the loan under 10% down") : off;
     cmp=`<div class="cbox"><div class="hint">With ${s.loan==="fha"?"MIP":"PMI"}</div><div class="n">${fmt(r.total)}</div><div class="hint">${fmt(r.mi)}/mo</div></div>
@@ -862,15 +885,16 @@ function render(){
   if(r.financedFee>0) fl.push(`<span class="pill">${r.feeLabel}: ${fmt(r.financedFee)}</span>`);
   if(!s.pre) fl.push(`<span class="pill warn">Non-homestead: +18 school mills</span>`);
   if(s.loan==="conv" && r.mi===0) fl.push(`<span class="pill good">No PMI</span>`);
-  if(rateAgeDays()>14) fl.push(`<span class="pill warn">Market rate last updated ${rateAsOfTxt()}; check today's rate with your lender</span>`);
+  if(r.cash) fl.push(`<span class="pill good">Cash purchase</span>`);
+  if(!r.cash && rateAgeDays()>14) fl.push(`<span class="pill warn">Market rate last updated ${rateAsOfTxt()}; check today's rate with your lender</span>`);
   $("flags").innerHTML=fl.join("");
 
   // cash to close
   $("cTotal").textContent=fmt(r.bring);
   $("cLines").innerHTML=[
-    lineHTML(`Down payment (${+s.downPct.toFixed(2)}%)`,fmt(r.down)),
+    lineHTML(r.cash?"Purchase price (cash)":`Down payment (${+s.downPct.toFixed(2)}%)`,fmt(r.down)),
     lineHTML("Closing costs",fmt(r.ccTotal)),
-    lineHTML("Prepaids & escrow",fmt(r.ppTotal)),
+    lineHTML(r.cash?"Prepaid insurance":"Prepaids & escrow",fmt(r.ppTotal)),
     r.proTotal?lineHTML("Tax reimbursement to seller",fmt(r.proTotal)):"",
     s.pp.sellerCredit?lineHTML("Seller credit",fmt(-s.pp.sellerCredit)):"",
     lineHTML("Total funds needed",fmt(r.funds),null,"total"),
@@ -909,9 +933,9 @@ function render(){
   // closing detail
   syncCostEditor(r);
   const closeTxt=r.D.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
-  $("ppDetail").innerHTML=`<span class="label">Prepaids &amp; escrow · closing ${closeTxt}</span>`+r.pp.map(i=>lineHTML(i.n,fmt(i.v))).join("")+lineHTML("Total prepaids",fmt(r.ppTotal),null,"total")
+  $("ppDetail").innerHTML=`<span class="label">${r.cash?"Prepaids":"Prepaids &amp; escrow"} · closing ${closeTxt}</span>`+r.pp.map(i=>lineHTML(i.n,fmt(i.v))).join("")+lineHTML("Total prepaids",fmt(r.ppTotal),null,"total")
     + (r.pro.length?`<span class="label" style="margin-top:10px">Prorations</span>`+r.pro.map(i=>lineHTML(i.n,fmt(i.v))).join("")+lineHTML("Total prorations",fmt(r.proTotal),null,"total"):"")
-    + lineHTML(`Everything beyond the down payment = ${(100*(r.ccTotal+r.ppTotal+r.proTotal)/s.price).toFixed(1)}% of price`,"",null,"muted");
+    + lineHTML(`Everything beyond the ${r.cash?"purchase price":"down payment"} = ${(100*(r.ccTotal+r.ppTotal+r.proTotal)/s.price).toFixed(1)}% of price`,"",null,"muted");
 
   const sTot=r.seller.reduce((a,b)=>a+b.v,0);
   $("sellerDetail").innerHTML=`<span class="label">Seller costs on a ${fmt(s.price)} sale</span>`+r.seller.map(i=>lineHTML(i.n,fmt(i.v))).join("")
@@ -995,17 +1019,17 @@ $("copyBtn").addEventListener("click",()=>{
 cn?`Prepared for ${cn}`:null,
 pa?`Property: ${pa}`:null,
 `${cityLabel(r.city)} · ${fmt(s.price)} purchase`,
-`${({conv:"Conventional",fha:"FHA",va:"VA"})[s.loan]} ${s.term}-yr at ${s.rate}% · ${+s.downPct.toFixed(2)}% down (${fmt(r.down)})`,
+loanDesc(r),
 ``,
 `Estimated monthly payment: ${fmt(r.total)}`,
-`  Principal & interest: ${fmt(r.pi)}`,
+r.cash?null:`  Principal & interest: ${fmt(r.pi)}`,
 `  Property taxes: ${fmt(r.tax)} (${r.mills.toFixed(2)} mills, ${s.pre?"homestead":"non-homestead"})`,
 `  Homeowners insurance: ${fmt(r.ins)}`,
 r.mi?`  ${r.miLabel}: ${fmt(r.mi)}  (without it: ${fmt(r.total-r.mi)})`:null,
 s.hoa?`  HOA: ${fmt(s.hoa)}`:null,
 ``,
 `Cash to close: ${fmt(r.bring)}`,
-`  Down payment ${fmt(r.down)} + closing costs ${fmt(r.ccTotal)} + prepaids/escrow ${fmt(r.ppTotal)}${r.proTotal?` + tax reimbursement to seller ${fmt(r.proTotal)}`:""}${s.pp.sellerCredit?` − seller credit ${fmt(s.pp.sellerCredit)}`:""} − earnest money ${fmt(r.emd)}`,
+`  ${r.cash?"Purchase price":"Down payment"} ${fmt(r.down)} + closing costs ${fmt(r.ccTotal)} + ${r.cash?"prepaid insurance":"prepaids/escrow"} ${fmt(r.ppTotal)}${r.proTotal?` + tax reimbursement to seller ${fmt(r.proTotal)}`:""}${s.pp.sellerCredit?` − seller credit ${fmt(s.pp.sellerCredit)}`:""} − earnest money ${fmt(r.emd)}`,
 ``,
 `Estimates only; your lender's Loan Estimate is final.`,
 `Frank Lucido, REALTOR® · Sine & Monaghan LLC · Grosse Pointe`
@@ -1080,7 +1104,7 @@ function requestText(short){
     $("rConsent").checked?`OK to call or text me`:`Please contact me by email only`].filter(Boolean);
   const prop=$("propAddr").value.trim();
   const scen=[prop&&`Property: ${prop}`,`${r.city.n} (${r.city.s} schools) · ${fmt(s.price)}`,
-    `${({conv:"Conventional",fha:"FHA",va:"VA"})[s.loan]} ${s.term}-yr at ${s.rate}% · ${+s.downPct.toFixed(2)}% down (${fmt(r.down)})`,
+    loanDesc(r),
     `Est. monthly payment: ${fmt(r.total)}${r.mi?` (${fmt(r.total-r.mi)} without ${s.loan==="fha"?"MIP":"PMI"})`:""}`,
     `Est. cash to close: ${fmt(r.bring)}`].filter(Boolean);
   const msg=v("rMsg");
@@ -1092,7 +1116,7 @@ function leadDetails(){
     $("rPre").value&&`Pre-approved: ${$("rPre").value}`, $("rSell").checked&&`Has a home to sell`, $("rValue").checked&&`Wants a free home value estimate`,
     $("rConsent").checked?`OK to call or text`:`Email only, please`, v("rMsg")&&`Message: ${v("rMsg")}`,
     ` `, `Estimator scenario:`, `${r.city.n} (${r.city.s} schools) · ${fmt(s.price)} · ${s.pre?"primary home":"investment/2nd home"}`,
-    `${({conv:"Conventional",fha:"FHA",va:"VA"})[s.loan]} ${s.term}-yr at ${s.rate}% · ${+s.downPct.toFixed(2)}% down (${fmt(r.down)})`,
+    loanDesc(r),
     `Est. monthly ${fmt(r.total)}${r.mi?` (${fmt(r.total-r.mi)} without ${s.loan==="fha"?"MIP":"PMI"})`:""} · Est. cash to close ${fmt(r.bring)}`
   ].filter(Boolean).join("\n").replace(/^ $/m,"").slice(0,3500);
 }
@@ -1164,7 +1188,7 @@ async function buildPDF(){
   const who=[cn?`Prepared for ${cn}`:null, pa?`Property: ${pa}`:null, today].filter(Boolean).join("   ·   ");
   txt(who,M,y,{sz:11,b:1});
   y+=18;
-  txt(`${r.city.n} — ${r.city.s} schools  ·  ${pm(s.price)} purchase  ·  ${({conv:"Conventional",fha:"FHA",va:"VA"})[s.loan]} ${s.term}-yr at ${s.rate}%  ·  ${+s.downPct.toFixed(2)}% down`,M,y,{sz:9.5,c:MUTED});
+  txt(`${r.city.n} — ${r.city.s} schools  ·  ${pm(s.price)} purchase  ·  ${r.cash?"Cash purchase (no mortgage)":`${({conv:"Conventional",fha:"FHA",va:"VA"})[s.loan]} ${s.term}-yr at ${s.rate}%  ·  ${+s.downPct.toFixed(2)}% down`}`,M,y,{sz:9.5,c:MUTED});
   if(s.loan==="fha"&&r.base>FHA_LIMIT){y+=14;txt(`Note: this loan is over the ${pm(FHA_LIMIT)} FHA limit for this county. FHA can't finance this amount as shown.`,M,y,{sz:9,b:1,c:[168,90,27]});}
 
   // two boxes
@@ -1179,13 +1203,13 @@ async function buildPDF(){
       txt(l.k,x+14,ly,{sz:9.5,b:l.b,c:l.m?MUTED:INK});txt(l.v,x+bw-14,ly,{sz:9.5,b:l.b,c:l.m?MUTED:INK,a:"right"});ly+=15;
     });
   };
-  const mLines=[{k:"Principal & interest",v:pm(r.pi)},{k:$("pdfTax").checked?`Property taxes (${pm(r.taxYr)}/yr · ${r.mills.toFixed(2)} mills)`:`Property taxes (${r.mills.toFixed(2)} mills, ${s.pre?"homestead":"non-homestead"})`,v:pm(r.tax),b:$("pdfTax").checked?1:0},{k:r.floodYr?"Insurance (home + flood)":"Homeowners insurance",v:pm(r.ins)}];
+  const mLines=[...(r.cash?[]:[{k:"Principal & interest",v:pm(r.pi)}]),{k:$("pdfTax").checked?`Property taxes (${pm(r.taxYr)}/yr · ${r.mills.toFixed(2)} mills)`:`Property taxes (${r.mills.toFixed(2)} mills, ${s.pre?"homestead":"non-homestead"})`,v:pm(r.tax),b:$("pdfTax").checked?1:0},{k:r.floodYr?"Insurance (home + flood)":"Homeowners insurance",v:pm(r.ins)}];
   if(r.mi) mLines.push({k:r.miLabel,v:pm(r.mi)});
   if(r.hoa) mLines.push({k:"HOA",v:pm(r.hoa)});
-  mLines.push({k:`Loan ${pm(r.loan)} · LTV ${r.ltv.toFixed(1)}%`,v:"",m:1,rule:1});
+  mLines.push(r.cash?{k:"Cash purchase: no mortgage payment",v:"",m:1,rule:1}:{k:`Loan ${pm(r.loan)} · LTV ${r.ltv.toFixed(1)}%`,v:"",m:1,rule:1});
   if(r.mi) mLines.push({k:`Without ${s.loan==="fha"?"MIP":"PMI"}`,v:pm(r.total-r.mi),b:1});
   box(M,"ESTIMATED MONTHLY PAYMENT",pm(r.total)+" / mo",mLines,[255,255,255]);
-  const cLines=[{k:`Down payment (${+s.downPct.toFixed(2)}%)`,v:pm(r.down)},{k:"Closing costs",v:pm(r.ccTotal)},{k:"Prepaids & escrow",v:pm(r.ppTotal)}];
+  const cLines=[{k:r.cash?"Purchase price (cash)":`Down payment (${+s.downPct.toFixed(2)}%)`,v:pm(r.down)},{k:"Closing costs",v:pm(r.ccTotal)},{k:r.cash?"Prepaid insurance":"Prepaids & escrow",v:pm(r.ppTotal)}];
   if(r.proTotal) cLines.push({k:"Tax reimbursement to seller",v:pm(r.proTotal)});
   if(s.pp.sellerCredit) cLines.push({k:"Seller credit",v:pm(-s.pp.sellerCredit)});
   cLines.push({k:"Total funds needed",v:pm(r.funds),b:1,rule:1});
@@ -1193,7 +1217,8 @@ async function buildPDF(){
   box(M+bw+16,"BRING TO CLOSING",pm(r.bring),cLines,SOFT);
 
   // down payment table
-  y+=bh+26; txt("Down payment options",M,y,{sz:12,b:1,c:NAVY}); y+=8;
+  y+=bh+26;
+  if(!r.cash){ txt("Down payment options",M,y,{sz:12,b:1,c:NAVY}); y+=8;
   const cols=[{h:"Down",x:M+6,a:"left"},{h:"Down $",x:M+130},{h:"Loan",x:M+210},{h:"P&I",x:M+280},{h:s.loan==="fha"?"MIP":"PMI",x:M+335},{h:"Monthly",x:M+398},{h:"No PMI",x:M+452},{h:"Cash to close",x:W-M-6}];
   y+=14; cols.forEach(c=>txt(c.h.toUpperCase(),c.x,y,{sz:7.5,b:1,c:MUTED,a:c.a||"right"}));
   const rows=[3,5,10,15,20,25].filter(p=>p>=minDown(s.loan)); if(s.loan==="fha"&&!rows.includes(3.5)) rows.unshift(3.5);
@@ -1205,6 +1230,7 @@ async function buildPDF(){
     const v=[`${+p.toFixed(2)}%`,pm(x.down),pm(x.loan),pm(x.pi),x.mi?pm(x.mi):"—",pm(x.total),pm(x.total-x.mi),pm(x.bring)];
     cols.forEach((c,i)=>txt(v[i],c.x,y,{sz:9,b:p===s.downPct,a:c.a||"right"}));
   });
+  } else { y-=24; }
 
   // closing detail
   y+=24; const colW=(W-2*M-24)/2;
