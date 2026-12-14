@@ -134,6 +134,11 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .amt.pct{width:78px!important}
 .pdfopt{display:flex;align-items:center;gap:6px;color:#fff;font-size:13px;font-weight:600;cursor:pointer;padding:0 4px}
 .pdfopt input{width:16px;height:16px;margin:0;accent-color:#fff}
+.taxsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}
+.taxsteps .st{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface)}
+.taxsteps .st .n{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.taxsteps .st.hl{border:2px solid var(--brass);background:var(--brass-soft)}
+.taxsteps .st.hl .n{color:var(--brass)}
 .emdcash{margin-top:8px;border:2px solid var(--brass);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;background:var(--brass-soft)}
 .emdcash .k{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
 .emdcash .v{font-size:26px;font-weight:800;color:var(--brass);font-variant-numeric:tabular-nums}
@@ -378,7 +383,7 @@ textarea#fallback{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospa
     <div class="results">
       <section class="panel hero" aria-live="polite">
         <div>
-          <span class="label">Estimated monthly payment</span>
+          <span class="label">Expected monthly payment</span>
           <div class="fig" id="mTotal">$0</div>
           <div class="bar" id="mBar"></div>
           <div class="lines" id="mLines"></div>
@@ -390,6 +395,12 @@ textarea#fallback{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospa
           <div class="fig" id="cTotal">$0</div>
           <div class="lines" id="cLines"></div>
         </div>
+      </section>
+
+      <section class="panel" id="taxPanel">
+        <div class="sechead"><h2>How your property taxes are figured</h2><span class="hint" id="taxCity"></span></div>
+        <div class="taxsteps" id="taxSteps"></div>
+        <div class="note" id="taxExplain" style="margin:10px 0 0"></div>
       </section>
 
       <section class="panel" id="loanLimits">
@@ -910,6 +921,21 @@ function render(){
   if(!r.cash && rateAgeDays()>14) fl.push(`<span class="pill warn">Market rate last updated ${rateAsOfTxt()}; check today's rate with your lender</span>`);
   $("flags").innerHTML=fl.join("");
 
+  // property tax explainer
+  $("taxCity").textContent=`${cityLabel(r.city)} · ${s.pre?"primary home (homestead)":"investment / 2nd home"}`;
+  $("taxSteps").innerHTML=[
+    ["1 · Purchase price",fmt(s.price),""],
+    ["2 · Taxable value (50% of price)",fmt(s.price*0.5),""],
+    [`3 · ${r.city.n} millage`,`${r.mills.toFixed(2)} mills`,`$${(r.mills).toFixed(2)} per $1,000 of taxable value`],
+    ["4 · Your yearly taxes",fmt(r.taxYr),`${fmt(r.tax)} a month`,1]
+  ].map(x=>`<div class="st${x[3]?" hl":""}"><span class="hint">${x[0]}</span><div class="n">${x[1]}</div>${x[2]?`<span class="hint">${x[2]}</span>`:""}</div>`).join("");
+  $("taxExplain").innerHTML=`<b>How Michigan figures it</b><ul style="margin:6px 0 0;padding-left:18px">`
+    +`<li>When a home sells, the assessor resets its taxable value the next year to half its market value. Your purchase price is the best guide to that value.</li>`
+    +`<li>Your taxes = taxable value × ${esc(r.city.n)}${/s$/.test(r.city.n)?"'":"'s"} millage (${r.mills.toFixed(2)} mills = $${r.mills.toFixed(2)} for every $1,000).</li>`
+    +`<li>After that reset, your taxable value can only go up each year by the <b>lower</b> of two numbers: inflation or 5%. For 2026 that cap was 2.7%.</li>`
+    +`<li>The seller's bill is usually lower because their value has been capped for years, so expect your bill to go up the year after you buy.</li>`
+    +`<li>Millage changes a little each year; the ${esc(r.city.n)} assessor sets the final number.</li></ul>`;
+
   // EMD box in the inputs
   if(act!==$("emdMain")) $("emdMain").value = s.pp.emdMode==="amt" ? fmt(r.emd) : "";
   $("emdMain").placeholder = `Est. ${fmt(r.emd)} (${+(s.pp.emdPct||0)}% of price) · type the actual EMD`;
@@ -1051,7 +1077,7 @@ pa?`Property: ${pa}`:null,
 `${cityLabel(r.city)} · ${fmt(s.price)} purchase`,
 loanDesc(r),
 ``,
-`Estimated monthly payment: ${fmt(r.total)}`,
+`Expected monthly payment: ${fmt(r.total)}`,
 r.cash?null:`  Principal & interest: ${fmt(r.pi)}`,
 `  Property taxes: ${fmt(r.tax)} (${r.mills.toFixed(2)} mills, ${s.pre?"homestead":"non-homestead"})`,
 `  Homeowners insurance: ${fmt(r.ins)}`,
@@ -1135,7 +1161,7 @@ function requestText(short){
   const prop=$("propAddr").value.trim();
   const scen=[prop&&`Property: ${prop}`,`${r.city.n} (${r.city.s} schools) · ${fmt(s.price)}`,
     loanDesc(r),
-    `Est. monthly payment: ${fmt(r.total)}${r.mi?` (${fmt(r.total-r.mi)} without ${s.loan==="fha"?"MIP":"PMI"})`:""}`,
+    `Expected monthly payment: ${fmt(r.total)}${r.mi?` (${fmt(r.total-r.mi)} without ${s.loan==="fha"?"MIP":"PMI"})`:""}`,
     `Est. cash to close: ${fmt(r.bring)}`].filter(Boolean);
   const msg=v("rMsg");
   return (short?"Hi Frank, please reach out to me.":"Hi Frank,\n\nI used your Buyer Cost Estimator and would like you to reach out.")+"\n\n"+who.join("\n")+(msg?`\n\n${msg}`:"")+"\n\nWhat I looked at:\n"+scen.join("\n");
@@ -1147,7 +1173,7 @@ function leadDetails(){
     $("rConsent").checked?`OK to call or text`:`Email only, please`, v("rMsg")&&`Message: ${v("rMsg")}`,
     ` `, `Estimator scenario:`, `${r.city.n} (${r.city.s} schools) · ${fmt(s.price)} · ${s.pre?"primary home":"investment/2nd home"}`,
     loanDesc(r),
-    `Est. monthly ${fmt(r.total)}${r.mi?` (${fmt(r.total-r.mi)} without ${s.loan==="fha"?"MIP":"PMI"})`:""} · Est. cash to close ${fmt(r.bring)}`
+    `Expected monthly ${fmt(r.total)}${r.mi?` (${fmt(r.total-r.mi)} without ${s.loan==="fha"?"MIP":"PMI"})`:""} · Est. cash to close ${fmt(r.bring)}`
   ].filter(Boolean).join("\n").replace(/^ $/m,"").slice(0,3500);
 }
 function refreshReach(){
@@ -1238,7 +1264,7 @@ async function buildPDF(){
   if(r.hoa) mLines.push({k:"HOA",v:pm(r.hoa)});
   mLines.push(r.cash?{k:"Cash purchase: no mortgage payment",v:"",m:1,rule:1}:{k:`Loan ${pm(r.loan)} · LTV ${r.ltv.toFixed(1)}%`,v:"",m:1,rule:1});
   if(r.mi) mLines.push({k:`Without ${s.loan==="fha"?"MIP":"PMI"}`,v:pm(r.total-r.mi),b:1});
-  box(M,"ESTIMATED MONTHLY PAYMENT",pm(r.total)+" / mo",mLines,[255,255,255]);
+  box(M,"EXPECTED MONTHLY PAYMENT",pm(r.total)+" / mo",mLines,[255,255,255]);
   const cLines=[{k:r.cash?"Purchase price (cash)":`Down payment (${+s.downPct.toFixed(2)}%)`,v:pm(r.down)},{k:"Closing costs",v:pm(r.ccTotal)},{k:r.cash?"Prepaid insurance":"Prepaids & escrow",v:pm(r.ppTotal)}];
   if(r.proTotal) cLines.push({k:"Tax reimbursement to seller",v:pm(r.proTotal)});
   if(s.pp.sellerCredit) cLines.push({k:"Seller credit",v:pm(-s.pp.sellerCredit)});
