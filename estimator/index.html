@@ -1605,7 +1605,10 @@ function pdfFile(){ try{ return new File([lastPdf.blob], lastPdf.filename, {type
 function canSharePdf(){ const f=pdfFile(); try{ return !!(f && navigator.canShare && navigator.canShare({files:[f]})); }catch(e){ return false; } }
 async function sharePdf(){
   const f=pdfFile(); const who=$("clientName").value.trim();
-  await navigator.share({files:[f], title:lastPdf.filename.replace(/\.pdf$/i,""), text:`Payment estimate${who?" for "+who:""} from Frank Lucido, REALTOR® · 586-419-7607`});
+  const q=scenarioParams(), url=SHARE_URL+([...q.keys()].length?"#"+q.toString():"");
+  const r=calc();
+  await navigator.share({files:[f], title:lastPdf.filename.replace(/\.pdf$/i,""), url,
+    text:`Hi${who?" "+(who.split(/\s+/).length>1?who.split(/\s+/).slice(0,-1).join(" "):who):""}, here's your payment estimate from Frank Lucido, REALTOR®: about ${fmt(r.total)} a month and ${fmt(r.bring)} cash to close. The PDF is attached, and the link opens the same numbers so you can try your own. Questions? Call or text me at 586-419-7607.`});
 }
 function pdfSendButtons(note){
   pdfStatus(`<span>${note||`<b>${esc(lastPdf.filename)}</b> is ready.`}</span><button class="btn" type="button" id="sendPdfNow">Text or email this PDF</button><button class="btn ghost" type="button" id="savePdfNow">Save a copy</button>`);
