@@ -123,8 +123,8 @@ def build(src: str) -> str:
   if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 })();
 """ % {"sms": SMS, "mail": MAIL}
-    s = sub(s, "\nbuildCitySelect();buildDownChips();buildCostEditor();renderContactQR();render();\n",
-            "\nbuildCitySelect();buildDownChips();buildCostEditor();renderContactQR();render();\n" + site_js)
+    s = sub(s, "\napplyScenario();buildCitySelect();buildDownChips();buildCostEditor();renderContactQR();render();\n",
+            "\napplyScenario();buildCitySelect();buildDownChips();buildCostEditor();renderContactQR();render();\n" + site_js)
     return s
 
 if __name__ == "__main__":

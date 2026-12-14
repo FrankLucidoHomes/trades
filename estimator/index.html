@@ -152,6 +152,8 @@ details.more>summary .hint{display:block;font-weight:400}
 details.more[open]>summary{margin-bottom:10px}
 details.more .field{margin-top:12px}
 .pdfgo{display:flex;flex-direction:column;gap:8px}
+.sharerow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.sharerow .btn{width:100%}
 .pdfgo .btn{font-size:17px;padding:14px 18px;width:100%}
 .pdfgo .pdfopt{color:var(--ink);font-size:14px;display:flex;align-items:center;gap:8px}
 .bandmore{border-top:0;padding-top:4px;flex:1 1 100%;order:3}
@@ -293,7 +295,7 @@ textarea#fallback{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospa
       <details class="bandmore">
         <summary>More: share, save, copy</summary>
         <div class="row reachbtns" id="bandMoreRow"><a href="mailto:frankjr@fjlucido.com?subject=Buyer%20Cost%20Estimator&amp;body=Hi%20Frank%2C%0A%0A">Email Frank</a><a class="save" href="frank-lucido.vcf" download="Frank Lucido.vcf">Save Frank to my contacts</a>
-          <button class="btn ghost" type="button" id="shareBtn">Share this app</button>
+          <button class="btn ghost" type="button" id="shareBtn">Share</button>
           <button class="btn ghost" type="button" id="homeBtn" aria-expanded="false" aria-controls="homePanel">Add to my home screen</button>
           <button class="btn ghost" id="copyBtn" type="button">Copy summary</button>
         </div>
@@ -430,6 +432,7 @@ textarea#fallback{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospa
 
       <div class="pdfgo">
         <button class="btn" type="button" id="pdfGo">Done? Get my PDF</button>
+        <button class="btn ghost shareNums" type="button">Share these numbers</button>
         <label class="pdfopt"><input type="checkbox" id="pdfTax"> Include property tax details</label>
       </div>
     </form>
@@ -450,7 +453,7 @@ textarea#fallback{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospa
           <span class="label">Bring to closing</span>
           <div class="fig" id="cTotal">$0</div>
           <div class="lines" id="cLines"></div>
-          <button class="btn" id="pdfBtn" type="button" style="margin-top:12px;width:100%">Get my PDF</button>
+          <div class="sharerow"><button class="btn" id="pdfBtn" type="button">Get my PDF</button><button class="btn ghost shareNums" type="button">Share these numbers</button></div>
         </div>
       </section>
 
@@ -606,7 +609,7 @@ textarea#fallback{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospa
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 /* ===== DATA BLOCK — the weekly update edits only this block ===== */
-const RATES = {asOf:"2026-12-03", r30:7.21, r15:6.50, source:"Freddie Mac PMMS"};
+const RATES = {asOf:"2026-12-10", r30:7.23, r15:6.51, source:"Freddie Mac PMMS"};
 const MILLAGE_YEAR = 2025;
 const CONTACT = {first:"Frank", last:"Lucido", phone:"586-419-7607", phoneIntl:"+15864197607", email:"frankjr@fjlucido.com", org:"Sine & Monaghan LLC", title:"REALTOR", city:"Grosse Pointe", state:"MI"};
 const LEAD_FORM = {base:"https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=i9BQx0PQNkCjJwjMptqkHEtGTma5L_FMhGDuB7NnE2lURFJLSDZDVkgwQTEwQzVYNU5SMktCTTNMRy4u",
@@ -702,7 +705,7 @@ const CITIES = [
 CITIES.forEach((c,i)=>c.id=i);
 
 const CONFORMING = 855400; // 2027 FHFA baseline one-unit limit (announced Nov 24, 2026; was $832,750 in 2026)
-const FHA_LIMIT = 541287; // 2026 FHA one-unit limit, Wayne / Macomb / Oakland
+const FHA_LIMIT = new Date()>=new Date(2027,0,1) ? 556010 : 541287; // FHA one-unit limit, Wayne / Macomb / Oakland (2027 = national floor $556,010, from Jan 1, 2027)
 const rateAgeDays = ()=>Math.floor((new Date()-parseDate(RATES.asOf))/864e5);
 const rateAsOfTxt = ()=>{const d=parseDate(RATES.asOf);return `${d.getMonth()+1}/${d.getDate()}/${String(d.getFullYear()).slice(2)}`;};
 const DEFAULT_CC = [
@@ -1103,7 +1106,7 @@ function render(){
   $("taxExplain").innerHTML=`<ul style="margin:0;padding-left:18px">`
     +`<li>When a home sells, the assessor resets its taxable value the next year to half its market value. Your purchase price is the best guide to that value.</li>`
     +`<li>Your taxes = taxable value × ${esc(r.city.n)}${/s$/.test(r.city.n)?"'":"'s"} millage (${r.mills.toFixed(2)} mills = $${r.mills.toFixed(2)} for every $1,000).</li>`
-    +`<li>After that reset, your taxable value can only go up each year by the <b>lower</b> of two numbers: inflation or 5%. For 2026 that cap was 2.7%.</li>`
+    +`<li>After that reset, your taxable value can only go up each year by the <b>lower</b> of two numbers: inflation or 5%. The cap is 2.7% for 2026 and 3.4% for 2027.</li>`
     +`<li>The seller's bill is usually lower because their value has been capped for years, so expect your bill to go up the year after you buy.</li>`
     +`<li>Millage changes a little each year; the ${esc(r.city.n)} assessor sets the final number.</li></ul>`;
 
@@ -1299,14 +1302,51 @@ $("copyContact").addEventListener("click",()=>{
 /* ---------- Share this app ---------- */
 const SHARE_URL="https://franklucidohomes.github.io/trades/estimator/";
 const SHARE_TEXT="Here's Frank Lucido's Buyer Cost Estimator. See the monthly payment, property taxes by city and cash to close on any home in Metro Detroit. Save it to your home screen:";
-$("shareBtn").addEventListener("click",async()=>{
-  const btn=$("shareBtn"), full=SHARE_TEXT+" "+SHARE_URL;
-  try{ if(navigator.share){ await navigator.share({title:"Lucido Sales Buyer Cost Estimator Tool",text:SHARE_TEXT,url:SHARE_URL}); return; } }
+/* ---------- Share: a link that opens with these numbers ---------- */
+const SCEN_KEYS={p:"price",c:"cityId",l:"loan",d:"downPct",t:"term",r:"rate",b:"buydown",h:"hoa",f:"flood",rp:"reservePct",cd:"closeDate"};
+function scenarioParams(){
+  const q=new URLSearchParams();
+  Object.entries(SCEN_KEYS).forEach(([k,f])=>{ if(JSON.stringify(state[f])!==JSON.stringify(INITIAL[f])) q.set(k,state[f]); });
+  if(state.pre!==INITIAL.pre) q.set("o",state.pre?1:0);
+  if(state.insOverride!=null) q.set("i",state.insOverride);
+  if(state.sumBill!=null) q.set("sb",state.sumBill);
+  if(state.winBill!=null) q.set("wb",state.winBill);
+  if(state.pp.emdMode==="amt") q.set("e",state.pp.emdAmt||0);
+  if(state.pp.sellerCredit) q.set("sc",state.pp.sellerCredit);
+  const n=$("clientName").value.trim(), a=$("propAddr").value.trim();
+  if(n) q.set("n",n); if(a) q.set("a",a);
+  return q;
+}
+function applyScenario(){
+  const h=(location.hash||"").replace(/^#/,""); if(!h||h==="client") return;
+  const q=new URLSearchParams(h); const nums=["price","cityId","downPct","term","rate","hoa","flood","reservePct"];
+  Object.entries(SCEN_KEYS).forEach(([k,f])=>{ if(q.has(k)){ const v=q.get(k); state[f]= nums.includes(f)?num(v):v; } });
+  if(q.has("o")) state.pre=q.get("o")==="1";
+  if(q.has("i")) state.insOverride=num(q.get("i"));
+  if(q.has("sb")) state.sumBill=num(q.get("sb"));
+  if(q.has("wb")) state.winBill=num(q.get("wb"));
+  if(q.has("e")){ state.pp.emdMode="amt"; state.pp.emdAmt=num(q.get("e")); }
+  if(q.has("sc")) state.pp.sellerCredit=num(q.get("sc"));
+  if(!CITIES[state.cityId]) state.cityId=INITIAL.cityId;
+  if(!["conv","fha","va","cash"].includes(state.loan)) state.loan=INITIAL.loan;
+  if(!["none","10","21"].includes(state.buydown)) state.buydown="none";
+  if(q.has("n")) $("clientName").value=q.get("n");
+  if(q.has("a")) $("propAddr").value=q.get("a");
+  if(q.has("sb")||q.has("wb")||q.has("b")&&q.get("b")!=="none"||q.has("cd")) $("moreInputs").open=true;
+  try{updatePrepared();}catch(e){}
+}
+async function shareNumbers(btn){
+  const q=scenarioParams(), has=[...q.keys()].length>0, r=calc();
+  const url=SHARE_URL+(has?"#"+q.toString():"");
+  const who=$("propAddr").value.trim()||fmt(r.s.price)+" home in "+r.city.n;
+  const text= has ? `Here are the numbers for ${who} from Frank Lucido's Buyer Cost Estimator: about ${fmt(r.total)} a month and ${fmt(r.bring)} cash to close. Tap to see the details or try your own numbers:` : SHARE_TEXT;
+  try{ if(navigator.share){ await navigator.share({title:"Lucido Sales Buyer Cost Estimator",text,url}); return; } }
   catch(e){ if(e&&e.name==="AbortError") return; }
-  const shown=()=>{flash(btn,"Share this app",null,null,false);pdfStatus(`<span>Copy this link and send it by text or email: <b style="user-select:all;overflow-wrap:anywhere">${esc(SHARE_URL)}</b></span>`);};
-  try{ await navigator.clipboard.writeText(full); flash(btn,"Link copied ✓"); pdfStatus("<span>Link copied. Paste it into a text or email to share the estimator.</span>"); }
-  catch(_){ shown(); }
-});
+  try{ await navigator.clipboard.writeText(text+" "+url); flash(btn,"Link copied ✓"); pdfStatus("<span>Link copied with your numbers. Paste it into a text or email.</span>"); }
+  catch(_){ pdfStatus(`<span>Copy this link and send it by text or email: <b style="user-select:all;overflow-wrap:anywhere">${esc(url)}</b></span>`); }
+}
+$("shareBtn").addEventListener("click",()=>shareNumbers($("shareBtn")));
+document.querySelectorAll(".shareNums").forEach(b=>b.addEventListener("click",()=>shareNumbers(b)));
 
 /* ---------- Save to home screen ---------- */
 (function(){
@@ -1603,7 +1643,7 @@ $("pdfBtn").addEventListener("click",async()=>{
   finally{ btn.disabled=false; btn.textContent="Get my PDF"; }
 });
 
-buildCitySelect();buildDownChips();buildCostEditor();renderContactQR();render();
+applyScenario();buildCitySelect();buildDownChips();buildCostEditor();renderContactQR();render();
 
 /* ---------- Public-site extras ---------- */
 (function(){
