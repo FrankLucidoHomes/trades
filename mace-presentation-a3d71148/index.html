@@ -1,6 +1,6 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Juniper CMA"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0d2a5e"><meta name="robots" content="noindex">
-<meta property="og:title" content="31566 Juniper Lane · Listing Presentation"><meta property="og:description" content="Prepared for William &amp; Sylvia Mace · Frank Lucido, REALTOR® · Top 5% All-Star"><meta property="og:image" content="https://franklucidohomes.github.io/trades/mace-presentation-a3d71148/card-v2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://franklucidohomes.github.io/trades/mace-presentation-a3d71148/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Listing Presentation · 31566 Juniper Lane · Frank Lucido</title>
+<meta property="og:title" content="31566 Juniper Lane · Listing Presentation"><meta property="og:description" content="Prepared for William &amp; Sylvia Mace · Frank Lucido, REALTOR® · Top 5% All-Star"><meta property="og:image" content="https://franklucidohomes.github.io/trades/mace-presentation-a3d71148/card-v3.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://franklucidohomes.github.io/trades/mace-presentation-a3d71148/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Listing Presentation · 31566 Juniper Lane · Frank Lucido</title>
 <style>
 @media screen {
  html,body{background:#e9eef6;overflow-x:hidden}
@@ -261,24 +261,86 @@ table.comps td { padding:3px 3px; }
 .maplegend { font-size:7.4pt; }
 .map { max-height:5.3in; }
 blockquote { font-size:8.6pt; padding:9px 12px; margin-bottom:10px; }
+/* photos pages */
+.hl-grid { display:grid; grid-template-columns: 1.55fr 1fr; grid-template-rows: 3.1in 2.3in; gap:10px; margin:8px 0 12px; }
+.hl { margin:0; position:relative; border-radius:10px; overflow:hidden; border:2px solid var(--navy); }
+.hl img { width:100%; height:100%; object-fit:cover; display:block; }
+.hl.big { grid-column:1; grid-row:1; } .hl.tall { grid-column:2; grid-row:1 / span 2; } .hl:nth-child(3) { grid-column:1; grid-row:2; }
+.hl figcaption { position:absolute; left:0; right:0; bottom:0; background:rgba(14,42,92,.88); color:#dbe6f8; font-size:8.4pt; padding:7px 10px; line-height:1.3; }
+.hl figcaption b { display:block; color:#fff; font-family:'Lora'; font-size:11.5pt; }
+.vidbox { display:flex; gap:14px; align-items:center; background:var(--sky); border-radius:10px; padding:10px 14px; border-left:5px solid var(--gold); }
+.vidbox .play { width:.55in; height:.55in; border-radius:50%; background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:center; font-size:16pt; flex:none; }
+.vidbox b { display:block; color:var(--navy); font-family:'Lora'; font-size:12pt; } .vidbox span { font-size:9pt; color:var(--muted); }
+.prepgrid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:6px 0 8px; }
+.prep { display:grid; grid-template-columns:1.15in 1fr; gap:9px; background:#F7F9FD; border-radius:9px; padding:6px; border-top:3px solid var(--blue); }
+.prep img { width:1.15in; height:1.05in; object-fit:cover; border-radius:6px; }
+.prep b { display:block; color:var(--navy); font-family:'Lora'; font-size:10.5pt; }
+.prep span { display:block; font-size:7.9pt; line-height:1.3; }
+.prep em { display:inline-block; font-style:normal; font-weight:800; color:var(--navy); background:#FFF7E0; border-radius:10px; padding:1px 7px; font-size:7.8pt; margin-top:3px; }
+.scgrid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:8px 0 10px; }
+.sc { background:#F7F9FD; border-radius:10px; padding:9px 9px 10px; border-top:4px solid var(--blue); display:flex; flex-direction:column; }
+.sc.best { background:#EEF3FC; border-top-color:var(--navy); box-shadow:0 0 0 2px var(--navy) inset; }
+.sc-h { font-family:'Lora'; font-weight:700; color:var(--navy); font-size:11.5pt; }
+.sc-p { font-family:'Lora'; font-weight:700; font-size:17pt; color:var(--navy); margin-top:4px; }
+.sc-psf { font-size:7.8pt; color:#556; margin-bottom:6px; }
+.sc-row { display:flex; justify-content:space-between; gap:4px; font-size:7.9pt; border-top:1px solid #DCE3EF; padding:3px 0; }
+.sc-row b { color:var(--navy); text-align:right; }
+.sc-row b.up { color:#1B7A3A; }
+.sc-what { font-size:7.9pt; line-height:1.3; margin-top:6px; font-weight:600; }
+.sc-why { font-size:7.8pt; line-height:1.3; margin-top:5px; color:#445; }
+.prepgrid { gap:6px; margin:4px 0 6px; }
+.prep { grid-template-columns:1in 1fr; padding:5px; }
+.prep img { width:1in; height:.86in; }
+.sc-row { display:block; }
+.sc-row span { display:block; color:#556; }
+.sc-row b { display:block; text-align:left; font-size:9.5pt; }
+
+.hlrow td{background:#FFF7E0}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 10px}
+.way{background:#F7F9FD;border-radius:10px;border-top:4px solid var(--blue);padding:9px 10px}
+.way .n{font-size:7.5pt;font-weight:800;letter-spacing:.12em;color:var(--blue);text-transform:uppercase}
+.way b{display:block;font-family:Lora;color:var(--navy);font-size:11pt;margin:2px 0}
+.way .v{font-family:Lora;font-weight:700;font-size:18pt;color:var(--navy)}
+.way span{display:block;font-size:7.9pt;line-height:1.3;color:#445}
+.gbox{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:8px 0}
+.gbox div{background:#F7F9FD;border-radius:10px;padding:9px;text-align:center;border-top:4px solid var(--blue)}
+.gbox b{display:block;font-family:Lora;font-size:17pt;color:var(--navy)}
+.gbox span{font-size:8pt}
+.cv-jump{position:absolute;left:.75in;top:7.05in;display:flex;gap:10px;align-items:center;background:#fff;color:var(--navy);text-decoration:none;border-radius:14px;padding:9px 14px 9px 10px;max-width:3.6in;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.cv-jump .jl{width:36px;height:36px;flex:none;border-radius:50%}
+.cv-jump b{display:block;font-size:11pt}.cv-jump small{display:block;font-size:7.6pt;line-height:1.3;color:#334}
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}
+.sm{background:#F7F9FD;border-radius:10px;border-top:4px solid var(--blue);padding:8px 10px 9px 40px;position:relative}
+.sm i{position:absolute;left:10px;top:9px;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-style:normal;font-weight:800;font-size:9pt;display:grid;place-items:center}
+.sm b{display:block;font-family:Lora;color:var(--navy);font-size:10.5pt;margin-bottom:2px}.sm span{font-size:8.3pt;line-height:1.35}.sm span b{display:inline;font-family:inherit;font-size:inherit}
+.sumlv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 10px}
+.sumlv div{background:#EEF3FC;border-radius:10px;padding:8px;text-align:center}
+.sumlv div.best{box-shadow:0 0 0 2px var(--navy) inset}
+.sumlv span{display:block;font-size:8.3pt;font-weight:700;color:var(--navy)}.sumlv b{display:block;font-family:Lora;font-size:15pt;color:var(--navy)}.sumlv small{font-size:7.3pt;color:#445}
+.sumt td{vertical-align:top;font-size:8.4pt}.sumt td:first-child{width:30%}
+.sum-hero{margin-top:10px}.sum-hero .slp-hero{width:100%}
+.sumlv.three{grid-template-columns:repeat(3,1fr)}
+.sumlv em{display:block;font-style:normal;font-weight:800;color:#1B7A3A;font-size:8.5pt;margin-top:3px}
+.ck{color:#1B7A3A;font-weight:800}
 </style></head><body><div class="bar"><div class="t"><b>31566 Juniper Lane · Listing Presentation</b><span>Prepared for William &amp; Sylvia Mace · Frank Lucido, REALTOR®</span></div>
-<button class="hb" onclick="shareIt()">Share</button><a class="hb" href="Mace-Listing-Presentation.pdf" download>PDF</a><a class="hb" href="tel:5864197607">Call Frank</a></div>
-<div class="help"><b>Share</b> sends this page by text or email · <b>PDF</b> downloads a print-ready copy (US Letter, print at actual size) · <b>Call Frank</b> dials 586-419-7607</div><div class="wrap" id="wrap"><section class="page cover">
+<button class="hb" onclick="shareIt()">Share</button><a class="hb" href="#summary">Summary</a><a class="hb" href="Mace-Listing-Presentation.pdf" download>PDF</a><a class="hb" href="tel:5864197607">Call Frank</a></div>
+<div class="help"><b>Share</b> sends this page by text or email · <b>Summary</b> jumps to the 2-page summary that puts it all together · <b>PDF</b> downloads a print-ready copy (US Letter, print at actual size) · <b>Call Frank</b> dials 586-419-7607</div><div class="wrap" id="wrap"><section class="page cover">
   <div class="cv-band"></div>
-  <img src="img/p1-f6a037.png" class="cv-logo">
+  <img src="img/p-1038eb.png" class="cv-logo">
   <div class="cv-kicker">LISTING PRESENTATION</div>
   <h1 class="cv-title">Comparative<br>Market Analysis</h1>
   <div class="cv-addr">31566 Juniper Lane<br><span>Warren, Michigan 48093</span></div>
-  <div class="cv-for">Prepared for <b>William & Sylvia Mace</b><br>November 18, 2026</div>
-  <img src="img/p2-b2ec34.png" class="cv-photo">
+  <div class="cv-for">Prepared for <b>William & Sylvia Mace</b><br>December 17, 2026</div>
+  <img src="img/p-b69268.png" class="cv-photo">
+  <a class="cv-jump" href="#summary"><img class="jl" src="img/p-910303.png"><span><b>Jump to the Summary</b><small>Read through all the details, or jump straight to the page that puts it all together.</small></span></a>
   <div class="cv-quote">“In God we trust. All others bring data.”<span>— W. Edwards Deming</span></div>
   <div class="cv-foot">
     <div><b>S. Frank Lucido</b><br>REALTOR® · Lucido Sales partnered with Sine &amp; Monaghan Realty<br>586-419-7607 · frankjr@fjlucido.com · franklucidohomes.com</div>
-    <div class="cv-badge"><img src="img/p3-964ca5.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
+    <div class="cv-badge"><img src="img/p-efb59a.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
   </div>
 </section><section class="page ">
-  <div class="topbar"><img src="img/p1-f6a037.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
-  <div class="ph"><div class="kicker">Listing Presentation · November 18, 2026</div><h1>Comparative Market Analysis</h1><div class="rule"></div></div>
+  <div class="topbar"><img src="img/p-1038eb.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
+  <div class="ph"><div class="kicker">Listing Presentation · December 17, 2026</div><h1>Comparative Market Analysis</h1><div class="rule"></div></div>
   <div class="content">
 <div class="glance">
   <div class="gl-left">
@@ -301,21 +363,21 @@ blockquote { font-size:8.6pt; padding:9px 12px; margin-bottom:10px; }
   </div>
   <div class="gl-right">
     <div class="eyebrow">Inside this presentation</div>
-    <ol class="toc"><li><span>01</span>About Me</li><li><span>02</span>My Personal Commitment</li><li><span>03</span>Loyalty &amp; Commitment</li><li><span>04</span>Bear Creek Village Map</li><li><span>05</span>Comparable Sales &amp; Actives</li><li><span>06</span>Average Price per Sq. Ft.</li><li><span>07</span>The Value of Your Home</li><li><span>08</span>Suggested Price Range</li><li><span>09</span>Time to Sell</li><li><span>10</span>High / Low Pricing Strategies</li><li><span>11</span>Intelligent Pricing &amp; Timing</li><li><span>12</span>Marketing Action Plan</li><li><span>13</span>Offer Handling Strategy</li><li><span>14</span>Client Testimonials</li><li><span>15</span>Resume</li></ol>
+    <ol class="toc"><li><span>01</span>About Me</li><li><span>02</span>My Personal Commitment</li><li><span>03</span>Loyalty &amp; Commitment</li><li><span>04</span>Bear Creek Village Map</li><li><span>05</span>Comparable Sales &amp; Actives</li><li><span>06</span>Average Price per Sq. Ft.</li><li><span>07</span>Your Value, Three Ways</li><li><span>08</span>The Sales Behind Each Way</li><li><span>09</span>Garage vs. No Garage</li><li><span>10</span>The Value of Your Home</li><li><span>11</span>Your Home: Updated Highlights</li><li><span>12</span>Before We List: Prep Plan</li><li><span>13</span>Your Price by Prep Level</li><li><span>14</span>Suggested Price Range</li><li><span>15</span>Time to Sell</li><li><span>16</span>High / Low Pricing Strategies</li><li><span>17</span>Your Plan: Time on Market &amp; Leverage</li><li><span>18</span>Intelligent Pricing &amp; Timing</li><li><span>19</span>Summary: Your List Price</li><li><span>20</span>Summary: Your Three Options</li><li><span>21</span>Marketing Action Plan</li><li><span>22</span>Offer Handling Strategy</li><li><span>23</span>Client Testimonials</li><li><span>24</span>Resume</li></ol>
   </div>
 </div></div>
   <footer>
-    <img src="img/p4-88941a.jpg" class="fhead">
+    <img src="img/p-009173.jpg" class="fhead">
     <div class="fname"><b>S. Frank Lucido</b><br>REALTOR® · Lucido Sales partnered with Sine &amp; Monaghan Realty<br>Cell 586-419-7607 · frankjr@fjlucido.com · franklucidohomes.com</div>
-    <div class="fbadge"><img src="img/p3-964ca5.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
+    <div class="fbadge"><img src="img/p-efb59a.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
     <div class="pnum">2</div>
   </footer>
 </section><section class="page ">
-  <div class="topbar"><img src="img/p1-f6a037.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
+  <div class="topbar"><img src="img/p-1038eb.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
   <div class="ph"><div class="kicker">Meet Your Agent</div><h1>About Me</h1><div class="rule"></div></div>
   <div class="content">
 <div class="about">
-  <div class="ab-photo"><img src="img/p4-88941a.jpg"><div class="ab-cap"><b>Frank Lucido</b><br>No Pressure, Just Guidance.</div>
+  <div class="ab-photo"><img src="img/p-009173.jpg"><div class="ab-cap"><b>Frank Lucido</b><br>No Pressure, Just Guidance.</div>
     <div class="ab-stat"><b>$14M</b><span>in sales, 2025</span></div>
     <div class="ab-stat"><b>Top 5%</b><span>Hour Real Estate All-Star</span></div>
     <div class="ab-stat"><b>30+ yrs</b><span>professional sales</span></div>
@@ -339,13 +401,13 @@ blockquote { font-size:8.6pt; padding:9px 12px; margin-bottom:10px; }
   </div>
 </div></div>
   <footer>
-    <img src="img/p4-88941a.jpg" class="fhead">
+    <img src="img/p-009173.jpg" class="fhead">
     <div class="fname"><b>S. Frank Lucido</b><br>REALTOR® · Lucido Sales partnered with Sine &amp; Monaghan Realty<br>Cell 586-419-7607 · frankjr@fjlucido.com · franklucidohomes.com</div>
-    <div class="fbadge"><img src="img/p3-964ca5.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
+    <div class="fbadge"><img src="img/p-efb59a.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
     <div class="pnum">3</div>
   </footer>
 </section><section class="page ">
-  <div class="topbar"><img src="img/p1-f6a037.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
+  <div class="topbar"><img src="img/p-1038eb.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
   <div class="ph"><div class="kicker">Meet Your Agent</div><h1>My Personal Commitment</h1><div class="rule"></div></div>
   <div class="content">
 <div class="two">
@@ -357,7 +419,7 @@ blockquote { font-size:8.6pt; padding:9px 12px; margin-bottom:10px; }
     <p class="sig">Regards,<br><span>S. Frank Lucido</span></p>
   </div>
   <div class="track">
-    <div class="trk-top"><img src="img/p3-964ca5.png"><div><b>Proven Track Record</b><br>$14 Million in Sales for 2025</div></div>
+    <div class="trk-top"><img src="img/p-efb59a.png"><div><b>Proven Track Record</b><br>$14 Million in Sales for 2025</div></div>
     <p>Hour Magazine Real Estate All-Star — awarded to the <b>top 5% of Realtors in Metro Detroit</b>.<br><small>Award years 2021, 2022, 2023, 2024, 2025</small></p>
     <div class="pillar"><b>Service</b><span>Building long-term relationships based on trust, care, and personalized customer service.</span></div>
     <div class="pillar"><b>Knowledge</b><span>Providing expert guidance so you can buy or sell with confidence, ensuring a smooth and stress-free experience.</span></div>
@@ -365,17 +427,17 @@ blockquote { font-size:8.6pt; padding:9px 12px; margin-bottom:10px; }
   </div>
 </div></div>
   <footer>
-    <img src="img/p4-88941a.jpg" class="fhead">
+    <img src="img/p-009173.jpg" class="fhead">
     <div class="fname"><b>S. Frank Lucido</b><br>REALTOR® · Lucido Sales partnered with Sine &amp; Monaghan Realty<br>Cell 586-419-7607 · frankjr@fjlucido.com · franklucidohomes.com</div>
-    <div class="fbadge"><img src="img/p3-964ca5.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
+    <div class="fbadge"><img src="img/p-efb59a.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
     <div class="pnum">4</div>
   </footer>
 </section><section class="page ">
-  <div class="topbar"><img src="img/p1-f6a037.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
+  <div class="topbar"><img src="img/p-1038eb.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
   <div class="ph"><div class="kicker">Meet Your Agent</div><h1>Loyalty &amp; Commitment</h1><div class="rule"></div></div>
   <div class="content">
 <div class="loyal">
-  <img src="img/p5-f59ac4.png" class="loy-mark">
+  <img src="img/p-910303.png" class="loy-mark">
   <p class="loy-big">This presentation reflects the <b>care and effort</b> I put into every client relationship.</p>
   <p>Buying or selling a home is one of the largest financial transactions of your life—it deserves <b>careful planning and expert guidance.</b></p>
   <p>Real estate success requires <b>mutual trust and understanding.</b> I take my role seriously, and my goal is to ensure you feel <b>completely confident</b> in our partnership.</p>
@@ -383,16 +445,16 @@ blockquote { font-size:8.6pt; padding:9px 12px; margin-bottom:10px; }
   <div class="loy-sig">— Frank</div>
 </div></div>
   <footer>
-    <img src="img/p4-88941a.jpg" class="fhead">
+    <img src="img/p-009173.jpg" class="fhead">
     <div class="fname"><b>S. Frank Lucido</b><br>REALTOR® · Lucido Sales partnered with Sine &amp; Monaghan Realty<br>Cell 586-419-7607 · frankjr@fjlucido.com · franklucidohomes.com</div>
-    <div class="fbadge"><img src="img/p3-964ca5.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
+    <div class="fbadge"><img src="img/p-efb59a.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
     <div class="pnum">5</div>
   </footer>
 </section><section class="page ">
-  <div class="topbar"><img src="img/p1-f6a037.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
+  <div class="topbar"><img src="img/p-1038eb.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
   <div class="ph"><div class="kicker">The Neighborhood</div><h1>Bear Creek Village Comp Map</h1><div class="rule"></div></div>
   <div class="content">
-<img src="img/p6-e6acc0.png" class="map">
+<img src="img/p-973084.png" class="map">
 <div class="maplegend">
   <div class="mlk"><span class="key star">★</span>Your home &nbsp; <span class="key sold"></span>Sold &nbsp; <span class="key act"></span>Active &nbsp; <span class="key box"></span>Comparable sales area &nbsp; <span class="key dash"></span>Bear Creek Village (outline drawn from the map — approximate)</div>
   <div class="lgrid"><div class="lg"><i class="sold">1</i>31621 Green Meadow Lane</div><div class="lg"><i class="sold">2</i>31421 Oak Tree Court</div><div class="lg"><i class="sold">3</i>31609 Green Meadow Lane</div><div class="lg"><i class="sold">4</i>31890 Ivy Lane</div><div class="lg"><i class="sold">5</i>31773 Ivy Lane</div><div class="lg"><i class="sold">6</i>8092 Willow Lane</div><div class="lg"><i class="sold">7</i>31723 Forest Lane</div><div class="lg"><i class="sold">8</i>8684 Edgewater Lane</div><div class="lg"><i class="sold">9</i>8707 Forest Court</div><div class="lg"><i class="sold">10</i>31610 Green Meadow Lane</div><div class="lg"><i class="sold">11</i>31605 Juniper Lane</div><div class="lg"><i class="sold">12</i>8751 Forest Court</div><div class="lg"><i class="sold">13</i>31872 Ivy Lane</div><div class="lg"><i class="sold">14</i>31401 Pine Tree Court</div><div class="lg"><i class="sold">15</i>8667 Edgewater Lane</div><div class="lg"><i class="sold">16</i>31751 Hickory Lane</div><div class="lg"><i class="sold">17</i>8658 Edgewater Lane</div><div class="lg"><i class="sold">18</i>31806 Ivy Lane</div><div class="lg"><i class="sold">19</i>8673 Edgewater Lane</div><div class="lg"><i class="act">20</i>31684 Bear Creek Boulevard</div><div class="lg"><i class="act">21</i>8529 Dogwood Lane</div><div class="lg"><i class="act">22</i>31672 Bear Creek Boulevard</div></div>
@@ -400,64 +462,112 @@ blockquote { font-size:8.6pt; padding:9px 12px; margin-bottom:10px; }
 <p class="note">Every comparable is a Bear Creek Village condominium per its MLS record. Not included: rentals, withdrawn listings, Bear Creek Villa’s (Villa Lane — a separate complex) and Bear Creek Village II (31477 Bear Creek Blvd).</p>
 </div>
   <footer>
-    <img src="img/p4-88941a.jpg" class="fhead">
+    <img src="img/p-009173.jpg" class="fhead">
     <div class="fname"><b>S. Frank Lucido</b><br>REALTOR® · Lucido Sales partnered with Sine &amp; Monaghan Realty<br>Cell 586-419-7607 · frankjr@fjlucido.com · franklucidohomes.com</div>
-    <div class="fbadge"><img src="img/p3-964ca5.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
+    <div class="fbadge"><img src="img/p-efb59a.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
     <div class="pnum">6</div>
   </footer>
 </section><section class="page ">
-  <div class="topbar"><img src="img/p1-f6a037.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
+  <div class="topbar"><img src="img/p-1038eb.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
   <div class="ph"><div class="kicker">The Numbers</div><h1>Comparable Sales</h1><div class="rule"></div></div>
   <div class="content">
-<table class="comps"><tr><th>#</th><th>Address</th><th>Bed / Bath</th><th>Sq Ft</th><th>List Price<small>$ / sq ft</small></th><th>Sold Price<small>$ / sq ft</small></th><th>Sold / List</th><th>Date</th><th>DOM</th><th>HOA / mo</th></tr><tr class="subj"><td class="c">★</td><td class="addr">31566 Juniper Lane <small>(your home)</small></td><td class="c">3 / 1.5</td><td class="r">1,332</td><td class="r strong">$190,000 – $230,000<small>$143 – $173/sf · suggested range</small></td><td class="r">—</td><td class="c">—</td><td class="c">—</td><td class="c">—</td><td class="r">—</td></tr><tr><td class="c">1</td><td class="addr">31621 Green Meadow Lane</td><td class="c">2 / 1.5</td><td class="r">995</td><td class="r">$149,000<small>$150/sf</small></td><td class="r strong">$145,000<small>$146/sf</small></td><td class="c">97.3%</td><td class="c">10/19/26</td><td class="c">100</td><td class="r">$249</td></tr><tr><td class="c">2</td><td class="addr">31421 Oak Tree Court</td><td class="c">3 / 1</td><td class="r">1,314</td><td class="r">$229,900<small>$175/sf</small></td><td class="r strong">$219,000<small>$167/sf</small></td><td class="c">95.3%</td><td class="c">9/28/26</td><td class="c">43</td><td class="r">$318</td></tr><tr><td class="c">3</td><td class="addr">31609 Green Meadow Lane</td><td class="c">3 / 1.5</td><td class="r">1,355</td><td class="r">$200,000<small>$148/sf</small></td><td class="r strong">$200,000<small>$148/sf</small></td><td class="c">100.0%</td><td class="c">7/23/26</td><td class="c">11</td><td class="r">$375</td></tr><tr><td class="c">4</td><td class="addr">31890 Ivy Lane</td><td class="c">2 / 1.5</td><td class="r">996</td><td class="r">$149,000<small>$150/sf</small></td><td class="r strong">$146,000<small>$147/sf</small></td><td class="c">98.0%</td><td class="c">7/8/26</td><td class="c">8</td><td class="r">$308</td></tr><tr><td class="c">5</td><td class="addr">31773 Ivy Lane</td><td class="c">2 / 1</td><td class="r">947</td><td class="r">$144,900<small>$153/sf</small></td><td class="r strong">$135,000<small>$143/sf</small></td><td class="c">93.2%</td><td class="c">6/22/26</td><td class="c">55</td><td class="r">$311</td></tr><tr><td class="c">6</td><td class="addr">8092 Willow Lane</td><td class="c">3 / 1.5</td><td class="r">1,440</td><td class="r">$199,900<small>$139/sf</small></td><td class="r strong">$197,000<small>$137/sf</small></td><td class="c">98.5%</td><td class="c">5/29/26</td><td class="c">79</td><td class="r">$300</td></tr><tr><td class="c">7</td><td class="addr">31723 Forest Lane</td><td class="c">2 / 1.5</td><td class="r">1,355</td><td class="r">$245,000<small>$181/sf</small></td><td class="r strong">$230,000<small>$170/sf</small></td><td class="c">93.9%</td><td class="c">5/14/26</td><td class="c">19</td><td class="r">$333</td></tr><tr><td class="c">8</td><td class="addr">8684 Edgewater Lane</td><td class="c">2 / 1.5</td><td class="r">996</td><td class="r">$155,000<small>$156/sf</small></td><td class="r strong">$150,000<small>$151/sf</small></td><td class="c">96.8%</td><td class="c">5/11/26</td><td class="c">3</td><td class="r">$295</td></tr><tr><td class="c">9</td><td class="addr">8707 Forest Court</td><td class="c">3 / 1.5</td><td class="r">1,286</td><td class="r">$180,000<small>$140/sf</small></td><td class="r strong">$185,000<small>$144/sf</small></td><td class="c">102.8%</td><td class="c">5/6/26</td><td class="c">4</td><td class="r">$350</td></tr><tr><td class="c">10</td><td class="addr">31610 Green Meadow Lane</td><td class="c">2 / 1.5</td><td class="r">995</td><td class="r">$155,000<small>$156/sf</small></td><td class="r strong">$155,000<small>$156/sf</small></td><td class="c">100.0%</td><td class="c">2/27/26</td><td class="c">13</td><td class="r">$286</td></tr><tr><td class="c">11</td><td class="addr">31605 Juniper Lane</td><td class="c">3 / 1.5</td><td class="r">1,249</td><td class="r">$179,900<small>$144/sf</small></td><td class="r strong">$179,000<small>$143/sf</small></td><td class="c">99.5%</td><td class="c">1/23/26</td><td class="c">46</td><td class="r">$289</td></tr><tr><td class="c">12</td><td class="addr">8751 Forest Court</td><td class="c">3 / 1.5</td><td class="r">1,440</td><td class="r">$224,900<small>$156/sf</small></td><td class="r strong">$215,000<small>$149/sf</small></td><td class="c">95.6%</td><td class="c">1/9/26</td><td class="c">39</td><td class="r">$283</td></tr><tr><td class="c">13</td><td class="addr">31872 Ivy Lane</td><td class="c">2 / 1.5</td><td class="r">996</td><td class="r">$154,900<small>$156/sf</small></td><td class="r strong">$157,000<small>$158/sf</small></td><td class="c">101.4%</td><td class="c">10/31/25</td><td class="c">1</td><td class="r">$284</td></tr><tr><td class="c">14</td><td class="addr">31401 Pine Tree Court</td><td class="c">3 / 1.5</td><td class="r">1,355</td><td class="r">$190,000<small>$140/sf</small></td><td class="r strong">$195,500<small>$144/sf</small></td><td class="c">102.9%</td><td class="c">10/20/25</td><td class="c">4</td><td class="r">$357</td></tr><tr><td class="c">15</td><td class="addr">8667 Edgewater Lane</td><td class="c">2 / 1.5</td><td class="r">1,249</td><td class="r">$160,000<small>$128/sf</small></td><td class="r strong">$150,000<small>$120/sf</small></td><td class="c">93.8%</td><td class="c">10/8/25</td><td class="c">29</td><td class="r">$290</td></tr><tr><td class="c">16</td><td class="addr">31751 Hickory Lane</td><td class="c">3 / 1.5</td><td class="r">1,355</td><td class="r">$184,900<small>$136/sf</small></td><td class="r strong">$186,000<small>$137/sf</small></td><td class="c">100.6%</td><td class="c">7/22/25</td><td class="c">8</td><td class="r">$356</td></tr><tr><td class="c">17</td><td class="addr">8658 Edgewater Lane</td><td class="c">2 / 1.5</td><td class="r">996</td><td class="r">$169,900<small>$171/sf</small></td><td class="r strong">$165,000<small>$166/sf</small></td><td class="c">97.1%</td><td class="c">5/28/25</td><td class="c">47</td><td class="r">$283</td></tr><tr><td class="c">18</td><td class="addr">31806 Ivy Lane</td><td class="c">2 / 1.5</td><td class="r">1,355</td><td class="r">$189,900<small>$140/sf</small></td><td class="r strong">$192,000<small>$142/sf</small></td><td class="c">101.1%</td><td class="c">1/31/25</td><td class="c">12</td><td class="r">$275</td></tr><tr><td class="c">19</td><td class="addr">8673 Edgewater Lane</td><td class="c">2 / 1.5</td><td class="r">996</td><td class="r">$175,000<small>$176/sf</small></td><td class="r strong">$175,000<small>$176/sf</small></td><td class="c">100.0%</td><td class="c">1/14/25</td><td class="c">9</td><td class="r">$284</td></tr><tr class="avg"><td></td><td class="addr">Averages — 19 sales</td><td></td><td class="r">1,193</td><td class="r">$180,900<small>$152/sf</small></td><td class="r">$177,711<small>$150/sf</small></td><td class="c">98.3%</td><td></td><td class="c">28</td><td class="r">$307</td></tr></table>
+<table class="comps"><tr><th>#</th><th>Address</th><th>Bed / Bath</th><th>Sq Ft</th><th>List Price<small>$ / sq ft</small></th><th>Sold Price<small>$ / sq ft</small></th><th>Sold / List</th><th>Date</th><th>DOM</th><th>HOA / mo</th></tr><tr class="subj"><td class="c">★</td><td class="addr">31566 Juniper Lane <small>(your home)</small></td><td class="c">3 / 1.5</td><td class="r">1,332</td><td class="r strong">$175,000 – $195,000<small>$131 – $146/sf · suggested range</small></td><td class="r">—</td><td class="c">—</td><td class="c">—</td><td class="c">—</td><td class="r">—</td></tr><tr><td class="c">1</td><td class="addr">31621 Green Meadow Lane</td><td class="c">2 / 1.5</td><td class="r">995</td><td class="r">$149,000<small>$150/sf</small></td><td class="r strong">$145,000<small>$146/sf</small></td><td class="c">97.3%</td><td class="c">10/19/26</td><td class="c">100</td><td class="r">$249</td></tr><tr><td class="c">2</td><td class="addr">31421 Oak Tree Court</td><td class="c">3 / 1</td><td class="r">1,314</td><td class="r">$229,900<small>$175/sf</small></td><td class="r strong">$219,000<small>$167/sf</small></td><td class="c">95.3%</td><td class="c">9/28/26</td><td class="c">43</td><td class="r">$318</td></tr><tr><td class="c">3</td><td class="addr">31609 Green Meadow Lane</td><td class="c">3 / 1.5</td><td class="r">1,355</td><td class="r">$200,000<small>$148/sf</small></td><td class="r strong">$200,000<small>$148/sf</small></td><td class="c">100.0%</td><td class="c">7/23/26</td><td class="c">11</td><td class="r">$375</td></tr><tr><td class="c">4</td><td class="addr">31890 Ivy Lane</td><td class="c">2 / 1.5</td><td class="r">996</td><td class="r">$149,000<small>$150/sf</small></td><td class="r strong">$146,000<small>$147/sf</small></td><td class="c">98.0%</td><td class="c">7/8/26</td><td class="c">8</td><td class="r">$308</td></tr><tr><td class="c">5</td><td class="addr">31773 Ivy Lane</td><td class="c">2 / 1</td><td class="r">947</td><td class="r">$144,900<small>$153/sf</small></td><td class="r strong">$135,000<small>$143/sf</small></td><td class="c">93.2%</td><td class="c">6/22/26</td><td class="c">55</td><td class="r">$311</td></tr><tr><td class="c">6</td><td class="addr">8092 Willow Lane</td><td class="c">3 / 1.5</td><td class="r">1,440</td><td class="r">$199,900<small>$139/sf</small></td><td class="r strong">$197,000<small>$137/sf</small></td><td class="c">98.5%</td><td class="c">5/29/26</td><td class="c">79</td><td class="r">$300</td></tr><tr><td class="c">7</td><td class="addr">31723 Forest Lane</td><td class="c">2 / 1.5</td><td class="r">1,355</td><td class="r">$245,000<small>$181/sf</small></td><td class="r strong">$230,000<small>$170/sf</small></td><td class="c">93.9%</td><td class="c">5/14/26</td><td class="c">19</td><td class="r">$333</td></tr><tr><td class="c">8</td><td class="addr">8684 Edgewater Lane</td><td class="c">2 / 1.5</td><td class="r">996</td><td class="r">$155,000<small>$156/sf</small></td><td class="r strong">$150,000<small>$151/sf</small></td><td class="c">96.8%</td><td class="c">5/11/26</td><td class="c">3</td><td class="r">$295</td></tr><tr><td class="c">9</td><td class="addr">8707 Forest Court</td><td class="c">3 / 1.5</td><td class="r">1,286</td><td class="r">$180,000<small>$140/sf</small></td><td class="r strong">$185,000<small>$144/sf</small></td><td class="c">102.8%</td><td class="c">5/6/26</td><td class="c">4</td><td class="r">$350</td></tr><tr><td class="c">10</td><td class="addr">31610 Green Meadow Lane</td><td class="c">2 / 1.5</td><td class="r">995</td><td class="r">$155,000<small>$156/sf</small></td><td class="r strong">$155,000<small>$156/sf</small></td><td class="c">100.0%</td><td class="c">2/27/26</td><td class="c">13</td><td class="r">$286</td></tr><tr><td class="c">11</td><td class="addr">31605 Juniper Lane</td><td class="c">3 / 1.5</td><td class="r">1,249</td><td class="r">$179,900<small>$144/sf</small></td><td class="r strong">$179,000<small>$143/sf</small></td><td class="c">99.5%</td><td class="c">1/23/26</td><td class="c">46</td><td class="r">$289</td></tr><tr><td class="c">12</td><td class="addr">8751 Forest Court</td><td class="c">3 / 1.5</td><td class="r">1,440</td><td class="r">$224,900<small>$156/sf</small></td><td class="r strong">$215,000<small>$149/sf</small></td><td class="c">95.6%</td><td class="c">1/9/26</td><td class="c">39</td><td class="r">$283</td></tr><tr><td class="c">13</td><td class="addr">31872 Ivy Lane</td><td class="c">2 / 1.5</td><td class="r">996</td><td class="r">$154,900<small>$156/sf</small></td><td class="r strong">$157,000<small>$158/sf</small></td><td class="c">101.4%</td><td class="c">10/31/25</td><td class="c">1</td><td class="r">$284</td></tr><tr><td class="c">14</td><td class="addr">31401 Pine Tree Court</td><td class="c">3 / 1.5</td><td class="r">1,355</td><td class="r">$190,000<small>$140/sf</small></td><td class="r strong">$195,500<small>$144/sf</small></td><td class="c">102.9%</td><td class="c">10/20/25</td><td class="c">4</td><td class="r">$357</td></tr><tr><td class="c">15</td><td class="addr">8667 Edgewater Lane</td><td class="c">2 / 1.5</td><td class="r">1,249</td><td class="r">$160,000<small>$128/sf</small></td><td class="r strong">$150,000<small>$120/sf</small></td><td class="c">93.8%</td><td class="c">10/8/25</td><td class="c">29</td><td class="r">$290</td></tr><tr><td class="c">16</td><td class="addr">31751 Hickory Lane</td><td class="c">3 / 1.5</td><td class="r">1,355</td><td class="r">$184,900<small>$136/sf</small></td><td class="r strong">$186,000<small>$137/sf</small></td><td class="c">100.6%</td><td class="c">7/22/25</td><td class="c">8</td><td class="r">$356</td></tr><tr><td class="c">17</td><td class="addr">8658 Edgewater Lane</td><td class="c">2 / 1.5</td><td class="r">996</td><td class="r">$169,900<small>$171/sf</small></td><td class="r strong">$165,000<small>$166/sf</small></td><td class="c">97.1%</td><td class="c">5/28/25</td><td class="c">47</td><td class="r">$283</td></tr><tr><td class="c">18</td><td class="addr">31806 Ivy Lane</td><td class="c">2 / 1.5</td><td class="r">1,355</td><td class="r">$189,900<small>$140/sf</small></td><td class="r strong">$192,000<small>$142/sf</small></td><td class="c">101.1%</td><td class="c">1/31/25</td><td class="c">12</td><td class="r">$275</td></tr><tr><td class="c">19</td><td class="addr">8673 Edgewater Lane</td><td class="c">2 / 1.5</td><td class="r">996</td><td class="r">$175,000<small>$176/sf</small></td><td class="r strong">$175,000<small>$176/sf</small></td><td class="c">100.0%</td><td class="c">1/14/25</td><td class="c">9</td><td class="r">$284</td></tr><tr class="avg"><td></td><td class="addr">Averages — 19 sales</td><td></td><td class="r">1,193</td><td class="r">$180,900<small>$152/sf</small></td><td class="r">$177,711<small>$150/sf</small></td><td class="c">98.3%</td><td></td><td class="c">28</td><td class="r">$307</td></tr></table>
 <p class="note">Bear Creek Village condominium sales, Nov. 2024 – Nov. 2026, from the MiRealSource MLS. Square footage is above-grade; $/sq ft is figured on above-grade square footage. DOM = days on market as reported by the MLS. HOA is the monthly association fee.</p>
 </div>
   <footer>
-    <img src="img/p4-88941a.jpg" class="fhead">
+    <img src="img/p-009173.jpg" class="fhead">
     <div class="fname"><b>S. Frank Lucido</b><br>REALTOR® · Lucido Sales partnered with Sine &amp; Monaghan Realty<br>Cell 586-419-7607 · frankjr@fjlucido.com · franklucidohomes.com</div>
-    <div class="fbadge"><img src="img/p3-964ca5.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
+    <div class="fbadge"><img src="img/p-efb59a.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
     <div class="pnum">7</div>
   </footer>
 </section><section class="page ">
-  <div class="topbar"><img src="img/p1-f6a037.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
+  <div class="topbar"><img src="img/p-1038eb.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
   <div class="ph"><div class="kicker">The Numbers</div><h1>Active Listings &amp; 3-Bedroom Sales</h1><div class="rule"></div></div>
   <div class="content">
 <h3 class="sec">Currently for sale — your competition</h3>
-<table class="comps"><tr><th>#</th><th>Address</th><th>Bed / Bath</th><th>Sq Ft</th><th>List Price<small>$ / sq ft</small></th><th>Sold Price</th><th>Sold / List</th><th>Listed</th><th>DOM</th><th>HOA / mo</th></tr><tr><td class="c">20</td><td class="addr">31684 Bear Creek Boulevard</td><td class="c">2 / 1.5</td><td class="r">1,355</td><td class="r">$210,000<small>$155/sf</small></td><td class="r muted">For sale</td><td class="c">—</td><td class="c">11/13/26</td><td class="c">1</td><td class="r">$350</td></tr><tr><td class="c">21</td><td class="addr">8529 Dogwood Lane</td><td class="c">2 / 1.5</td><td class="r">995</td><td class="r">$155,000<small>$156/sf</small></td><td class="r muted">For sale</td><td class="c">—</td><td class="c">11/13/26</td><td class="c">2</td><td class="r">$286</td></tr><tr><td class="c">22</td><td class="addr">31672 Bear Creek Boulevard</td><td class="c">2 / 1.5</td><td class="r">1,000</td><td class="r">$150,000<small>$150/sf</small></td><td class="r muted">For sale</td><td class="c">—</td><td class="c">8/6/26</td><td class="c">88</td><td class="r">$286</td></tr>
-<tr class="avg"><td></td><td class="addr">Average asking — 3 actives</td><td></td><td class="r">1,117</td><td class="r">$171,667<small>$154/sf</small></td><td></td><td></td><td></td><td class="c">30</td><td class="r">$307</td></tr></table>
+<table class="comps"><tr><th>#</th><th>Address</th><th>Bed / Bath</th><th>Sq Ft</th><th>List Price<small>$ / sq ft</small></th><th>Sold Price</th><th>Sold / List</th><th>Listed</th><th>DOM</th><th>HOA / mo</th></tr><tr><td class="c">20</td><td class="addr">31684 Bear Creek Boulevard</td><td class="c">2 / 1.5</td><td class="r">1,355</td><td class="r">$199,000<small>$147/sf</small></td><td class="r muted">For sale</td><td class="c">—</td><td class="c">11/13/26</td><td class="c">34</td><td class="r">$350</td></tr><tr><td class="c">21</td><td class="addr">8529 Dogwood Lane</td><td class="c">2 / 1.5</td><td class="r">995</td><td class="r">$155,000<small>$156/sf</small></td><td class="r muted">For sale</td><td class="c">—</td><td class="c">11/13/26</td><td class="c">34</td><td class="r">$286</td></tr><tr><td class="c">22</td><td class="addr">31672 Bear Creek Boulevard</td><td class="c">2 / 1.5</td><td class="r">1,000</td><td class="r">$150,000<small>$150/sf</small></td><td class="r muted">For sale</td><td class="c">—</td><td class="c">8/6/26</td><td class="c">133</td><td class="r">$286</td></tr>
+<tr class="avg"><td></td><td class="addr">Average asking — 3 actives</td><td></td><td class="r">1,117</td><td class="r">$168,000<small>$151/sf</small></td><td></td><td></td><td></td><td class="c">67</td><td class="r">$307</td></tr></table>
 <h3 class="sec">Three-bedroom sales — the closest match to your home</h3>
 <table class="comps"><tr><th>#</th><th>Address</th><th>Bed / Bath</th><th>Sq Ft</th><th>List Price<small>$ / sq ft</small></th><th>Sold Price<small>$ / sq ft</small></th><th>Sold / List</th><th>Date</th><th>DOM</th><th>HOA / mo</th></tr><tr><td class="c">2</td><td class="addr">31421 Oak Tree Court</td><td class="c">3 / 1</td><td class="r">1,314</td><td class="r">$229,900<small>$175/sf</small></td><td class="r strong">$219,000<small>$167/sf</small></td><td class="c">95.3%</td><td class="c">9/28/26</td><td class="c">43</td><td class="r">$318</td></tr><tr><td class="c">3</td><td class="addr">31609 Green Meadow Lane</td><td class="c">3 / 1.5</td><td class="r">1,355</td><td class="r">$200,000<small>$148/sf</small></td><td class="r strong">$200,000<small>$148/sf</small></td><td class="c">100.0%</td><td class="c">7/23/26</td><td class="c">11</td><td class="r">$375</td></tr><tr><td class="c">6</td><td class="addr">8092 Willow Lane</td><td class="c">3 / 1.5</td><td class="r">1,440</td><td class="r">$199,900<small>$139/sf</small></td><td class="r strong">$197,000<small>$137/sf</small></td><td class="c">98.5%</td><td class="c">5/29/26</td><td class="c">79</td><td class="r">$300</td></tr><tr><td class="c">9</td><td class="addr">8707 Forest Court</td><td class="c">3 / 1.5</td><td class="r">1,286</td><td class="r">$180,000<small>$140/sf</small></td><td class="r strong">$185,000<small>$144/sf</small></td><td class="c">102.8%</td><td class="c">5/6/26</td><td class="c">4</td><td class="r">$350</td></tr><tr><td class="c">11</td><td class="addr">31605 Juniper Lane</td><td class="c">3 / 1.5</td><td class="r">1,249</td><td class="r">$179,900<small>$144/sf</small></td><td class="r strong">$179,000<small>$143/sf</small></td><td class="c">99.5%</td><td class="c">1/23/26</td><td class="c">46</td><td class="r">$289</td></tr><tr><td class="c">12</td><td class="addr">8751 Forest Court</td><td class="c">3 / 1.5</td><td class="r">1,440</td><td class="r">$224,900<small>$156/sf</small></td><td class="r strong">$215,000<small>$149/sf</small></td><td class="c">95.6%</td><td class="c">1/9/26</td><td class="c">39</td><td class="r">$283</td></tr><tr><td class="c">14</td><td class="addr">31401 Pine Tree Court</td><td class="c">3 / 1.5</td><td class="r">1,355</td><td class="r">$190,000<small>$140/sf</small></td><td class="r strong">$195,500<small>$144/sf</small></td><td class="c">102.9%</td><td class="c">10/20/25</td><td class="c">4</td><td class="r">$357</td></tr><tr><td class="c">16</td><td class="addr">31751 Hickory Lane</td><td class="c">3 / 1.5</td><td class="r">1,355</td><td class="r">$184,900<small>$136/sf</small></td><td class="r strong">$186,000<small>$137/sf</small></td><td class="c">100.6%</td><td class="c">7/22/25</td><td class="c">8</td><td class="r">$356</td></tr>
 <tr class="avg"><td></td><td class="addr">Averages — 8 three-bedroom sales</td><td></td><td class="r">1,349</td><td class="r">$198,688<small>$147/sf</small></td><td class="r">$197,062<small>$146/sf</small></td><td class="c">99.4%</td><td></td><td class="c">29</td><td class="r">$328</td></tr></table>
 <div class="hoabox"><b>HOA dues in Bear Creek Village:</b> $249 – $375 per month across these 22 homes (average $307). Amounts are as listed in each home’s MLS record.</div>
 </div>
   <footer>
-    <img src="img/p4-88941a.jpg" class="fhead">
+    <img src="img/p-009173.jpg" class="fhead">
     <div class="fname"><b>S. Frank Lucido</b><br>REALTOR® · Lucido Sales partnered with Sine &amp; Monaghan Realty<br>Cell 586-419-7607 · frankjr@fjlucido.com · franklucidohomes.com</div>
-    <div class="fbadge"><img src="img/p3-964ca5.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
+    <div class="fbadge"><img src="img/p-efb59a.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
     <div class="pnum">8</div>
   </footer>
 </section><section class="page ">
-  <div class="topbar"><img src="img/p1-f6a037.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
+  <div class="topbar"><img src="img/p-1038eb.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
   <div class="ph"><div class="kicker">The Numbers</div><h1>Average Price per Square Foot</h1><div class="rule"></div></div>
   <div class="content">
 <div class="kpis row">
   <div class="kpi"><b>$150</b><span>Average sold $/sq ft<br>19 sales</span></div>
   <div class="kpi"><b>$152</b><span>Average list $/sq ft<br>same 19 homes</span></div>
   <div class="kpi"><b>$146</b><span>3-bedroom sold $/sq ft<br>8 sales</span></div>
-  <div class="kpi"><b>$154</b><span>Active asking $/sq ft<br>3 for sale</span></div>
+  <div class="kpi"><b>$151</b><span>Active asking $/sq ft<br>3 for sale</span></div>
 </div>
-<svg viewBox="0 0 640 330" class="chart"><line x1="64" x2="622" y1="267.3" y2="267.3" class="grid"/><text x="56" y="271.3" class="ax" text-anchor="end">$130</text><line x1="64" x2="622" y1="222.0" y2="222.0" class="grid"/><text x="56" y="226.0" class="ax" text-anchor="end">$140</text><line x1="64" x2="622" y1="176.7" y2="176.7" class="grid"/><text x="56" y="180.7" class="ax" text-anchor="end">$150</text><line x1="64" x2="622" y1="131.3" y2="131.3" class="grid"/><text x="56" y="135.3" class="ax" text-anchor="end">$160</text><line x1="64" x2="622" y1="86.0" y2="86.0" class="grid"/><text x="56" y="90.0" class="ax" text-anchor="end">$170</text><line x1="64" x2="622" y1="40.7" y2="40.7" class="grid"/><text x="56" y="44.7" class="ax" text-anchor="end">$180</text><text x="64.0" y="316" class="ax" text-anchor="middle">900</text><text x="157.0" y="316" class="ax" text-anchor="middle">1,000</text><text x="250.0" y="316" class="ax" text-anchor="middle">1,100</text><text x="343.0" y="316" class="ax" text-anchor="middle">1,200</text><text x="436.0" y="316" class="ax" text-anchor="middle">1,300</text><text x="529.0" y="316" class="ax" text-anchor="middle">1,400</text><text x="622.0" y="316" class="ax" text-anchor="middle">1,500</text><text x="343.0" y="330" class="ax" text-anchor="middle">Above-grade square feet</text><line x1="64" x2="622" y1="178.8" y2="178.8" class="avgl"/><text x="618" y="172.8" class="avgt" text-anchor="end">Sold avg $150/sf</text><circle cx="152.3" cy="196.0" r="9" class="dsold"/><text x="152.3" y="199.5" class="dl">1</text><circle cx="449.0" cy="101.1" r="9" class="dsold"/><text x="449.0" y="104.6" class="dl">2</text><circle cx="487.1" cy="187.5" r="9" class="dsold"/><text x="487.1" y="191.0" class="dl">3</text><circle cx="153.3" cy="192.1" r="9" class="dsold"/><text x="153.3" y="195.6" class="dl">4</text><circle cx="107.7" cy="210.4" r="9" class="dsold"/><text x="107.7" y="213.9" class="dl">5</text><circle cx="566.2" cy="236.5" r="9" class="dsold"/><text x="566.2" y="240.0" class="dl">6</text><circle cx="487.1" cy="87.2" r="9" class="dsold"/><text x="487.1" y="90.7" class="dl">7</text><circle cx="153.3" cy="173.9" r="9" class="dsold"/><text x="153.3" y="177.4" class="dl">8</text><circle cx="423.0" cy="204.5" r="9" class="dsold"/><text x="423.0" y="208.0" class="dl">9</text><circle cx="152.3" cy="150.5" r="9" class="dsold"/><text x="152.3" y="154.0" class="dl">10</text><circle cx="388.6" cy="207.0" r="9" class="dsold"/><text x="388.6" y="210.5" class="dl">11</text><circle cx="566.2" cy="179.8" r="9" class="dsold"/><text x="566.2" y="183.3" class="dl">12</text><circle cx="153.3" cy="142.1" r="9" class="dsold"/><text x="153.3" y="145.6" class="dl">13</text><circle cx="487.1" cy="202.6" r="9" class="dsold"/><text x="487.1" y="206.1" class="dl">14</text><circle cx="388.6" cy="312.2" r="9" class="dsold"/><text x="388.6" y="315.7" class="dl">15</text><circle cx="487.1" cy="234.4" r="9" class="dsold"/><text x="487.1" y="237.9" class="dl">16</text><circle cx="153.3" cy="105.7" r="9" class="dsold"/><text x="153.3" y="109.2" class="dl">17</text><circle cx="487.1" cy="214.3" r="9" class="dsold"/><text x="487.1" y="217.8" class="dl">18</text><circle cx="153.3" cy="60.1" r="9" class="dsold"/><text x="153.3" y="63.6" class="dl">19</text><circle cx="487.1" cy="154.1" r="9" class="dact"/><text x="487.1" y="157.6" class="dl">20</text><circle cx="152.3" cy="150.5" r="9" class="dact"/><text x="152.3" y="154.0" class="dl">21</text><circle cx="157.0" cy="176.7" r="9" class="dact"/><text x="157.0" y="180.2" class="dl">22</text><line x1="465.8" x2="465.8" y1="18" y2="290" class="subjl"/><text x="471.8" y="30" class="subjt">Your home · 1,332 sq ft</text></svg>
+<svg viewBox="0 0 640 330" class="chart"><line x1="64" x2="622" y1="267.3" y2="267.3" class="grid"/><text x="56" y="271.3" class="ax" text-anchor="end">$130</text><line x1="64" x2="622" y1="222.0" y2="222.0" class="grid"/><text x="56" y="226.0" class="ax" text-anchor="end">$140</text><line x1="64" x2="622" y1="176.7" y2="176.7" class="grid"/><text x="56" y="180.7" class="ax" text-anchor="end">$150</text><line x1="64" x2="622" y1="131.3" y2="131.3" class="grid"/><text x="56" y="135.3" class="ax" text-anchor="end">$160</text><line x1="64" x2="622" y1="86.0" y2="86.0" class="grid"/><text x="56" y="90.0" class="ax" text-anchor="end">$170</text><line x1="64" x2="622" y1="40.7" y2="40.7" class="grid"/><text x="56" y="44.7" class="ax" text-anchor="end">$180</text><text x="64.0" y="316" class="ax" text-anchor="middle">900</text><text x="157.0" y="316" class="ax" text-anchor="middle">1,000</text><text x="250.0" y="316" class="ax" text-anchor="middle">1,100</text><text x="343.0" y="316" class="ax" text-anchor="middle">1,200</text><text x="436.0" y="316" class="ax" text-anchor="middle">1,300</text><text x="529.0" y="316" class="ax" text-anchor="middle">1,400</text><text x="622.0" y="316" class="ax" text-anchor="middle">1,500</text><text x="343.0" y="330" class="ax" text-anchor="middle">Above-grade square feet</text><line x1="64" x2="622" y1="178.8" y2="178.8" class="avgl"/><text x="618" y="172.8" class="avgt" text-anchor="end">Sold avg $150/sf</text><circle cx="152.3" cy="196.0" r="9" class="dsold"/><text x="152.3" y="199.5" class="dl">1</text><circle cx="449.0" cy="101.1" r="9" class="dsold"/><text x="449.0" y="104.6" class="dl">2</text><circle cx="487.1" cy="187.5" r="9" class="dsold"/><text x="487.1" y="191.0" class="dl">3</text><circle cx="153.3" cy="192.1" r="9" class="dsold"/><text x="153.3" y="195.6" class="dl">4</text><circle cx="107.7" cy="210.4" r="9" class="dsold"/><text x="107.7" y="213.9" class="dl">5</text><circle cx="566.2" cy="236.5" r="9" class="dsold"/><text x="566.2" y="240.0" class="dl">6</text><circle cx="487.1" cy="87.2" r="9" class="dsold"/><text x="487.1" y="90.7" class="dl">7</text><circle cx="153.3" cy="173.9" r="9" class="dsold"/><text x="153.3" y="177.4" class="dl">8</text><circle cx="423.0" cy="204.5" r="9" class="dsold"/><text x="423.0" y="208.0" class="dl">9</text><circle cx="152.3" cy="150.5" r="9" class="dsold"/><text x="152.3" y="154.0" class="dl">10</text><circle cx="388.6" cy="207.0" r="9" class="dsold"/><text x="388.6" y="210.5" class="dl">11</text><circle cx="566.2" cy="179.8" r="9" class="dsold"/><text x="566.2" y="183.3" class="dl">12</text><circle cx="153.3" cy="142.1" r="9" class="dsold"/><text x="153.3" y="145.6" class="dl">13</text><circle cx="487.1" cy="202.6" r="9" class="dsold"/><text x="487.1" y="206.1" class="dl">14</text><circle cx="388.6" cy="312.2" r="9" class="dsold"/><text x="388.6" y="315.7" class="dl">15</text><circle cx="487.1" cy="234.4" r="9" class="dsold"/><text x="487.1" y="237.9" class="dl">16</text><circle cx="153.3" cy="105.7" r="9" class="dsold"/><text x="153.3" y="109.2" class="dl">17</text><circle cx="487.1" cy="214.3" r="9" class="dsold"/><text x="487.1" y="217.8" class="dl">18</text><circle cx="153.3" cy="60.1" r="9" class="dsold"/><text x="153.3" y="63.6" class="dl">19</text><circle cx="487.1" cy="190.9" r="9" class="dact"/><text x="487.1" y="194.4" class="dl">20</text><circle cx="152.3" cy="150.5" r="9" class="dact"/><text x="152.3" y="154.0" class="dl">21</text><circle cx="157.0" cy="176.7" r="9" class="dact"/><text x="157.0" y="180.2" class="dl">22</text><line x1="465.8" x2="465.8" y1="18" y2="290" class="subjl"/><text x="471.8" y="30" class="subjt">Your home · 1,332 sq ft</text></svg>
 <div class="legend2"><span class="key sold"></span>Sold (sold price) &nbsp;&nbsp; <span class="key act"></span>Active (asking price) &nbsp;&nbsp; numbers match the map and tables</div>
 <table class="mini"><tr><th>Unit size</th><th>Sales</th><th>Avg sold</th><th>Avg $/sq ft</th></tr><tr><td>995 – 1,000 sq ft (2 bed)</td><td class="c">8</td><td class="r">$153,500</td><td class="r strong">$155</td></tr><tr><td>1,249 – 1,314 sq ft</td><td class="c">4</td><td class="r">$183,250</td><td class="r strong">$143</td></tr><tr><td>1,355 sq ft</td><td class="c">5</td><td class="r">$200,700</td><td class="r strong">$148</td></tr><tr><td>1,440 sq ft</td><td class="c">2</td><td class="r">$206,000</td><td class="r strong">$143</td></tr></table>
 </div>
   <footer>
-    <img src="img/p4-88941a.jpg" class="fhead">
+    <img src="img/p-009173.jpg" class="fhead">
     <div class="fname"><b>S. Frank Lucido</b><br>REALTOR® · Lucido Sales partnered with Sine &amp; Monaghan Realty<br>Cell 586-419-7607 · frankjr@fjlucido.com · franklucidohomes.com</div>
-    <div class="fbadge"><img src="img/p3-964ca5.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
+    <div class="fbadge"><img src="img/p-efb59a.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
     <div class="pnum">9</div>
   </footer>
 </section><section class="page ">
-  <div class="topbar"><img src="img/p1-f6a037.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
+  <div class="topbar"><img src="img/p-1038eb.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
+  <div class="ph"><div class="kicker">Like-Condo Study</div><h1>Your Value, Three Ways</h1><div class="rule"></div></div>
+  <div class="content"><p class="lead">Same question, asked three ways, using only condos like yours: same 1973–74 build, 1,249–1,355 sq ft: what is 1,332 sq ft in Bear Creek Village worth today? Each way uses actual closed sales and price per above-grade square foot.</p>
+<div class="ways">
+<div class="way"><div class="n">Way 1</div><b>Same build, same size</b><div class="v">$185,200</div><span>$139/sq ft × 1,332 sq ft · 6 sales</span><span>1973–74 units of 1,249–1,355 sq ft, any bed count. The closest match to your home.</span></div>
+<div class="way"><div class="n">Way 2</div><b>Same build, 3 bedrooms only</b><div class="v">$190,600</div><span>$143/sq ft × 1,332 sq ft · 4 sales</span><span>Only 3-bed units from your 1973–74 build.</span></div>
+<div class="way"><div class="n">Way 3</div><b>2026 sales only</b><div class="v">$193,800</div><span>$145/sq ft × 1,332 sq ft · 2 sales</span><span>Way 1, this year's closings only. The most current, but only 2 sales.</span></div>
+</div>
+<table class="mini"><tr><th>Summary</th><th>Low</th><th>Average</th><th>High</th></tr>
+<tr><td>Value indicated by the three ways</td><td class="r">$185,200</td><td class="r strong">$189,900</td><td class="r">$193,800</td></tr>
+<tr><td>Same-build sales, 1,249+ sq ft (Way 1 range)</td><td class="r">$150,000</td><td class="r strong">$183,800</td><td class="r">$200,000</td></tr></table>
+<p class="note">Your home: 3 bed, 1.5 bath, 1,332 sq ft above grade, built 1974, no garage (2 parking spaces). Values above are before adjusting for garage, condition and updates. See the next pages.</p></div>
+  <footer>
+    <img src="img/p-009173.jpg" class="fhead">
+    <div class="fname"><b>S. Frank Lucido</b><br>REALTOR® · Lucido Sales partnered with Sine &amp; Monaghan Realty<br>Cell 586-419-7607 · frankjr@fjlucido.com · franklucidohomes.com</div>
+    <div class="fbadge"><img src="img/p-efb59a.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
+    <div class="pnum">10</div>
+  </footer>
+</section><section class="page ">
+  <div class="topbar"><img src="img/p-1038eb.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
+  <div class="ph"><div class="kicker">Like-Condo Study</div><h1>The Sales Behind Each Way</h1><div class="rule"></div></div>
+  <div class="content"><h3 class="sec">Way 1 · Same 1973–74 build, 1,249–1,355 sq ft</h3><table class="mini"><tr><th>Address</th><th>Bed</th><th>Sq ft</th><th>Garage</th><th>Price</th><th>$/sq ft</th><th>Date</th></tr><tr class="hlrow"><td>31609 Green Meadow</td><td class="c">3</td><td class="r">1,355</td><td class="c">Attached</td><td class="r strong">$200,000</td><td class="r">$148</td><td class="c">7/23/26</td></tr><tr class="hlrow"><td>31605 Juniper</td><td class="c">3</td><td class="r">1,249</td><td class="c">Attached</td><td class="r strong">$179,000</td><td class="r">$143</td><td class="c">1/23/26</td></tr><tr><td>31401 Pine Tree Ct</td><td class="c">3</td><td class="r">1,355</td><td class="c">Attached</td><td class="r strong">$195,500</td><td class="r">$144</td><td class="c">10/20/25</td></tr><tr><td>8667 Edgewater</td><td class="c">2</td><td class="r">1,249</td><td class="c">Attached</td><td class="r strong">$150,000</td><td class="r">$120</td><td class="c">10/8/25</td></tr><tr><td>31751 Hickory</td><td class="c">3</td><td class="r">1,355</td><td class="c">Attached</td><td class="r strong">$186,000</td><td class="r">$137</td><td class="c">7/22/25</td></tr><tr><td>31806 Ivy</td><td class="c">2</td><td class="r">1,355</td><td class="c">Attached</td><td class="r strong">$192,000</td><td class="r">$142</td><td class="c">1/31/25</td></tr></table>
+<p class="note">Left out: 31723 Forest ($230,000). Same size, but well above every other sale; it looks like an outlier. Highlighted rows are 2026 three-bedroom sales.</p>
+<h3 class="sec">On the market now · same build &amp; size</h3><table class="mini"><tr><th>Address</th><th>Bed</th><th>Sq ft</th><th>Garage</th><th>Price</th><th>$/sq ft</th><th>Date</th></tr><tr><td>31684 Bear Creek Blvd</td><td class="c">2</td><td class="r">1,355</td><td class="c">Attached</td><td class="r strong">$199,000</td><td class="r">$147</td><td class="c">Active</td></tr></table>
+<p class="note">Not used: the later 1978 build (different floor plans), the 995–1,000 sq ft two-bedroom units, and other complexes (Bear Creek Villa's, Bear Creek Village II).</p></div>
+  <footer>
+    <img src="img/p-009173.jpg" class="fhead">
+    <div class="fname"><b>S. Frank Lucido</b><br>REALTOR® · Lucido Sales partnered with Sine &amp; Monaghan Realty<br>Cell 586-419-7607 · frankjr@fjlucido.com · franklucidohomes.com</div>
+    <div class="fbadge"><img src="img/p-efb59a.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
+    <div class="pnum">11</div>
+  </footer>
+</section><section class="page ">
+  <div class="topbar"><img src="img/p-1038eb.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
+  <div class="ph"><div class="kicker">Like-Condo Study</div><h1>Garage vs. No Garage</h1><div class="rule"></div></div>
+  <div class="content"><p class="lead">Every 3-bedroom sale in Bear Creek Village had a garage, so this one test uses the smaller 995-sq-ft two-bedroom units, the only units in the complex that sell both ways.</p>
+<div class="gbox"><div><b>$150,000</b><span>No garage · avg of 2 sales</span></div>
+<div><b>$148,000</b><span>With garage · 2026 · avg of 2</span></div>
+<div><b>$158,600</b><span>With garage · 2025–26 · avg of 5</span></div></div>
+<h3 class="sec">No garage</h3><table class="mini"><tr><th>Address</th><th>Bed</th><th>Sq ft</th><th>Garage</th><th>Price</th><th>$/sq ft</th><th>Date</th></tr><tr><td>31621 Green Meadow</td><td class="c">2</td><td class="r">995</td><td class="c">None</td><td class="r strong">$145,000</td><td class="r">$146</td><td class="c">10/19/26</td></tr><tr><td>31610 Green Meadow</td><td class="c">2</td><td class="r">995</td><td class="c">None</td><td class="r strong">$155,000</td><td class="r">$156</td><td class="c">2/27/26</td></tr></table>
+<h3 class="sec">With garage</h3><table class="mini"><tr><th>Address</th><th>Bed</th><th>Sq ft</th><th>Garage</th><th>Price</th><th>$/sq ft</th><th>Date</th></tr><tr><td>31890 Ivy</td><td class="c">2</td><td class="r">996</td><td class="c">Attached</td><td class="r strong">$146,000</td><td class="r">$147</td><td class="c">7/8/26</td></tr><tr><td>8684 Edgewater</td><td class="c">2</td><td class="r">996</td><td class="c">Detached</td><td class="r strong">$150,000</td><td class="r">$151</td><td class="c">5/11/26</td></tr><tr><td>31872 Ivy</td><td class="c">2</td><td class="r">996</td><td class="c">Attached</td><td class="r strong">$157,000</td><td class="r">$158</td><td class="c">10/31/25</td></tr><tr><td>8658 Edgewater</td><td class="c">2</td><td class="r">996</td><td class="c">Attached</td><td class="r strong">$165,000</td><td class="r">$166</td><td class="c">5/28/25</td></tr><tr><td>8673 Edgewater</td><td class="c">2</td><td class="r">996</td><td class="c">Attached</td><td class="r strong">$175,000</td><td class="r">$176</td><td class="c">1/14/25</td></tr></table>
+<div class="callout"><b>What it shows.</b> In 2026, the garage made little difference: no-garage units actually averaged $2,000 more. Counting 2025 sales, garage units averaged about $8,600 more, but part of that is timing. A fair allowance for no garage looks like roughly $0 – $9,000, though some buyers will only look at units with a garage. Your two parking spaces at the front door help.</div></div>
+  <footer>
+    <img src="img/p-009173.jpg" class="fhead">
+    <div class="fname"><b>S. Frank Lucido</b><br>REALTOR® · Lucido Sales partnered with Sine &amp; Monaghan Realty<br>Cell 586-419-7607 · frankjr@fjlucido.com · franklucidohomes.com</div>
+    <div class="fbadge"><img src="img/p-efb59a.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
+    <div class="pnum">12</div>
+  </footer>
+</section><section class="page ">
+  <div class="topbar"><img src="img/p-1038eb.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
   <div class="ph"><div class="kicker">Pricing</div><h1>The Value of Your Home</h1><div class="rule"></div></div>
   <div class="content">
 <p class="lead">In a neighborhood of similar homes, why is one worth more than another? That's the question that's teased buyers and sellers for ages, but the answer is simple.</p>
@@ -466,38 +576,104 @@ blockquote { font-size:8.6pt; padding:9px 12px; margin-bottom:10px; }
 <p class="callout">When two homes are identical in the same neighborhood, a higher price may come down to something as simple as views, paint colors, or the overall taste of the homeowner.</p>
 </div>
   <footer>
-    <img src="img/p4-88941a.jpg" class="fhead">
+    <img src="img/p-009173.jpg" class="fhead">
     <div class="fname"><b>S. Frank Lucido</b><br>REALTOR® · Lucido Sales partnered with Sine &amp; Monaghan Realty<br>Cell 586-419-7607 · frankjr@fjlucido.com · franklucidohomes.com</div>
-    <div class="fbadge"><img src="img/p3-964ca5.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
-    <div class="pnum">10</div>
+    <div class="fbadge"><img src="img/p-efb59a.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
+    <div class="pnum">13</div>
   </footer>
 </section><section class="page ">
-  <div class="topbar"><img src="img/p1-f6a037.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
+  <div class="topbar"><img src="img/p-1038eb.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
+  <div class="ph"><div class="kicker">What Buyers Will Love</div><h1>Your Home: Updated Highlights</h1><div class="rule"></div></div>
+  <div class="content">
+<p class="lead">I walked through your home on December 17. The kitchen and bath updates are the strongest selling points you have, and buyers in Bear Creek Village will notice them right away.</p>
+<div class="hl-grid">
+  <figure class="hl big"><img src="img/p-429d1e.jpg"><figcaption><b>Updated kitchen</b>White shaker cabinets, quartz counters, stainless appliances, gas range, recessed lights</figcaption></figure>
+  <figure class="hl tall"><img src="img/p-b535d7.jpg"><figcaption><b>Updated bath</b>New vanity with quartz top, new fixtures and mirror, wood-look floor</figcaption></figure>
+  <figure class="hl"><img src="img/p-f81e47.jpg" style="object-position:70% 80%"><figcaption><b>Wood-look plank floors</b>Living and dining areas</figcaption></figure>
+</div>
+</div>
+  <footer>
+    <img src="img/p-009173.jpg" class="fhead">
+    <div class="fname"><b>S. Frank Lucido</b><br>REALTOR® · Lucido Sales partnered with Sine &amp; Monaghan Realty<br>Cell 586-419-7607 · frankjr@fjlucido.com · franklucidohomes.com</div>
+    <div class="fbadge"><img src="img/p-efb59a.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
+    <div class="pnum">14</div>
+  </footer>
+</section><section class="page ">
+  <div class="topbar"><img src="img/p-1038eb.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
+  <div class="ph"><div class="kicker">Getting Top Dollar</div><h1>Before We List: Prep Plan</h1><div class="rule"></div></div>
+  <div class="content">
+<p class="lead">A few low-cost fixes go a long way in a complex where buyers compare unit to unit. Here is my list from the walk-through.</p>
+<div class="prepgrid"><div class="prep"><img src="img/p-6a1482.jpg"><div><b>Back patio</b><span>Remove everything stored out there and clean it up.</span><em>$150 – $400</em></div></div><div class="prep"><img src="img/p-175331.jpg"><div><b>Empty the rooms</b><span>Family room, dining area and bedrooms: an empty room shows better than a full one.</span><em>$300 – $800</em></div></div><div class="prep"><img src="img/p-44bc43.jpg"><div><b>Replace the carpet</b><span>All carpet, bedrooms, hall and stairs, is due for replacement.</span><em>$2,500 – $4,500</em></div></div><div class="prep"><img src="img/p-ede6b0.jpg"><div><b>Trim & paint</b><span>Paint the trim, patch the ceiling crack and the peeling ceiling-to-wall seams in the bedroom.</span><em>$1,500 – $3,500</em></div></div><div class="prep"><img src="img/p-1bd63f.jpg"><div><b>Metal closet doors</b><span>Furnace/water heater doors: clean and paint, or swap for plastic bifolds or a barn-door look. Carry the same look to the other rooms only if it stays inexpensive.</span><em>$50 – $500 per opening</em></div></div><div class="prep"><img src="img/p-e46943.jpg"><div><b>Bedroom sliding doors</b><span>Replace the metal sliders, or hang curtains. Anything is better than what's there.</span><em>$50 – $600 per closet</em></div></div><div class="prep"><img src="img/p-ed3b53.jpg"><div><b>Closet shelves</b><span>Pull the shelves out, paint them and put them back in.</span><em>$100 – $300</em></div></div><div class="prep"><img src="img/p-aad395.jpg"><div><b>Front door</b><span>Paint it, or replace it. Also take down the curtain at the front storm door.</span><em>$100 – $2,500</em></div></div><div class="prep"><img src="img/p-09c99b.jpg"><div><b>Finish the basement floor</b><span>Lay vinyl plank (LVP) over the bare concrete so the lower level reads as usable space.</span><em>$1,800 – $3,600</em></div></div></div>
+<div class="callout"><b>Windows &amp; sliding doors:</b> the Bear Creek Village co-owner handbook lists unit perimeter walls, including the windows and doors in them, as general common elements that the association maintains, repairs and replaces. It sounds like this may be a work order to Metro MPM rather than your cost. I am confirming it with them. <b>Front door:</b> replacing it needs board approval (approved steel styles only).</div>
+<p class="note">Costs are rough estimates for planning only, not quotes. I can get exact prices from my trusted local pros.</p>
+</div>
+  <footer>
+    <img src="img/p-009173.jpg" class="fhead">
+    <div class="fname"><b>S. Frank Lucido</b><br>REALTOR® · Lucido Sales partnered with Sine &amp; Monaghan Realty<br>Cell 586-419-7607 · frankjr@fjlucido.com · franklucidohomes.com</div>
+    <div class="fbadge"><img src="img/p-efb59a.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
+    <div class="pnum">15</div>
+  </footer>
+</section><section class="page ">
+  <div class="topbar"><img src="img/p-1038eb.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
+  <div class="ph"><div class="kicker">Getting Top Dollar</div><h1>Your Price by Prep Level</h1><div class="rule"></div></div>
+  <div class="content">
+<p class="lead">Here is how the work could change the list price. Every scenario uses the same Bear Creek Village sales; the only difference is how the home shows.</p>
+<div class="scgrid"><div class="sc"><div class="sc-h">As-is</div>
+<div class="sc-p">$174,900</div><div class="sc-psf">$131 / sq ft</div>
+<div class="sc-row"><span>Estimated cost</span><b>$0</b></div>
+<div class="sc-row"><span>Added to list price</span><b class="up">—</b></div>
+<div class="sc-what">Nothing done</div><div class="sc-why">Worn carpet, full rooms, bare basement floor. Buyers price in every fix, and then some.</div></div><div class="sc"><div class="sc-h">Basement floor only</div>
+<div class="sc-p">$179,900</div><div class="sc-psf">$135 / sq ft</div>
+<div class="sc-row"><span>Estimated cost</span><b>$1,800 – $3,600</b></div>
+<div class="sc-row"><span>Added to list price</span><b class="up">+$5,000</b></div>
+<div class="sc-what">LVP on the basement floor</div><div class="sc-why">The lower level now shows as finished, usable space.</div></div><div class="sc"><div class="sc-h">Some</div>
+<div class="sc-p">$186,900</div><div class="sc-psf">$140 / sq ft</div>
+<div class="sc-row"><span>Estimated cost</span><b>$4,000 – $9,500</b></div>
+<div class="sc-row"><span>Added to list price</span><b class="up">+$12,000</b></div>
+<div class="sc-what">Basement floor + the low-cost fixes: patio, empty rooms, trim &amp; paint, closet shelves, paint metal doors, curtains, paint front door</div><div class="sc-why">Clean, empty and freshly painted, so the kitchen and bath updates stand out.</div></div><div class="sc best"><div class="sc-h">All</div>
+<div class="sc-p">$192,900</div><div class="sc-psf">$145 / sq ft</div>
+<div class="sc-row"><span>Estimated cost</span><b>$12,000 – $18,500</b></div>
+<div class="sc-row"><span>Added to list price</span><b class="up">+$18,000</b></div>
+<div class="sc-what">Everything in “Some,” plus new carpet throughout, new closet doors and a new front door</div><div class="sc-why">Move-in ready top to bottom. Priced just under 31684 Bear Creek Blvd ($199,000), a nicer, same-size unit with a garage.</div></div></div>
+<div class="two">
+ <div class="callout"><b>Built from same-build sales.</b> Three-bedroom units from the same 1973–74 build sold for $179,000 to $200,000, all with a one-car garage. Your unit has no garage (two parking spaces), worth roughly $0 – $9,000 based on sales in the complex (see Garage vs. No Garage). Your updated kitchen and bath earn some of that back.</div>
+ <div class="callout"><b>Windows &amp; sliding doors.</b> The co-owner handbook puts windows and doors in the unit walls with the association, so they are not in these costs. If the association replaces them before we list, that could help the price further.</div>
+</div>
+<p class="note">List prices and costs are estimates for planning, not quotes or a guarantee of sale price. I will zero in on a final number with you.</p>
+</div>
+  <footer>
+    <img src="img/p-009173.jpg" class="fhead">
+    <div class="fname"><b>S. Frank Lucido</b><br>REALTOR® · Lucido Sales partnered with Sine &amp; Monaghan Realty<br>Cell 586-419-7607 · frankjr@fjlucido.com · franklucidohomes.com</div>
+    <div class="fbadge"><img src="img/p-efb59a.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
+    <div class="pnum">16</div>
+  </footer>
+</section><section class="page ">
+  <div class="topbar"><img src="img/p-1038eb.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
   <div class="ph"><div class="kicker">Pricing</div><h1>Suggested Price Range</h1><div class="rule"></div></div>
   <div class="content">
 <div class="slp">
-  <div class="slp-hero"><div class="eyebrow light">Suggested price range</div><div class="slp-price range">$190,000 – $230,000</div><div class="slp-psf">$143 – $173 per above-grade sq ft · 1,332 sq ft</div></div>
+  <div class="slp-hero"><div class="eyebrow light">Suggested price range</div><div class="slp-price range">$175,000 – $195,000</div><div class="slp-psf">$131 – $146 per above-grade sq ft · 1,332 sq ft</div></div>
   <div class="slp-side">
     <div class="kpi"><b>$146</b><span>3-bed sold avg $/sq ft</span></div>
     <div class="kpi"><b>$150</b><span>All sales avg $/sq ft</span></div>
-    <div class="kpi"><b>7 of 19</b><span>Bear Creek Village sales closed in this range</span></div>
+    <div class="kpi"><b>5 of 19</b><span>Bear Creek Village sales closed in this range</span></div>
   </div>
 </div>
 <div class="callout"><b>How I set this range.</b> I start with what homes in Bear Creek Village have actually sold for and their price per square foot. That gives us the range. From there, my preference is to see your home in person — updates, condition, finishes, basement, and where it sits in the complex — so I can zero in and suggest a specific list price that fits your goals.</div>
 <div class="two">
-  <div><h3 class="sec">Price ladder — $5,000 steps</h3><table class="mini ladder"><tr><th>Price</th><th>$ / sq ft</th><th>Sold near this price</th></tr><tr><td class="r strong">$190,000</td><td class="r">$143</td><td class="c">#18</td></tr><tr><td class="r strong">$195,000</td><td class="r">$146</td><td class="c">#6, #14</td></tr><tr><td class="r strong">$200,000</td><td class="r">$150</td><td class="c">#3</td></tr><tr><td class="r strong">$205,000</td><td class="r">$154</td><td class="c">—</td></tr><tr><td class="r strong">$210,000</td><td class="r">$158</td><td class="c">—</td></tr><tr><td class="r strong">$215,000</td><td class="r">$161</td><td class="c">#12</td></tr><tr><td class="r strong">$220,000</td><td class="r">$165</td><td class="c">#2</td></tr><tr><td class="r strong">$225,000</td><td class="r">$169</td><td class="c">—</td></tr><tr><td class="r strong">$230,000</td><td class="r">$173</td><td class="c">#7</td></tr></table>
+  <div><h3 class="sec">Price ladder — $5,000 steps</h3><table class="mini ladder"><tr><th>Price</th><th>$ / sq ft</th><th>Sold near this price</th></tr><tr><td class="r strong">$175,000</td><td class="r">$131</td><td class="c">#19</td></tr><tr><td class="r strong">$180,000</td><td class="r">$135</td><td class="c">#11</td></tr><tr><td class="r strong">$185,000</td><td class="r">$139</td><td class="c">#9, #16</td></tr><tr><td class="r strong">$190,000</td><td class="r">$143</td><td class="c">#18</td></tr><tr><td class="r strong">$195,000</td><td class="r">$146</td><td class="c">#6, #14</td></tr></table>
   <p class="note">“Sold near this price” lists comps (by map number) that sold within $2,500 of that step.</p></div>
   <div><h3 class="sec">Three-bedroom sales</h3><table class="mini"><tr><th>Home</th><th>Sq ft</th><th>Sold</th><th>$/sf</th></tr>
   <tr><td>#2 31421 Oak Tree Court</td><td class="r">1,314</td><td class="r">$219,000</td><td class="r strong">$167</td></tr><tr><td>#3 31609 Green Meadow Lane</td><td class="r">1,355</td><td class="r">$200,000</td><td class="r strong">$148</td></tr><tr><td>#6 8092 Willow Lane</td><td class="r">1,440</td><td class="r">$197,000</td><td class="r strong">$137</td></tr><tr><td>#9 8707 Forest Court</td><td class="r">1,286</td><td class="r">$185,000</td><td class="r strong">$144</td></tr><tr><td>#11 31605 Juniper Lane</td><td class="r">1,249</td><td class="r">$179,000</td><td class="r strong">$143</td></tr><tr><td>#12 8751 Forest Court</td><td class="r">1,440</td><td class="r">$215,000</td><td class="r strong">$149</td></tr><tr><td>#14 31401 Pine Tree Court</td><td class="r">1,355</td><td class="r">$195,500</td><td class="r strong">$144</td></tr><tr><td>#16 31751 Hickory Lane</td><td class="r">1,355</td><td class="r">$186,000</td><td class="r strong">$137</td></tr></table></div>
 </div></div>
   <footer>
-    <img src="img/p4-88941a.jpg" class="fhead">
+    <img src="img/p-009173.jpg" class="fhead">
     <div class="fname"><b>S. Frank Lucido</b><br>REALTOR® · Lucido Sales partnered with Sine &amp; Monaghan Realty<br>Cell 586-419-7607 · frankjr@fjlucido.com · franklucidohomes.com</div>
-    <div class="fbadge"><img src="img/p3-964ca5.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
-    <div class="pnum">11</div>
+    <div class="fbadge"><img src="img/p-efb59a.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
+    <div class="pnum">17</div>
   </footer>
 </section><section class="page ">
-  <div class="topbar"><img src="img/p1-f6a037.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
+  <div class="topbar"><img src="img/p-1038eb.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
   <div class="ph"><div class="kicker">Pricing</div><h1>Time to Sell</h1><div class="rule"></div></div>
   <div class="content">
 <div class="kpis row">
@@ -514,13 +690,13 @@ blockquote { font-size:8.6pt; padding:9px 12px; margin-bottom:10px; }
 <p class="note">Each dot is a Bear Creek Village sale (numbers match the map and tables). The line marks 100% of list price.</p>
 </div>
   <footer>
-    <img src="img/p4-88941a.jpg" class="fhead">
+    <img src="img/p-009173.jpg" class="fhead">
     <div class="fname"><b>S. Frank Lucido</b><br>REALTOR® · Lucido Sales partnered with Sine &amp; Monaghan Realty<br>Cell 586-419-7607 · frankjr@fjlucido.com · franklucidohomes.com</div>
-    <div class="fbadge"><img src="img/p3-964ca5.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
-    <div class="pnum">12</div>
+    <div class="fbadge"><img src="img/p-efb59a.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
+    <div class="pnum">18</div>
   </footer>
 </section><section class="page ">
-  <div class="topbar"><img src="img/p1-f6a037.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
+  <div class="topbar"><img src="img/p-1038eb.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
   <div class="ph"><div class="kicker">Strategy</div><h1>High / Low Pricing Strategies</h1><div class="rule"></div></div>
   <div class="content">
 <p class="lead">Pricing a home correctly from day one is critical. The initial price sets the market’s perception of value, and buyers subconsciously categorize homes based on this first impression. A well-strategized price ensures maximum interest while avoiding the stigma of a property that lingers on the market.</p>
@@ -539,18 +715,18 @@ blockquote { font-size:8.6pt; padding:9px 12px; margin-bottom:10px; }
 <li>Conversely, a home that lingers on the market can give buyers the impression that ‘something must be wrong’ with the property, even if it’s just mispriced.</li></ul>
 </div>
   <footer>
-    <img src="img/p4-88941a.jpg" class="fhead">
+    <img src="img/p-009173.jpg" class="fhead">
     <div class="fname"><b>S. Frank Lucido</b><br>REALTOR® · Lucido Sales partnered with Sine &amp; Monaghan Realty<br>Cell 586-419-7607 · frankjr@fjlucido.com · franklucidohomes.com</div>
-    <div class="fbadge"><img src="img/p3-964ca5.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
-    <div class="pnum">13</div>
+    <div class="fbadge"><img src="img/p-efb59a.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
+    <div class="pnum">19</div>
   </footer>
 </section><section class="page ">
-  <div class="topbar"><img src="img/p1-f6a037.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
+  <div class="topbar"><img src="img/p-1038eb.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
   <div class="ph"><div class="kicker">Strategy</div><h1>Choosing the Right Strategy</h1><div class="rule"></div></div>
   <div class="content">
 <h3>The Stress of a Lingering Listing: Why Proper Pricing Matters</h3>
 <div class="grid2">
-  <div class="card"><b>Endless Showings</b><span>Constant disruptions and preparations can be exhausting.</span></div>
+  <div class="card"><b>Carrying an Empty Home</b><span>Each month adds HOA dues, taxes, utilities and insurance, and many policies limit coverage on a vacant home.</span></div>
   <div class="card"><b>Price Drops Create Uncertainty</b><span>Adjusting the price multiple times can make buyers wonder how low the seller will go.</span></div>
   <div class="card"><b>Market Perception Changes</b><span>The longer a home sits, the less desirable it appears to buyers.</span></div>
   <div class="card"><b>Financial Strain</b><span>Carrying the mortgage, taxes, and maintenance costs for a longer-than-expected period can add up.</span></div>
@@ -566,13 +742,41 @@ blockquote { font-size:8.6pt; padding:9px 12px; margin-bottom:10px; }
 <p class="callout"><b>Bottom line: the right price = faster sale &amp; higher profits.</b> Every home and market is unique, and there is no single right way to price. My experience across all pricing strategies ensures that we choose the best approach tailored to your situation, maximizing your return while minimizing your time on the market.</p>
 </div>
   <footer>
-    <img src="img/p4-88941a.jpg" class="fhead">
+    <img src="img/p-009173.jpg" class="fhead">
     <div class="fname"><b>S. Frank Lucido</b><br>REALTOR® · Lucido Sales partnered with Sine &amp; Monaghan Realty<br>Cell 586-419-7607 · frankjr@fjlucido.com · franklucidohomes.com</div>
-    <div class="fbadge"><img src="img/p3-964ca5.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
-    <div class="pnum">14</div>
+    <div class="fbadge"><img src="img/p-efb59a.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
+    <div class="pnum">20</div>
   </footer>
 </section><section class="page ">
-  <div class="topbar"><img src="img/p1-f6a037.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
+  <div class="topbar"><img src="img/p-1038eb.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
+  <div class="ph"><div class="kicker">Strategy</div><h1>Your Plan: Time on Market &amp; Leverage</h1><div class="rule"></div></div>
+  <div class="content">
+<p class="lead">Your home is empty, so showing it is easy any day of the week. That makes <b>time on the market</b> the thing to manage: how fast it sells decides who holds the leverage, you or the buyer.</p>
+<div class="gbox">
+ <div><b>99.1%</b><span>of original list price · 12 homes that sold in 30 days or less (avg 10 days)</span></div>
+ <div><b>92.6%</b><span>of original list price · 7 homes on the market more than 30 days (avg 58 days)</span></div>
+ <div><b>≈ $12,000</b><span>what that 6.4-point gap could mean on a $186,900 list price</span></div>
+</div>
+<div class="two">
+ <div class="card"><b>List at market (the lower number)</b><span>More buyers see it in the first two weeks, when interest is highest. Competing buyers keep the leverage with you: on price, repair requests and the closing date. In Bear Creek Village, like condos priced right sold in 4 – 12 days at 100 – 103% of list.</span></div>
+ <div class="card"><b>List above market (the higher number)</b><span>Fewer showings, and buyers wait for a price cut. The leverage shifts to them. Right now 31684 Bear Creek Blvd has come down from $210,000 to $199,000 in 34 days, and 31672 Bear Creek Blvd is still for sale after 133 days, now at $150,000 (from $155,000).</span></div>
+</div>
+<h3 class="sec">What each month on the market could cost you (estimates)</h3>
+<table class="mini"><tr><th>Item</th><th>Per month</th></tr>
+<tr><td>HOA dues (similar units pay $283 – $375)</td><td class="r">about $300</td></tr>
+<tr><td>Property taxes (about $1,487 a year)</td><td class="r">about $125</td></tr>
+<tr><td>Electric, insurance and upkeep while it sits empty</td><td class="r">about $100</td></tr>
+<tr><td><b>Total</b></td><td class="r strong">about $525</td></tr></table>
+<p class="note">Estimates for planning only. It may be worth checking with your insurance agent how long the policy covers a vacant home, and keeping the heat on through the winter.</p>
+</div>
+  <footer>
+    <img src="img/p-009173.jpg" class="fhead">
+    <div class="fname"><b>S. Frank Lucido</b><br>REALTOR® · Lucido Sales partnered with Sine &amp; Monaghan Realty<br>Cell 586-419-7607 · frankjr@fjlucido.com · franklucidohomes.com</div>
+    <div class="fbadge"><img src="img/p-efb59a.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
+    <div class="pnum">21</div>
+  </footer>
+</section><section class="page ">
+  <div class="topbar"><img src="img/p-1038eb.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
   <div class="ph"><div class="kicker">Strategy</div><h1>Intelligent Pricing &amp; Timing</h1><div class="rule"></div></div>
   <div class="content">
 <p class="lead">Pricing a home for sale is as much art as science, but there are a few truisms that never change.</p>
@@ -586,33 +790,69 @@ blockquote { font-size:8.6pt; padding:9px 12px; margin-bottom:10px; }
 <p class="callout">Intelligent pricing isn't about getting the most for your home — it's about getting your home sold quickly at fair market value.</p>
 </div>
   <footer>
-    <img src="img/p4-88941a.jpg" class="fhead">
+    <img src="img/p-009173.jpg" class="fhead">
     <div class="fname"><b>S. Frank Lucido</b><br>REALTOR® · Lucido Sales partnered with Sine &amp; Monaghan Realty<br>Cell 586-419-7607 · frankjr@fjlucido.com · franklucidohomes.com</div>
-    <div class="fbadge"><img src="img/p3-964ca5.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
-    <div class="pnum">15</div>
+    <div class="fbadge"><img src="img/p-efb59a.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
+    <div class="pnum">22</div>
+  </footer>
+</section><section class="page " id="summary">
+  <div class="topbar"><img src="img/p-1038eb.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
+  <div class="ph"><div class="kicker">Putting It All Together</div><h1>Summary: Your List Price</h1><div class="rule"></div></div>
+  <div class="content">
+<p class="lead">How we get to your list price: every factor, in one place.</p>
+<table class="mini sumt"><tr><th>Factor</th><th>What we found</th><th>Effect on price</th></tr>
+<tr><td><b>Like condos (same 1973–74 build, 1,249–1,355 sq ft)</b></td><td>Value $185,200 – $193,800, average $189,900</td><td class="strong">Starting point</td></tr><tr><td><b>Size &amp; bedrooms</b></td><td>1,332 sq ft, 3 bed, 1.5 bath: right in line with like condos</td><td class="strong">No change</td></tr><tr><td><b>Garage</b></td><td>None (2 parking spaces). Every 3-bed sale had one</td><td class="strong">− $0 to $9,000</td></tr><tr><td><b>Kitchen &amp; bath</b></td><td>Updated: white shaker cabinets, quartz, stainless, new vanity</td><td class="strong">Plus</td></tr><tr><td><b>Carpet, trim, paint, closets</b></td><td>Worn carpet, peeling bedroom seams, metal closet doors</td><td class="strong">Minus until fixed</td></tr><tr><td><b>Basement floor</b></td><td>Bare concrete</td><td class="strong">Minus until finished</td></tr><tr><td><b>Windows &amp; sliding doors</b></td><td>Need replacing; HOA handbook puts them with the association</td><td class="strong">None expected (confirming)</td></tr><tr><td><b>Competition</b></td><td>31684 Bear Creek Blvd: same size, nicer, garage, $199,000</td><td class="strong">Price below $199,000</td></tr><tr><td><b>Time on market (home is vacant)</b></td><td>Sold in 30 days: 99.1% of original price · longer: 92.6% · about $525 a month to hold</td><td class="strong">Price to sell in the first 2 weeks</td></tr></table>
+<div class="slp sum-hero"><div class="slp-hero"><div class="eyebrow light">Suggested list price range</div><div class="slp-price range">$175,000 – $195,000</div><div class="slp-psf">Where you land depends on the option you choose (next page). I will zero in on one number with you.</div></div></div>
+</div>
+  <footer>
+    <img src="img/p-009173.jpg" class="fhead">
+    <div class="fname"><b>S. Frank Lucido</b><br>REALTOR® · Lucido Sales partnered with Sine &amp; Monaghan Realty<br>Cell 586-419-7607 · frankjr@fjlucido.com · franklucidohomes.com</div>
+    <div class="fbadge"><img src="img/p-efb59a.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
+    <div class="pnum">23</div>
   </footer>
 </section><section class="page ">
-  <div class="topbar"><img src="img/p1-f6a037.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
+  <div class="topbar"><img src="img/p-1038eb.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
+  <div class="ph"><div class="kicker">Putting It All Together</div><h1>Summary: Your Three Options</h1><div class="rule"></div></div>
+  <div class="content">
+<p class="lead">Three options, compared with listing as-is at <b>$174,900</b>.</p>
+<div class="sumlv three"><div><span>Option 1 · Basement floor only</span><b>$179,900</b><small>Work: $1,800 – $3,600</small><em>+$5,000 vs. as-is</em></div><div><span>Option 2 · Some fixes</span><b>$186,900</b><small>Work: $4,000 – $9,500</small><em>+$12,000 vs. as-is</em></div><div><span>Option 3 · All fixes</span><b>$192,900</b><small>Work: $12,000 – $18,500</small><em>+$18,000 vs. as-is</em></div></div>
+<h3 class="sec">The updates in each option</h3>
+<table class="mini sumt"><tr><th>Update</th><th>Est. cost</th><th>Option 1</th><th>Option 2</th><th>Option 3</th></tr>
+<tr><td>Finish the basement floor (vinyl plank)</td><td class="r">$1,800 – $3,600</td><td class="c ck">✓</td><td class="c ck">✓</td><td class="c ck">✓</td></tr><tr><td>Clean out the back patio</td><td class="r">$150 – $400</td><td class="c">—</td><td class="c ck">✓</td><td class="c ck">✓</td></tr><tr><td>Empty the rooms</td><td class="r">$300 – $800</td><td class="c">—</td><td class="c ck">✓</td><td class="c ck">✓</td></tr><tr><td>Trim &amp; paint, patch bedroom ceiling seams</td><td class="r">$1,500 – $3,500</td><td class="c">—</td><td class="c ck">✓</td><td class="c ck">✓</td></tr><tr><td>Pull, paint &amp; reinstall closet shelves</td><td class="r">$100 – $300</td><td class="c">—</td><td class="c ck">✓</td><td class="c ck">✓</td></tr><tr><td>Paint metal closet doors; curtains in bedrooms</td><td class="r">$100 – $400</td><td class="c">—</td><td class="c ck">✓</td><td class="c ck">✓</td></tr><tr><td>Paint front door; remove storm-door curtain</td><td class="r">$50 – $150</td><td class="c">—</td><td class="c ck">✓</td><td class="c ck">✓</td></tr><tr><td>New carpet throughout</td><td class="r">$2,500 – $4,500</td><td class="c">—</td><td class="c">—</td><td class="c ck">✓</td></tr><tr><td>Replace metal closet &amp; bedroom sliding doors</td><td class="r">$500 – $2,500</td><td class="c">—</td><td class="c">—</td><td class="c ck">✓</td></tr><tr><td>New front door (board approval needed)</td><td class="r">$800 – $2,500</td><td class="c">—</td><td class="c">—</td><td class="c ck">✓</td></tr></table>
+<div class="two tight">
+ <div class="card"><b>Already done, and a big plus</b><span>Updated kitchen and bath. These lead the photos and video.</span></div>
+ <div class="card"><b>Next steps</b><span>Choose an option · I line up trusted local pros and quotes · professional photos &amp; video · list and sell in the first two weeks.</span></div>
+</div>
+<p class="note">Estimates for planning, not quotes or a guarantee of sale price.</p>
+</div>
+  <footer>
+    <img src="img/p-009173.jpg" class="fhead">
+    <div class="fname"><b>S. Frank Lucido</b><br>REALTOR® · Lucido Sales partnered with Sine &amp; Monaghan Realty<br>Cell 586-419-7607 · frankjr@fjlucido.com · franklucidohomes.com</div>
+    <div class="fbadge"><img src="img/p-efb59a.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
+    <div class="pnum">24</div>
+  </footer>
+</section><section class="page ">
+  <div class="topbar"><img src="img/p-1038eb.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
   <div class="ph"><div class="kicker">Getting Your Home Sold</div><h1>Marketing Action Plan</h1><div class="rule"></div></div>
   <div class="content"><div class="phase"><div class="ptag">Days 1–7</div><h3>Pre-Market &amp; Exclusive Marketing</h3><div class="pi"><b>Exclusive Pre-MLS Marketing</b><span>Utilize private real estate groups, brokerage channels, and luxury home forums. Offer an exclusive first look to targeted investor groups and high-net-worth individuals.</span></div><div class="pi"><b>Professional Photography &amp; Videography</b><span>High-quality listing photos showcasing the property’s best features. Drone footage for expansive property visibility. Virtual tours providing immersive 3D experiences for remote buyers. Lifestyle videography to showcase the home’s unique appeal.</span></div></div><div class="phase"><div class="ptag">Day 7 onward</div><h3>Public Listing &amp; Online Exposure</h3><div class="pi"><b>MLS &amp; Listing Websites</b><span>List on MLS, Zillow, Realtor.com, Redfin, and other high-traffic platforms. Optimize listing descriptions with compelling storytelling and SEO-driven keywords.</span></div><div class="pi"><b>Zillow Showcase Listing</b><span>A special Zillow Showcase listing that gets additional exposure from Zillow because we are one of the top brokerages in the area.</span></div><div class="pi"><b>Social Media Marketing</b><span>Instagram &amp; Facebook: reels, carousel posts, and strategically placed paid ads; engage with local real estate groups and community pages. YouTube &amp; TikTok: video walkthroughs with storytelling and short teaser clips. LinkedIn &amp; X: target professionals and investors while sharing market insights.</span></div><div class="pi"><b>Email &amp; Direct Marketing</b><span>Targeted email blasts with personalized outreach to potential buyers and agents. Just-listed postcards sent to surrounding neighborhoods and past clients. Neighborhood flyers at high-traffic locations.</span></div></div></div>
   <footer>
-    <img src="img/p4-88941a.jpg" class="fhead">
+    <img src="img/p-009173.jpg" class="fhead">
     <div class="fname"><b>S. Frank Lucido</b><br>REALTOR® · Lucido Sales partnered with Sine &amp; Monaghan Realty<br>Cell 586-419-7607 · frankjr@fjlucido.com · franklucidohomes.com</div>
-    <div class="fbadge"><img src="img/p3-964ca5.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
-    <div class="pnum">16</div>
+    <div class="fbadge"><img src="img/p-efb59a.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
+    <div class="pnum">25</div>
   </footer>
 </section><section class="page ">
-  <div class="topbar"><img src="img/p1-f6a037.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
+  <div class="topbar"><img src="img/p-1038eb.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
   <div class="ph"><div class="kicker">Getting Your Home Sold</div><h1>Marketing Action Plan</h1><div class="rule"></div></div>
   <div class="content"><div class="phase"><div class="ptag">Weeks 2–4 &amp; ongoing</div><h3>Engagement &amp; Lead Capture</h3><div class="pi"><b>Open Houses &amp; Showings</b><span>Public open houses with an inviting atmosphere, refreshments, and staging. Broker tours offering exclusive agent-only previews to drive early interest. Private VIP showings catered to serious buyers with personalized tours.</span></div><div class="pi"><b>Lead Follow-Up</b><span>Immediate follow-up with all interested parties within 24 hours. Follow Up Boss for tracking and nurturing leads. Personalized video messages to increase engagement.</span></div><div class="pi"><b>Retargeting Ads</b><span>Facebook and Google ads to re-engage people who visited the listing. Custom audience segments created for hyper-targeted follow-ups.</span></div></div><div class="phase"><div class="ptag">Ongoing</div><h3>Adjustments &amp; Market Analysis</h3><div class="pi"><b>Monitor Engagement</b><span>Track listing views, social media activity, and direct inquiries. Analyze website click-through rates and video watch times.</span></div><div class="pi"><b>Adjust Strategy</b><span>Reassess pricing and positioning based on market feedback. Optimize ads and content to target higher-converting audiences. Implement minor staging or cosmetic updates if necessary.</span></div></div><p class="callout"><b>Final goal: maximize exposure &amp; sell for top dollar.</b> This strategy ensures maximum property visibility, buyer engagement, and conversion. The multi-channel approach enhances credibility, while continuous optimization ensures a competitive edge in the market.</p></div>
   <footer>
-    <img src="img/p4-88941a.jpg" class="fhead">
+    <img src="img/p-009173.jpg" class="fhead">
     <div class="fname"><b>S. Frank Lucido</b><br>REALTOR® · Lucido Sales partnered with Sine &amp; Monaghan Realty<br>Cell 586-419-7607 · frankjr@fjlucido.com · franklucidohomes.com</div>
-    <div class="fbadge"><img src="img/p3-964ca5.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
-    <div class="pnum">17</div>
+    <div class="fbadge"><img src="img/p-efb59a.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
+    <div class="pnum">26</div>
   </footer>
 </section><section class="page ">
-  <div class="topbar"><img src="img/p1-f6a037.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
+  <div class="topbar"><img src="img/p-1038eb.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
   <div class="ph"><div class="kicker">Getting to Closing</div><h1>Offer Handling Strategy</h1><div class="rule"></div></div>
   <div class="content">
 <div class="two tight">
@@ -628,41 +868,41 @@ blockquote { font-size:8.6pt; padding:9px 12px; margin-bottom:10px; }
 <ul class="checks"><li><b>Inspection period:</b> buyer can walk away for any reason.</li><li><b>Mortgage denial:</b> if financing is denied, the buyer can exit.</li><li><b>Low appraisal:</b> buyer can walk; buyer &amp; seller can renegotiate the price; or buyer can bridge the gap with additional cash (effectively an appraisal guarantee after the fact).</li><li><b>Other written contingencies:</b> must be met or waived for the deal to proceed.</li></ul>
 </div>
   <footer>
-    <img src="img/p4-88941a.jpg" class="fhead">
+    <img src="img/p-009173.jpg" class="fhead">
     <div class="fname"><b>S. Frank Lucido</b><br>REALTOR® · Lucido Sales partnered with Sine &amp; Monaghan Realty<br>Cell 586-419-7607 · frankjr@fjlucido.com · franklucidohomes.com</div>
-    <div class="fbadge"><img src="img/p3-964ca5.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
-    <div class="pnum">18</div>
+    <div class="fbadge"><img src="img/p-efb59a.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
+    <div class="pnum">27</div>
   </footer>
 </section><section class="page ">
-  <div class="topbar"><img src="img/p1-f6a037.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
+  <div class="topbar"><img src="img/p-1038eb.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
   <div class="ph"><div class="kicker">What Clients Say</div><h1>Client Testimonials</h1><div class="rule"></div></div>
   <div class="content"><p class="lead center">Never less than a 5-star review.</p><div class="q1"><div class="quotes"><blockquote><div class="stars">★★★★★</div>“Frank has been incredible to work with, especially in a tougher market for home purchases. His local knowledge and connections to the area are exceptional. He has always gone above and beyond, exceeding what I’ve experienced with other realtors. He’s honest, transparent, and a great advocate throughout the entire process.”<cite>— Michael, Grosse Pointe Park</cite></blockquote><blockquote><div class="stars">★★★★★</div>“Frank did an outstanding job helping my husband and me find our first home in Grosse Pointe Farms. He was patient, knowledgeable, and communicated well. We can't recommend his services enough.”<cite>— Francesca, Grosse Pointe Farms</cite></blockquote><blockquote><div class="stars">★★★★★</div>“Frank is a go-getter. He brings a lot to the table: knowledge, politeness, and the ability to move fast. He even brought us a buyer when we weren’t even selling! He knows the market inside and out.”<cite>— Jonathan, Grosse Pointe Shores</cite></blockquote><blockquote><div class="stars">★★★★★</div>“My house was too big after my daughter went to college, and Frank priced it perfectly and got it sold quickly. He held an open house that provided the feedback I needed. He was fabulous to work with!”<cite>— Donna, Birmingham</cite></blockquote><blockquote><div class="stars">★★★★★</div>“Frank did a very thorough marketing presentation combined with a market analysis to determine our strategy to sell. He is very professional in his approach and provided feedback on how best to stage our home. His knowledge of the local real estate market and standing in the community were a huge plus. A great experience working with him!”<cite>— Daniel, St. Clair Shores</cite></blockquote><blockquote><div class="stars">★★★★★</div>“Frank was great as our real estate agent. Setting up house viewings and making offers was extremely easy, and he was incredibly helpful throughout the entire buying process. If I were to buy again, I’d definitely work with Frank!”<cite>— Tom, Harper Woods</cite></blockquote></div></div></div>
   <footer>
-    <img src="img/p4-88941a.jpg" class="fhead">
+    <img src="img/p-009173.jpg" class="fhead">
     <div class="fname"><b>S. Frank Lucido</b><br>REALTOR® · Lucido Sales partnered with Sine &amp; Monaghan Realty<br>Cell 586-419-7607 · frankjr@fjlucido.com · franklucidohomes.com</div>
-    <div class="fbadge"><img src="img/p3-964ca5.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
-    <div class="pnum">19</div>
+    <div class="fbadge"><img src="img/p-efb59a.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
+    <div class="pnum">28</div>
   </footer>
 </section><section class="page ">
-  <div class="topbar"><img src="img/p1-f6a037.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
+  <div class="topbar"><img src="img/p-1038eb.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
   <div class="ph"><div class="kicker">What Clients Say</div><h1>Client Testimonials</h1><div class="rule"></div></div>
   <div class="content"><div class="quotes"><blockquote><div class="stars">★★★★★</div>“We had an amazing experience working with Frank as first-time homebuyers! He listened to what we wanted and helped us find the perfect home in our price range. Frank made sure we understood everything, provided honest advice, and was extremely responsive. He helped us secure an amazing deal during a competitive market. I wouldn't hesitate to recommend Frank to anyone looking to buy or sell their home!”<cite>— Sara, Grosse Pointe Farms</cite></blockquote><blockquote><div class="stars">★★★★★</div>“Frank did an outstanding job helping us buy our house. It was a long process due to a complicated market, and he was on our side every step of the way. He’s very responsive and always has his clients' best interests in mind!”<cite>— Hannah, Bloomfield Hills</cite></blockquote><blockquote><div class="stars">★★★★★</div>“Frank was great throughout the entire process. As a first-time homebuyer, he was very patient with me and helped me understand everything we were working through. I felt comfortable trusting his judgment as we toured houses and devised strategies. I can't thank him enough!”<cite>— Jack, Grosse Pointe Park</cite></blockquote><blockquote><div class="stars">★★★★★</div>“Just outstanding all around. If you’re searching, especially for a home in Grosse Pointe, and not using Frank or Sine &amp; Monaghan, then you’re out of the game. Responsive, friendly, kind, and seriously business-minded.”<cite>— Jonathan, Grosse Pointe Shores</cite></blockquote><blockquote><div class="stars">★★★★★</div>“Frank is beyond any expectation you may have. He leaves no details unaddressed. We had a very tangled and complex situation and could not have navigated the sale/purchase without him. If you do not employ Frank, you are losing out!”<cite>— Jeff, Grosse Pointe</cite></blockquote><blockquote><div class="stars">★★★★★</div>“Frank was meticulous and on top of any issue that arose. I will recommend him whenever possible!”<cite>— Joy, Grosse Pointe Park</cite></blockquote><blockquote><div class="stars">★★★★★</div>“Frank did an amazing job selling my home and helping me find a new one. I couldn’t ask for anyone more caring or hardworking when it comes to real estate.”<cite>— Angie</cite></blockquote><blockquote><div class="stars">★★★★★</div>“Frank was on top of everything 24/7. He never dropped the ball. Whenever I needed something or had questions, he responded immediately.”<cite>— John, Sterling Heights</cite></blockquote><blockquote><div class="stars">★★★★★</div>“Being randomly connected with Frank through Zillow was one of the most fortunate blessings I have ever received. To say he went above and beyond as a Realtor is an understatement. He is knowledgeable, well-connected in the community, and understands client needs before even being asked. Our Grosse Pointe Farms home all happened because of him!”<cite>— Jeffrey, Grosse Pointe Farms</cite></blockquote></div></div>
   <footer>
-    <img src="img/p4-88941a.jpg" class="fhead">
+    <img src="img/p-009173.jpg" class="fhead">
     <div class="fname"><b>S. Frank Lucido</b><br>REALTOR® · Lucido Sales partnered with Sine &amp; Monaghan Realty<br>Cell 586-419-7607 · frankjr@fjlucido.com · franklucidohomes.com</div>
-    <div class="fbadge"><img src="img/p3-964ca5.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
-    <div class="pnum">20</div>
+    <div class="fbadge"><img src="img/p-efb59a.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
+    <div class="pnum">29</div>
   </footer>
 </section><section class="page ">
-  <div class="topbar"><img src="img/p1-f6a037.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
+  <div class="topbar"><img src="img/p-1038eb.png" class="tlogo"><span>31566 Juniper Lane · Warren, MI 48093</span><span class="pfor">Prepared for William & Sylvia Mace</span></div>
   <div class="ph"><div class="kicker">Meet Your Agent</div><h1>Resume</h1><div class="rule"></div></div>
   <div class="content">
 <div class="resume">
  <div class="rs-side">
-   <img src="img/p4-88941a.jpg" class="rs-photo">
+   <img src="img/p-009173.jpg" class="rs-photo">
    <b class="rs-name">S. Frank Lucido</b><span>Real Estate Agent · Negotiation Specialist · Market Expert</span>
    <div class="rs-c">586-419-7607<br>frankjr@fjlucido.com<br>franklucidohomes.com</div>
-   <img src="img/p3-964ca5.png" class="rs-hour"><div class="rs-top">Top 5% · Metro Detroit</div>
+   <img src="img/p-efb59a.png" class="rs-hour"><div class="rs-top">Top 5% · Metro Detroit</div>
    <h4>Core Competencies</h4>
    <ul><li>High-level negotiation &amp; deal structuring</li><li>Market &amp; property analysis</li><li>Omnichannel real estate marketing</li><li>Digital &amp; social media strategy</li><li>Lead generation &amp; client relationship management</li><li>Luxury, residential &amp; investment property sales</li><li>Pricing strategy &amp; competitive market analysis</li><li>Tech stack: Follow Up Boss, Zapier, Canva</li></ul>
  </div>
@@ -681,12 +921,12 @@ blockquote { font-size:8.6pt; padding:9px 12px; margin-bottom:10px; }
  </div>
 </div></div>
   <footer>
-    <img src="img/p4-88941a.jpg" class="fhead">
+    <img src="img/p-009173.jpg" class="fhead">
     <div class="fname"><b>S. Frank Lucido</b><br>REALTOR® · Lucido Sales partnered with Sine &amp; Monaghan Realty<br>Cell 586-419-7607 · frankjr@fjlucido.com · franklucidohomes.com</div>
-    <div class="fbadge"><img src="img/p3-964ca5.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
-    <div class="pnum">21</div>
+    <div class="fbadge"><img src="img/p-efb59a.png"><span>Top 5%<br><small>Metro Detroit</small></span></div>
+    <div class="pnum">30</div>
   </footer>
-</section></div><script>
+</section></div><a href="tel:5864197607" style="display:block;max-width:816px;margin:10px auto 14px;background:#0E2A5C;color:#fff;text-align:center;font:800 24px Montserrat,Arial,sans-serif;padding:14px;border-radius:12px;text-decoration:none">Questions? Call or text Frank · 586-419-7607</a><script>
 function shareIt(){var d={title:'31566 Juniper Lane · Listing Presentation',text:'Listing presentation for 31566 Juniper Lane from Frank Lucido',url:location.href};
  if(navigator.share){navigator.share(d).catch(function(){})}else{try{navigator.clipboard.writeText(location.href);alert('Link copied')}catch(e){prompt('Copy this link',location.href)}}}
 function fit(){var w=document.documentElement.clientWidth-16,pw=816,s=Math.min(1,w/pw),wr=document.getElementById('wrap');
