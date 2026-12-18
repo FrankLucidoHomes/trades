@@ -44,7 +44,10 @@ def build(D, state, old_client):
         D["studies"] = [{k: v for k, v in x.items() if k != "note"} for x in D["studies"] if inc.get("sd-" + str(x.get("id")))]
     # Frank's dated comments: only the ones he marked Send
     D["comments"] = [c for c in (state.get("comments") or []) if inc.get("cm-" + str(c.get("id")))]
-    if isinstance(state.get("contract"), dict): D["contract"] = state["contract"]
+    if isinstance(state.get("contract"), dict):
+        D["contract"] = json.loads(json.dumps(state["contract"]))
+        for o in D["contract"].get("offers") or []: o["who"] = ""   # sellers never see buyer's agents' names, even in the page source
+        if not inc.get("c-offers"): D["contract"]["offers"] = []
     if isinstance(state.get("pchanges"), list) and D.get("traffic"): D["traffic"]["changes"] = state["pchanges"]
     if isinstance(state.get("rec"), dict) and (state["rec"].get("text") or state["rec"].get("moved")): D["rec"] = state["rec"]
     for s in D.get("sections", []):
