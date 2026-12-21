@@ -16,5 +16,5 @@ assert t.count('/*SNAPSHOT*/null/*END*/')==1
 out=t.replace('/*SNAPSHOT*/null/*END*/',json.dumps({"cities":rows,"year":year,"cap":cap},separators=(',',':')))
 d=os.path.join(R,'tax-shock'); os.makedirs(d,exist_ok=True)
 open(os.path.join(d,'index.html'),'w').write(out)
-json.dump({"name":"Michigan Tax Shock Check","short_name":"Tax Shock","start_url":"./","scope":"./","display":"standalone","background_color":"#f3f5f6","theme_color":"#0f2d5c","icons":[{"src":"../estimator/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"../estimator/icon-512.png","sizes":"512x512","type":"image/png"}]},open(os.path.join(d,'manifest.json'),'w'))
+json.dump({"name":"Michigan Tax Analysis Calculator","short_name":"MI Tax Calc","start_url":"./","scope":"./","display":"standalone","background_color":"#f3f5f6","theme_color":"#0f2d5c","icons":[{"src":"../estimator/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"../estimator/icon-512.png","sizes":"512x512","type":"image/png"}]},open(os.path.join(d,'manifest.json'),'w'))
 print(len(rows),'cities,',year,'millage, cap:',cap)

@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Michigan Tax Shock Check · Frank Lucido</title>
+<title>Michigan Tax Analysis Calculator · Frank Lucido</title>
 <meta name="description" content="Michigan property taxes reset after a home sells. See what the taxes will likely be after the sale next to what the seller pays now. From Frank Lucido, REALTOR®.">
 <meta name="theme-color" content="#0f2d5c">
-<meta name="apple-mobile-web-app-title" content="Tax Shock Check">
+<meta name="apple-mobile-web-app-title" content="MI Tax Calculator">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="../estimator/apple-touch-icon.png">
 <link rel="icon" href="../estimator/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
-<meta property="og:title" content="Michigan Tax Shock Check">
+<meta property="og:title" content="Michigan Tax Analysis Calculator">
 <meta property="og:description" content="Taxes reset after a home sells. See the likely new bill next to what the seller pays now. Frank Lucido, REALTOR®.">
 <meta property="og:image" content="https://franklucidohomes.github.io/trades/tax-shock/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -91,7 +91,7 @@ ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
     <div class="tile"><img src="../estimator/img/lucido-logo.png" alt="Lucido logo" width="54"></div>
     <img class="head" src="../estimator/img/frank.jpg" alt="Frank Lucido" width="72" height="72">
     <div class="who">
-      <span class="eyebrow">Michigan Tax Shock Check</span>
+      <span class="eyebrow">Michigan Tax Analysis Calculator</span>
       <h1 id="headline">What will the taxes be after the sale?</h1>
       <span class="name">Frank Lucido, REALTOR<sup>®</sup> · Top 5%</span>
       <span class="meta">Sine &amp; Monaghan LLC · Grosse Pointe · Hour Detroit Real Estate All-Star</span>
@@ -239,7 +239,7 @@ function calc(){
 }
 function msg(c){
   if(!(c.after > 0)) return "Hi Frank, I have a question about property taxes after a sale.";
-  let t = `Hi Frank, I ran your Tax Shock Check: ${c.r.n}, ${fmt(st.price)} sale price. Likely taxes after the sale: about ${fmt(c.after)} a year (${st.pre ? "homestead" : "non-homestead"})`;
+  let t = `Hi Frank, I ran your Michigan Tax Analysis Calculator: ${c.r.n}, ${fmt(st.price)} sale price. Likely taxes after the sale: about ${fmt(c.after)} a year (${st.pre ? "homestead" : "non-homestead"})`;
   if(c.now > 0) t += ` (seller pays about ${fmt(c.now)} now)`;
   return t + ". Can we talk it through?";
 }
@@ -271,7 +271,7 @@ function render(){
   if(c.after > 0 && c.now > 0){
     const dy = c.after - c.now, up = dy >= 0, pct = c.now > 0 ? Math.round(Math.abs(dy) / c.now * 100) : 0;
     d.hidden = false; d.className = "diff" + (up ? "" : " down");
-    d.innerHTML = Math.abs(dy) < 50 ? `About the same as the seller pays now<small>No real tax shock on this one.</small>`
+    d.innerHTML = Math.abs(dy) < 50 ? `About the same as the seller pays now<small>No big jump on this one.</small>`
       : `About ${fmt(Math.abs(dy))} ${up ? "more" : "less"} a year<small>That's about ${fmt(Math.abs(dy)/12)} ${up ? "more" : "less"} a month (${pct}% ${up ? "higher" : "lower"} than the seller's bill).${sell && up ? " Buyers and their lenders will count the new number, so it helps to know it before you price." : ""}</small>`;
   } else d.hidden = true;
   $("bothWrap").hidden = !(c.after > 0);
@@ -308,8 +308,8 @@ function start(){
   $("sellerPRE").addEventListener("change", () => { st.sellerPre = $("sellerPRE").checked; render(); });
   [["whoBuy","who","buy"],["whoSell","who","sell"],["occPRE","pre",true],["occNON","pre",false],["modeBill","mode","bill"],["modeTV","mode","tv"]].forEach(([id,k,v]) => $(id).addEventListener("click", () => { st[k] = v; render(); }));
   $("shareBtn").addEventListener("click", async () => {
-    const c = calc(), url = link(), text = c.after > 0 ? `Michigan Tax Shock Check: ${c.r.n}, ${fmt(st.price)}. Likely taxes after the sale: about ${fmt(c.after)} a year.` : "Michigan Tax Shock Check from Frank Lucido";
-    try{ if(navigator.share){ await navigator.share({title:"Michigan Tax Shock Check", text, url}); return; } }catch(e){ if(e && e.name === "AbortError") return; }
+    const c = calc(), url = link(), text = c.after > 0 ? `Michigan Tax Analysis Calculator: ${c.r.n}, ${fmt(st.price)}. Likely taxes after the sale: about ${fmt(c.after)} a year.` : "Michigan Tax Analysis Calculator from Frank Lucido";
+    try{ if(navigator.share){ await navigator.share({title:"Michigan Tax Analysis Calculator", text, url}); return; } }catch(e){ if(e && e.name === "AbortError") return; }
     try{ await navigator.clipboard.writeText(text + " " + url); toast("Link copied. Paste it in a text or email."); }catch(e){ prompt("Copy this link:", url); }
   });
   render();
