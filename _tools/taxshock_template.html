@@ -194,7 +194,7 @@ ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
       <li><b>What you can't:</b> the reset itself. The assessor is required to uncap after a sale. The millage rate isn't appealable either.</li>
       <li><b>Good to know:</b> a decision covers that one year, and a value can be raised as well as lowered.</li>
     </ul>
-    <p style="margin:0"><b>Frank can pull the comparable sales for you</b> before you go. Call or text 586-419-7607.</p>
+    <p style="margin:0" id="compsLine"><b>Frank can pull the comparable sales for you</b> before you go. Call or text 586-419-7607.</p>
     <p class="hint" style="margin:0">General information, not legal or tax advice. Sources: <a href="https://www.michigan.gov/documents/treasury/TransferOwnershipGuidelines_423898_7.pdf" target="_blank" rel="noopener">Michigan Treasury, Transfer of Ownership Guidelines</a> and <a href="https://www.michigan.gov/taxtrib" target="_blank" rel="noopener">Michigan Tax Tribunal</a>. Your city's notice has its own dates.</p>
   </section>
 
@@ -249,7 +249,7 @@ function link(){
   if(st.price) p.set("price", Math.round(st.price));
   if(st.mode === "bill" && st.bill) p.set("now", Math.round(st.bill));
   if(st.mode === "tv" && st.tv){ p.set("tv", Math.round(st.tv)); if(!st.sellerPre) p.set("spre", "0"); }
-  if(!st.pre) p.set("use", "non"); if(st.who === "sell") p.set("who", "sell");
+  if(!st.pre) p.set("use", "non"); if(st.who === "sell") p.set("who", "sell"); if(NOCOMPS) p.set("nc", "1");
   const q = p.toString(); return location.origin + location.pathname + (q ? "?" + q : "");
 }
 function render(){
@@ -289,6 +289,8 @@ function render(){
 function money(el, key){ el.addEventListener("input", () => { st[key] = num(el.value); render(); }); el.addEventListener("blur", () => { el.value = st[key] ? fmt(st[key]) : ""; }); }
 function toast(t){ const e = $("toast"); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => e.hidden = true, 2600); }
 const AGENT = new URLSearchParams(location.search).get("agent") === "1";
+/* nc=1 is a version of the page without the "Frank can pull the comparable sales" line. Share links keep it. */
+const NOCOMPS = new URLSearchParams(location.search).get("nc") === "1";
 function fromUrl(){
   const p = new URLSearchParams(location.search);
   const cn = p.get("city"), sd = p.get("sd");
@@ -300,7 +302,7 @@ function fromUrl(){
 }
 function start(){
   if(!DATA){ document.querySelector(".wrap").insertAdjacentHTML("beforeend", '<p class="panel">The city tax rates could not load. Please call or text Frank at 586-419-7607.</p>'); return; }
-  fillCities(); fromUrl(); $("homeBtn").hidden = !AGENT;
+  fillCities(); fromUrl(); $("homeBtn").hidden = !AGENT; $("compsLine").hidden = NOCOMPS;
   $("city").addEventListener("change", () => { st.ci = +$("city").value; render(); });
   money($("price"), "price"); money($("bill"), "bill"); money($("tv"), "tv");
   $("sellerPRE").addEventListener("change", () => { st.sellerPre = $("sellerPRE").checked; render(); });
