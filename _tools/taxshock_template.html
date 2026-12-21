@@ -67,8 +67,15 @@ select,input[type=text]{font:inherit;font-size:19px;font-weight:700;color:var(--
 .math{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .math div{background:var(--sunk);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
 .math b{font-size:19px;font-variant-numeric:tabular-nums}
+#bothWrap{display:flex;flex-direction:column;gap:8px}
+.both{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.both div{border:2px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.both div.on{border-color:var(--accent);background:var(--accent-soft)}
+.both .t{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.both b{font-family:var(--display);font-size:clamp(24px,6.5vw,32px);font-variant-numeric:tabular-nums}
+.both .s{font-size:14px;color:var(--muted);font-weight:600}
 ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
-.panel a{color:var(--accent);font-weight:700}
+.panel a:not(.btn){color:var(--accent);font-weight:700}
 .cta{display:flex;flex-wrap:wrap;gap:10px}
 .btn{font:inherit;font-size:17px;font-weight:800;text-decoration:none;border-radius:12px;padding:14px 18px;border:2px solid #0f2d5c;background:#0f2d5c;color:#fff;cursor:pointer;flex:1 1 200px;text-align:center;min-height:52px;display:inline-flex;align-items:center;justify-content:center}
 .btn.call{background:var(--call);border-color:var(--call)}
@@ -108,7 +115,7 @@ ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
       <div class="field"><label for="price" id="priceLbl">Sale price</label><input id="price" type="text" inputmode="numeric" autocomplete="off" placeholder="$450,000"></div>
     </div>
     <div class="field"><span class="label" id="occLbl">After the sale it will be a</span>
-      <div class="seg" role="group" aria-label="Use after the sale"><button type="button" id="occPRE" aria-pressed="true">Primary home</button><button type="button" id="occNON" aria-pressed="false">Second home or rental</button></div>
+      <div class="seg" role="group" aria-label="Use after the sale"><button type="button" id="occPRE" aria-pressed="true">Primary home (homestead)</button><button type="button" id="occNON" aria-pressed="false">Second home or rental (non-homestead)</button></div>
     </div>
   </section>
 
@@ -129,6 +136,7 @@ ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
       <div class="box after"><span class="t" id="afterT">Likely after the sale</span><span class="n" id="afterN">—</span><span class="s" id="afterS">Add the sale price in Step 1</span></div>
     </div>
     <div class="diff" id="diff" hidden></div>
+    <div id="bothWrap" hidden><span class="label">Both ways, same home</span><div class="both" id="both"></div><span class="hint">Homestead is the rate for a home you live in. Non-homestead adds the 18-mill school operating tax and applies to a second home or rental.</span></div>
     <div class="math" id="math"></div>
     <div class="cta">
       <a class="btn call" href="tel:+15864197607">Call Frank</a>
@@ -231,7 +239,7 @@ function calc(){
 }
 function msg(c){
   if(!(c.after > 0)) return "Hi Frank, I have a question about property taxes after a sale.";
-  let t = `Hi Frank, I ran your Tax Shock Check: ${c.r.n}, ${fmt(st.price)} sale price. Likely taxes after the sale: about ${fmt(c.after)} a year`;
+  let t = `Hi Frank, I ran your Tax Shock Check: ${c.r.n}, ${fmt(st.price)} sale price. Likely taxes after the sale: about ${fmt(c.after)} a year (${st.pre ? "homestead" : "non-homestead"})`;
   if(c.now > 0) t += ` (seller pays about ${fmt(c.now)} now)`;
   return t + ". Can we talk it through?";
 }
@@ -254,7 +262,7 @@ function render(){
   $("priceLbl").textContent = sell ? "Expected sale price" : "Sale price";
   $("occLbl").textContent = sell ? "Your buyer will likely use it as a" : "After the sale it will be a";
   $("afterT").textContent = sell ? "Your buyer likely pays" : "You'd likely pay";
-  $("millHint").textContent = `${c.r.c} County · ${c.mills.toFixed(2)} mills (${DATA.year || ""} ${st.pre ? "primary home" : "second home or rental"} rate)`;
+  $("millHint").textContent = `${c.r.c} County · ${c.mills.toFixed(2)} mills (${DATA.year || ""} ${st.pre ? "homestead" : "non-homestead"} rate)`;
   $("afterN").textContent = c.after > 0 ? fmt(c.after) : "—";
   $("afterS").textContent = c.after > 0 ? `a year · about ${fmt(c.after/12)} a month` : "Add the sale price in Step 1";
   $("nowN").textContent = c.now > 0 ? fmt(c.now) : "—";
@@ -266,6 +274,9 @@ function render(){
     d.innerHTML = Math.abs(dy) < 50 ? `About the same as the seller pays now<small>No real tax shock on this one.</small>`
       : `About ${fmt(Math.abs(dy))} ${up ? "more" : "less"} a year<small>That's about ${fmt(Math.abs(dy)/12)} ${up ? "more" : "less"} a month (${pct}% ${up ? "higher" : "lower"} than the seller's bill).${sell && up ? " Buyers and their lenders will count the new number, so it helps to know it before you price." : ""}</small>`;
   } else d.hidden = true;
+  $("bothWrap").hidden = !(c.after > 0);
+  if(c.after > 0){ const hs = st.price * 0.5 * c.r.h / 1000, nh = st.price * 0.5 * c.r.x / 1000;
+    $("both").innerHTML = [["Homestead (primary home)", hs, c.r.h, st.pre], ["Non-homestead (second home or rental)", nh, c.r.x, !st.pre]].map(x => `<div class="${x[3] ? "on" : ""}"><span class="t">${x[0]}</span><b>${fmt(x[1])}</b><span class="s">a year · ${fmt(x[1]/12)} a month</span><span class="s">${x[2].toFixed(2)} mills${x[3] ? " · shown above" : ""}</span></div>`).join(""); }
   $("math").innerHTML = c.after > 0 ? [["Sale price", fmt(st.price)], ["New taxable value (half)", fmt(c.tvNew)], [`${c.r.n} rate`, c.mills.toFixed(2) + " mills"], ["Likely yearly taxes", fmt(c.after)]].map(x => `<div><span class="hint">${x[0]}</span><b>${x[1]}</b></div>`).join("") : "";
   $("capLine").textContent = DATA.cap ? "The cap is " + DATA.cap + "." : "";
   $("millLine").textContent = `In ${c.r.n} that is ${c.mills.toFixed(2)} mills, or $${c.mills.toFixed(2)} for every $1,000 of taxable value.`;
