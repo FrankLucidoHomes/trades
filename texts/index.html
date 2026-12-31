@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Lucido texts</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fb,#0b1220);--card:light-dark(#fff,#141d30);--ink:light-dark(#0f1b2d,#eef3fb);--mute:light-dark(#4a5a72,#a9b6cc);--navy:#0b2a5b;--blue:#1f5fbf;--line:light-dark(#d9e2ee,#26324a);--ok:#1c8a4a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.pad{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+header{background:var(--navy);color:#fff;padding-top:calc(env(safe-area-inset-top) + 18px);padding-bottom:16px}
+h1{font-size:30px;line-height:1.05;margin:0 0 6px;font-weight:800}
+header p{margin:0;color:#d6e2f5}
+.prog{margin-top:12px;background:rgba(255,255,255,.18);border-radius:99px;height:10px;overflow:hidden}.prog i{display:block;height:100%;background:#7fb2ff;width:0}
+#count{margin-top:6px;font-weight:700}
+main{max-width:720px;margin:0 auto;padding-block:12px 60px}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:10px 0}
+.tabs button{flex:none;font:600 14px Figtree,sans-serif;padding:10px 14px;min-height:44px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.tabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+#q{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.card.done{opacity:.55}.card.next{border:3px solid var(--blue)}
+.lab{font-weight:800;color:var(--blue)}
+.nm{font-weight:800;font-size:18px}.big{font-size:26px;line-height:1.15}
+.ad{color:var(--mute);font-size:14px}
+.prev{background:var(--bg);border-radius:12px;padding:12px;margin:10px 0 0;font-size:15px;white-space:pre-wrap}
+.go{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;min-height:56px;padding:8px 14px;border-radius:14px;background:var(--navy);color:#fff;text-decoration:none;font:800 18px Figtree,sans-serif;border:3px solid #163f80;width:100%;cursor:pointer;text-align:center}
+.go.sm{min-height:46px;font-size:16px}
+.go.alt{background:transparent;color:var(--ink);border:2px solid var(--line);font-size:16px;min-height:46px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row .go{flex:1 1 120px}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--line);vertical-align:middle}.tag.ok{background:var(--ok);color:#fff}
+.undo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lnk{background:none;border:0;color:var(--blue);font:700 16px Figtree,sans-serif;text-decoration:underline;min-height:44px;cursor:pointer}
+textarea{width:100%;font:16px/1.45 Figtree,sans-serif;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:120px}
+details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+.hint{font-size:14px;color:var(--mute);margin:8px 0 0}
+.empty{color:var(--mute);text-align:center;padding:24px}
+.load{text-align:center}
+.load label{display:flex;align-items:center;justify-content:center;min-height:60px;border-radius:14px;background:var(--navy);color:#fff;font:800 19px Figtree,sans-serif;border:3px solid #163f80;margin-top:12px;cursor:pointer}
+.load input{position:absolute;opacity:0;width:1px;height:1px}
+ol{text-align:left;padding-left:20px}
+</style>
+</head>
+<body>
+<header class="pad">
+  <h1>Happy New Year texts</h1>
+  <p>Tap Text. Messages opens to that person with the message typed in. Send, come back, and the next person is up.</p>
+  <div class="prog"><i id="bar"></i></div>
+  <div id="count"></div>
+</header>
+<main class="pad" id="app"></main>
+<script>
+{
+const KEY = "lucidoTexts27", DKEY = "lucidoTexts27data";
+const DEF = "Hi {first}, Happy New Year from Frank Lucido! Wishing you and your family a healthy, happy and successful 2027. If I can ever help you or anyone you know with real estate, I'm just a text away.";
+let st = {done:{}, tpl:null, edits:{}}, D = null, tab = "cl", cf = "todo", shown = 30, last = null;
+try { st = Object.assign(st, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e) {}
+try { D = JSON.parse(localStorage.getItem(DKEY) || "null"); } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => "(" + n.slice(0,3) + ") " + n.slice(3,6) + "-" + n.slice(6);
+const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const sms = (nums, body) => { const b = encodeURIComponent(body); if (nums.length > 1) return (ios ? "sms:/open?addresses=" : "sms:") + nums.map(n => "+1" + n).join(",") + (ios ? "&body=" : "?body=") + b; return "sms:+1" + nums[0] + (ios ? "&body=" : "?body=") + b; };
+const app = document.getElementById("app");
+let people = [];
+
+function build(){
+  people = [];
+  D.clients.forEach((c,i) => people.push({id:"c"+i, t:"cl", name:c.n, sub:c.a, nums:c.ph.map(x=>x[1]), labels:c.ph.map(x=>x[0]), msg:() => st.edits["c"+i] ?? c.m, client:true}));
+  D.contacts.forEach(c => people.push({id:c[3], t:"t"+c[5], name:c[0], first:c[1], sub:c[2], nums:[c[3]], labels:[c[1]||c[0]], work:c[4]==="w", msg:() => (st.tpl ?? DEF).replace("{first}", c[1] || "").replace("Hi ,", "Hi,")}));
+}
+
+function loadScreen(){
+  app.innerHTML = `<div class="card load">
+    <p class="nm">Load your list once</p>
+    <p class="hint">Your contact list stays on your phone. It is never uploaded anywhere.</p>
+    <ol class="hint"><li>Tap the button below.</li><li>Tap Browse, then OneDrive (or wherever you saved it).</li><li>Pick <b>New Year texts list.json</b>. It's at the top level of your OneDrive, or wherever you saved it from the chat.</li></ol>
+    <label>Load my list<input type="file" id="file" accept=".json,application/json"></label>
+  </div>`;
+  document.getElementById("file").addEventListener("change", async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const d = JSON.parse(await f.text());
+      if (!d.clients || !d.contacts) throw 0;
+      D = d; try { localStorage.setItem(DKEY, JSON.stringify(D)); } catch(err) {}
+      build(); render();
+    } catch(err) { alertBox("That file didn't look right. Pick New Year texts list.json."); }
+  });
+  count();
+}
+function alertBox(t){ const p = document.createElement("p"); p.className = "card"; p.textContent = t; app.prepend(p); }
+
+function filtered(){
+  const term = (document.getElementById("q")?.value || "").trim().toLowerCase();
+  return people.filter(p => (tab === "all" || p.t === tab) &&
+    (cf === "all" || (cf === "todo" && !st.done[p.id]) || (cf === "sent" && st.done[p.id] === "d") || (cf === "skip" && st.done[p.id] === "s")) &&
+    (!term || (p.name + " " + p.sub + " " + p.nums.join(" ")).toLowerCase().includes(term)));
+}
+
+function btns(p, big){
+  const s = st.done[p.id];
+  if (s) return `<div class="row"><button class="go alt un" data-id="${esc(p.id)}">Undo</button></div>`;
+  const m = p.msg();
+  let h = p.nums.length
+    ? p.nums.map((n,i) => `<a class="go tx${big ? "" : " sm"}" data-id="${esc(p.id)}" href="${esc(sms([n], m))}">Text ${esc(p.labels[i])} · ${fmt(n)}</a>`).join("") +
+      (p.nums.length > 1 ? `<a class="go alt tx" data-id="${esc(p.id)}" href="${esc(sms(p.nums, m))}">Group text both</a>` : "")
+    : `<a class="go tx${big ? "" : " sm"}" data-id="${esc(p.id)}" href="${esc((ios ? "sms:&body=" : "sms:?body=") + encodeURIComponent(m))}">Open text (pick the contact)</a>`;
+  return h + `<div class="row"><button class="go alt sk" data-id="${esc(p.id)}">Skip</button>${big ? `<button class="go alt mk" data-id="${esc(p.id)}">Already sent</button>` : ""}</div>`;
+}
+
+function card(p, big){
+  const s = st.done[p.id];
+  const tag = s === "d" ? '<span class="tag ok">Sent</span>' : s === "s" ? '<span class="tag">Skipped</span>' : "";
+  return `<div class="card${s ? " done" : ""}${big ? " next" : ""}">
+    ${big ? '<div class="lab">Next up</div>' : ""}
+    <div class="nm${big ? " big" : ""}">${esc(p.name)} ${tag}</div>
+    ${p.sub ? `<div class="ad">${esc(p.sub)}</div>` : ""}${p.work ? '<div class="ad">Work number, may not take texts</div>' : ""}
+    ${big ? `<p class="prev">${esc(p.msg())}</p>` : ""}
+    ${big && p.client ? `<details><summary>Edit this message</summary><textarea class="ed" data-id="${esc(p.id)}">${esc(p.msg())}</textarea></details>` : ""}
+    ${btns(p, big)}</div>`;
+}
+
+function render(){
+  if (!D) return loadScreen();
+  const n = t => people.filter(p => p.t === t && !st.done[p.id]).length;
+  const tabs = [["cl","My clients",n("cl")],["t1","Friends & personal",n("t1")],["t2","Maybe",n("t2")],["t3","Business",n("t3")]];
+  const f = filtered();
+  const nxt = cf === "todo" ? f[0] : null;
+  const q = document.getElementById("q")?.value || "";
+  app.innerHTML = `
+    <div class="tabs">${tabs.map(([k,l,c]) => `<button data-tab="${k}" aria-pressed="${k===tab}">${l} (${c.toLocaleString()} left)</button>`).join("")}</div>
+    <input id="q" type="search" placeholder="Search a name, company or number" value="${esc(q)}" autocomplete="off">
+    ${last ? `<div class="undo"><span>Checked off ${esc(last.name)}</span><button class="lnk un" data-id="${esc(last.id)}">Undo</button></div>` : ""}
+    ${nxt ? card(nxt, true) : (cf === "todo" ? '<p class="empty">Everyone in this group is done.</p>' : "")}
+    ${tab !== "cl" ? `<details class="card"><summary>Message for these contacts (tap to edit)</summary><textarea id="tpl">${esc(st.tpl ?? DEF)}</textarea><p class="hint">{first} fills in each person's first name.</p></details>` : ""}
+    <div class="tabs">${[["todo","To do"],["sent","Sent"],["skip","Skipped"],["all","Everyone"]].map(([k,l]) => `<button data-f="${k}" aria-pressed="${k===cf}">${l}</button>`).join("")}</div>
+    ${f.slice(nxt ? 1 : 0, shown).map(p => card(p)).join("")}
+    ${f.length > shown ? `<button class="go alt more">Show more</button>` : ""}
+    <p class="hint">Want to add your family photo? In Messages, tap + then Photos before you send.</p>
+    <button class="lnk reload">Load a new list file</button>`;
+  count();
+}
+
+function count(){
+  const n = Object.values(st.done).filter(v => v === "d").length;
+  document.getElementById("count").textContent = n.toLocaleString() + " sent so far";
+  document.getElementById("bar").style.width = Math.min(100, n / 4) + "%";
+}
+
+function mark(id, v){
+  if (v) st.done[id] = v; else delete st.done[id];
+  last = v ? people.find(p => p.id === id) : null;
+  save(); render();
+}
+
+app.addEventListener("click", e => {
+  const t = e.target;
+  const tb = t.closest("[data-tab]"); if (tb) { tab = tb.dataset.tab; shown = 30; render(); return; }
+  const fb = t.closest("[data-f]"); if (fb) { cf = fb.dataset.f; shown = 30; render(); return; }
+  if (t.closest(".more")) { shown += 30; render(); return; }
+  if (t.closest(".reload")) { D = null; try { localStorage.removeItem(DKEY); } catch(err) {} render(); return; }
+  const tx = t.closest(".tx"); if (tx) { const id = tx.dataset.id; setTimeout(() => mark(id, "d"), 800); return; }
+  const sk = t.closest(".sk"); if (sk) { mark(sk.dataset.id, "s"); return; }
+  const mk = t.closest(".mk"); if (mk) { mark(mk.dataset.id, "d"); return; }
+  const un = t.closest(".un"); if (un) { mark(un.dataset.id, null); return; }
+});
+app.addEventListener("input", e => {
+  if (e.target.id === "q") { shown = 30; const pos = e.target.selectionStart; render(); const q = document.getElementById("q"); q.focus(); try { q.setSelectionRange(pos, pos); } catch(err) {} return; }
+  if (e.target.id === "tpl") { st.tpl = e.target.value; save(); return; }
+  if (e.target.classList.contains("ed")) { st.edits[e.target.dataset.id] = e.target.value; save(); }
+});
+app.addEventListener("change", e => { if (e.target.id === "tpl" || e.target.classList.contains("ed")) render(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && D) render(); });
+if (D) build();
+render();
+}
+</script>
+</body>
+</html>
