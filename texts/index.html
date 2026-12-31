@@ -165,6 +165,7 @@ function render(){
     <div class="tabs">${tabs.map(([k,l,c]) => `<button data-tab="${k}" aria-pressed="${k===tab}">${l} (${c.toLocaleString()} left)</button>`).join("")}</div>
     <div class="card"><div class="lab">Message style</div>
       <div class="tabs">${STYLES.map(([k,l]) => `<button data-style="${k}" aria-pressed="${k===st.style}">${l}</button>`).join("")}</div>
+      <a class="go alt" href="${esc(sms(["5864197607"], (nxt ? msgFor(nxt, 0) : "Test")))}">Test: text the next message to myself</a>
       <div class="tabs"><button data-photo="1" aria-pressed="${st.photo === true}">Family photos: ${st.photo === true ? "On" : "Off"}</button></div>
       ${st.style !== "classic" ? `<div class="tabs">${SIGNS.map(([k,l]) => `<button data-sign="${k}" aria-pressed="${k===st.sign}">${l}</button>`).join("")}</div>` : `<p class="hint">Classic uses the longer messages, with each client's address.</p>`}
     </div>
