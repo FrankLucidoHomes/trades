@@ -174,8 +174,25 @@ app.addEventListener("input", e => {
 });
 app.addEventListener("change", e => { if (e.target.id === "tpl" || e.target.classList.contains("ed")) render(); });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && D) render(); });
-if (D) build();
-render();
+async function fromHash(){
+  const h = location.hash;
+  if (!h.startsWith("#d=")) return false;
+  try {
+    const b = h.slice(3).replace(/-/g,"+").replace(/_/g,"/");
+    const bin = Uint8Array.from(atob(b + "===".slice((b.length + 3) % 4)), c => c.charCodeAt(0));
+    const txt = await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+    const add = JSON.parse(txt);
+    D = D || {clients:[], contacts:[]};
+    if (add.clients && add.clients.length) D.clients = add.clients;
+    const have = new Set(D.contacts.map(c => c[3]));
+    (add.contacts || []).forEach(c => { if (!have.has(c[3])) { D.contacts.push(c); have.add(c[3]); } });
+    try { localStorage.setItem(DKEY, JSON.stringify(D)); } catch(err) {}
+    if (add.clients && add.clients.length) tab = "cl"; else if (add.contacts && add.contacts[0]) tab = "t" + add.contacts[0][5];
+    return true;
+  } catch(err) { app.innerHTML = '<p class="card">That link didn\'t load. Go back to the chat and tap it again.</p>'; return false; }
+}
+fromHash().then(() => { if (D) build(); render(); });
+window.addEventListener("hashchange", () => fromHash().then(() => { if (D) { build(); render(); } }));
 }
 </script>
 </body>
