@@ -56,8 +56,9 @@ ol{text-align:left;padding-left:20px}
 {
 const KEY = "lucidoTexts27", DKEY = "lucidoTexts27data";
 const DEF = "Hi {first}, Happy New Year from Frank Lucido! Wishing you and your family a healthy, happy and successful 2027. If I can ever help you or anyone you know with real estate, I'm just a text away.";
-let st = {done:{}, tpl:null, edits:{}, style:"casual", sign:"Frank"}, D = null, tab = "cl", cf = "todo", shown = 30, last = null;
+let st = {done:{}, tpl:null, edits:{}, style:"guys", sign:"Clan"}, D = null, tab = "cl", cf = "todo", shown = 30, last = null;
 try { st = Object.assign(st, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e) {}
+if (!st.v2) { st.style = "guys"; st.sign = "Clan"; st.v2 = 1; }
 try { D = JSON.parse(localStorage.getItem(DKEY) || "null"); } catch(e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -67,8 +68,8 @@ const sms = (nums, body) => { const b = encodeURIComponent(body); if (nums.lengt
 const app = document.getElementById("app");
 let people = [];
 
-const STYLES = [["casual","Casual"],["short","Short & sweet"],["classic","Classic"]];
-const SIGNS = [["Frank","From Frank"],["The Lucidos","From the Lucidos"]];
+const STYLES = [["guys","Hey Guys"],["casual","Casual"],["short","Short & sweet"],["classic","Classic"]];
+const SIGNS = [["Clan","Frank and the Lucido Clan"],["Frank","From Frank"],["The Lucidos","From the Lucidos"]];
 function msgFor(p, i){
   if (st.style === "classic") return p.classic();
   const all = p.names.length ? p.names : (p.labels[0] ? [p.labels[0]] : []);
@@ -81,7 +82,12 @@ function msgFor(p, i){
   }
   const hey = first ? "Hey " + first + "!" : "Hey!";
   const you = i === "group" ? "you both" : others.length ? "you and " + others.join(" and ") : (p.client ? "you and the family" : "you");
-  const sign = "Cheers, " + (st.sign === "The Lucidos" ? "the Lucidos" : "Frank");
+  const sign = "Cheers, " + (st.sign === "The Lucidos" ? "the Lucidos" : st.sign === "Clan" ? "Frank and the Lucido Clan!! 😁" : "Frank");
+  const couple = all.length > 1;
+  if (st.style === "guys") {
+    const th = p.client ? (p.yr ? "Happy New Year, and thanks for everything this year!" : "Happy New Year, and thanks again for everything!") : "Happy New Year and all the best in 2027!";
+    return couple ? `Hey Guys! Hope you're both doing great. ${th} ${sign}` : `Hey ${first || "there"}! Hope you're doing great. ${th} ${sign}`;
+  }
   if (st.style === "short") return `Happy New Year, ${first || "friend"}! Wishing ${you} all the best in 2027. ${sign}`;
   const thanks = p.client ? (p.yr ? "Happy New Year, and thanks for everything this year!" : "Happy New Year, and thanks again for everything!") : "Happy New Year and all the best in 2027!";
   const hope = i === "group" ? "Hope you're both doing great." : others.length ? `Hope you and ${others.join(" and ")} are doing great.` : p.client ? "Hope you and the family are doing great." : "Hope you're doing great.";
