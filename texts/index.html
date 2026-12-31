@@ -71,7 +71,9 @@ let people = [];
 
 const STYLES = [["guys","Hey Guys"],["casual","Casual"],["short","Short & sweet"],["classic","Classic"]];
 const SIGNS = [["Clan","Frank and the Lucido Clan"],["Frank","From Frank"],["The Lucidos","From the Lucidos"]];
-function msgFor(p, i){
+const PHOTO = "https://franklucidohomes.github.io/trades/new-year/";
+function msgFor(p, i){ const m = msgCore(p, i); return st.photo === true ? m + "\n\n" + PHOTO : m; }
+function msgCore(p, i){
   if (st.style === "classic") return p.classic();
   const all = p.names.length ? p.names : (p.labels[0] ? [p.labels[0]] : []);
   let first, others;
@@ -163,6 +165,7 @@ function render(){
     <div class="tabs">${tabs.map(([k,l,c]) => `<button data-tab="${k}" aria-pressed="${k===tab}">${l} (${c.toLocaleString()} left)</button>`).join("")}</div>
     <div class="card"><div class="lab">Message style</div>
       <div class="tabs">${STYLES.map(([k,l]) => `<button data-style="${k}" aria-pressed="${k===st.style}">${l}</button>`).join("")}</div>
+      <div class="tabs"><button data-photo="1" aria-pressed="${st.photo === true}">Family photos: ${st.photo === true ? "On" : "Off"}</button></div>
       ${st.style !== "classic" ? `<div class="tabs">${SIGNS.map(([k,l]) => `<button data-sign="${k}" aria-pressed="${k===st.sign}">${l}</button>`).join("")}</div>` : `<p class="hint">Classic uses the longer messages, with each client's address.</p>`}
     </div>
     <input id="q" type="search" placeholder="Search a name, company or number" value="${esc(q)}" autocomplete="off">
@@ -193,6 +196,7 @@ function mark(id, v){
 app.addEventListener("click", e => {
   const t = e.target;
   const sy = t.closest("[data-style]"); if (sy) { st.style = sy.dataset.style; save(); render(); return; }
+  if (t.closest("[data-photo]")) { st.photo = st.photo !== true; save(); render(); return; }
   const sg = t.closest("[data-sign]"); if (sg) { st.sign = sg.dataset.sign; save(); render(); return; }
   const tb = t.closest("[data-tab]"); if (tb) { tab = tb.dataset.tab; shown = 30; render(); return; }
   const fb = t.closest("[data-f]"); if (fb) { cf = fb.dataset.f; shown = 30; render(); return; }
