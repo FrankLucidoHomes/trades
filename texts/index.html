@@ -56,7 +56,7 @@ ol{text-align:left;padding-left:20px}
 {
 const KEY = "lucidoTexts27", DKEY = "lucidoTexts27data";
 const DEF = "Hi {first}, Happy New Year from Frank Lucido! Wishing you and your family a healthy, happy and successful 2027. If I can ever help you or anyone you know with real estate, I'm just a text away.";
-let st = {done:{}, tpl:null, edits:{}}, D = null, tab = "cl", cf = "todo", shown = 30, last = null;
+let st = {done:{}, tpl:null, edits:{}, style:"casual", sign:"Frank"}, D = null, tab = "cl", cf = "todo", shown = 30, last = null;
 try { st = Object.assign(st, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e) {}
 try { D = JSON.parse(localStorage.getItem(DKEY) || "null"); } catch(e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} };
@@ -67,10 +67,30 @@ const sms = (nums, body) => { const b = encodeURIComponent(body); if (nums.lengt
 const app = document.getElementById("app");
 let people = [];
 
+const STYLES = [["casual","Casual"],["short","Short & sweet"],["classic","Classic"]];
+const SIGNS = [["Frank","From Frank"],["The Lucidos","From the Lucidos"]];
+function msgFor(p, i){
+  if (st.style === "classic") return p.classic();
+  const all = p.names.length ? p.names : (p.labels[0] ? [p.labels[0]] : []);
+  let first, others;
+  if (i === "group") { first = all.join(" & "); others = []; }
+  else {
+    const me = p.labels[i ?? 0] || all[0] || "";
+    first = me;
+    others = all.filter(n => n.slice(0,3).toLowerCase() !== me.slice(0,3).toLowerCase());
+  }
+  const hey = first ? "Hey " + first + "!" : "Hey!";
+  const you = i === "group" ? "you both" : others.length ? "you and " + others.join(" and ") : (p.client ? "you and the family" : "you");
+  const sign = "Cheers, " + (st.sign === "The Lucidos" ? "the Lucidos" : "Frank");
+  if (st.style === "short") return `Happy New Year, ${first || "friend"}! Wishing ${you} all the best in 2027. ${sign}`;
+  const thanks = p.client ? (p.yr ? "Happy New Year, and thanks for everything this year!" : "Happy New Year, and thanks again for everything!") : "Happy New Year and all the best in 2027!";
+  const hope = i === "group" ? "Hope you're both doing great." : others.length ? `Hope you and ${others.join(" and ")} are doing great.` : p.client ? "Hope you and the family are doing great." : "Hope you're doing great.";
+  return `${hey} ${hope} ${thanks} ${sign}`;
+}
 function build(){
   people = [];
-  D.clients.forEach((c,i) => people.push({id:"c"+i, t:"cl", name:c.n, sub:c.a, nums:c.ph.map(x=>x[1]), labels:c.ph.map(x=>x[0]), msg:() => st.edits["c"+i] ?? c.m, client:true}));
-  D.contacts.forEach(c => people.push({id:c[3], t:"t"+c[5], name:c[0], first:c[1], sub:c[2], nums:[c[3]], labels:[c[1]||c[0]], work:c[4]==="w", msg:() => (st.tpl ?? DEF).replace("{first}", c[1] || "").replace("Hi ,", "Hi,")}));
+  D.clients.forEach((c,i) => { const g = (c.m.match(/^Hi ([^,]+),/) || [,""])[1]; people.push({id:"c"+i, t:"cl", name:c.n, sub:c.a, nums:c.ph.map(x=>x[1]), labels:c.ph.map(x=>x[0]), names: g ? g.split(" and ") : [], yr: c.g !== "past", classic:() => st.edits["c"+i] ?? c.m, client:true}); });
+  D.contacts.forEach(c => people.push({id:c[3], t:"t"+c[5], name:c[0], first:c[1], sub:c[2], nums:[c[3]], labels:[c[1]||c[0]], work:c[4]==="w", names: c[1] ? [c[1]] : [], classic:() => (st.tpl ?? DEF).replace("{first}", c[1] || "").replace("Hi ,", "Hi,")}));
 }
 
 function loadScreen(){
@@ -103,10 +123,10 @@ function filtered(){
 function btns(p, big){
   const s = st.done[p.id];
   if (s) return `<div class="row"><button class="go alt un" data-id="${esc(p.id)}">Undo</button></div>`;
-  const m = p.msg();
+  const m = msgFor(p, 0);
   let h = p.nums.length
-    ? p.nums.map((n,i) => `<a class="go tx${big ? "" : " sm"}" data-id="${esc(p.id)}" href="${esc(sms([n], m))}">Text ${esc(p.labels[i])} · ${fmt(n)}</a>`).join("") +
-      (p.nums.length > 1 ? `<a class="go alt tx" data-id="${esc(p.id)}" href="${esc(sms(p.nums, m))}">Group text both</a>` : "")
+    ? p.nums.map((n,i) => `<a class="go tx${big ? "" : " sm"}" data-id="${esc(p.id)}" href="${esc(sms([n], msgFor(p, i)))}">Text ${esc(p.labels[i])} · ${fmt(n)}</a>`).join("") +
+      (p.nums.length > 1 ? `<a class="go alt tx" data-id="${esc(p.id)}" href="${esc(sms(p.nums, msgFor(p, "group")))}">Group text both</a>` : "")
     : `<a class="go tx${big ? "" : " sm"}" data-id="${esc(p.id)}" href="${esc((ios ? "sms:&body=" : "sms:?body=") + encodeURIComponent(m))}">Open text (pick the contact)</a>`;
   return h + `<div class="row"><button class="go alt sk" data-id="${esc(p.id)}">Skip</button>${big ? `<button class="go alt mk" data-id="${esc(p.id)}">Already sent</button>` : ""}</div>`;
 }
@@ -118,8 +138,8 @@ function card(p, big){
     ${big ? '<div class="lab">Next up</div>' : ""}
     <div class="nm${big ? " big" : ""}">${esc(p.name)} ${tag}</div>
     ${p.sub ? `<div class="ad">${esc(p.sub)}</div>` : ""}${p.work ? '<div class="ad">Work number, may not take texts</div>' : ""}
-    ${big ? `<p class="prev">${esc(p.msg())}</p>` : ""}
-    ${big && p.client ? `<details><summary>Edit this message</summary><textarea class="ed" data-id="${esc(p.id)}">${esc(p.msg())}</textarea></details>` : ""}
+    ${big ? `<p class="prev">${esc(msgFor(p, 0))}</p>` : ""}
+    ${big && p.client && st.style === "classic" ? `<details><summary>Edit this message</summary><textarea class="ed" data-id="${esc(p.id)}">${esc(p.classic())}</textarea></details>` : ""}
     ${btns(p, big)}</div>`;
 }
 
@@ -132,10 +152,14 @@ function render(){
   const q = document.getElementById("q")?.value || "";
   app.innerHTML = `
     <div class="tabs">${tabs.map(([k,l,c]) => `<button data-tab="${k}" aria-pressed="${k===tab}">${l} (${c.toLocaleString()} left)</button>`).join("")}</div>
+    <div class="card"><div class="lab">Message style</div>
+      <div class="tabs">${STYLES.map(([k,l]) => `<button data-style="${k}" aria-pressed="${k===st.style}">${l}</button>`).join("")}</div>
+      ${st.style !== "classic" ? `<div class="tabs">${SIGNS.map(([k,l]) => `<button data-sign="${k}" aria-pressed="${k===st.sign}">${l}</button>`).join("")}</div>` : `<p class="hint">Classic uses the longer messages, with each client's address.</p>`}
+    </div>
     <input id="q" type="search" placeholder="Search a name, company or number" value="${esc(q)}" autocomplete="off">
     ${last ? `<div class="undo"><span>Checked off ${esc(last.name)}</span><button class="lnk un" data-id="${esc(last.id)}">Undo</button></div>` : ""}
     ${nxt ? card(nxt, true) : (cf === "todo" ? '<p class="empty">Everyone in this group is done.</p>' : "")}
-    ${tab !== "cl" ? `<details class="card"><summary>Message for these contacts (tap to edit)</summary><textarea id="tpl">${esc(st.tpl ?? DEF)}</textarea><p class="hint">{first} fills in each person's first name.</p></details>` : ""}
+    ${tab !== "cl" && st.style === "classic" ? `<details class="card"><summary>Message for these contacts (tap to edit)</summary><textarea id="tpl">${esc(st.tpl ?? DEF)}</textarea><p class="hint">{first} fills in each person's first name.</p></details>` : ""}
     <div class="tabs">${[["todo","To do"],["sent","Sent"],["skip","Skipped"],["all","Everyone"]].map(([k,l]) => `<button data-f="${k}" aria-pressed="${k===cf}">${l}</button>`).join("")}</div>
     ${f.slice(nxt ? 1 : 0, shown).map(p => card(p)).join("")}
     ${f.length > shown ? `<button class="go alt more">Show more</button>` : ""}
@@ -158,6 +182,8 @@ function mark(id, v){
 
 app.addEventListener("click", e => {
   const t = e.target;
+  const sy = t.closest("[data-style]"); if (sy) { st.style = sy.dataset.style; save(); render(); return; }
+  const sg = t.closest("[data-sign]"); if (sg) { st.sign = sg.dataset.sign; save(); render(); return; }
   const tb = t.closest("[data-tab]"); if (tb) { tab = tb.dataset.tab; shown = 30; render(); return; }
   const fb = t.closest("[data-f]"); if (fb) { cf = fb.dataset.f; shown = 30; render(); return; }
   if (t.closest(".more")) { shown += 30; render(); return; }
