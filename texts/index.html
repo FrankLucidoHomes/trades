@@ -31,7 +31,8 @@ main{max-width:720px;margin:0 auto;padding-block:12px 60px}
 .go.sm{min-height:46px;font-size:16px}
 .go.alt{background:transparent;color:var(--ink);border:2px solid var(--line);font-size:16px;min-height:46px}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row .go{flex:1 1 120px}
-.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--line);vertical-align:middle}.tag.ok{background:var(--ok);color:#fff}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--line);vertical-align:middle}.tag.ok{background:var(--ok);color:#fff}.tag.no{background:transparent;border:1px solid var(--line);color:var(--mute)}
+.card.done{opacity:1;border-left:6px solid var(--ok)}.card.skp{opacity:.6}
 .undo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .lnk{background:none;border:0;color:var(--blue);font:700 16px Figtree,sans-serif;text-decoration:underline;min-height:44px;cursor:pointer}
 textarea{width:100%;font:16px/1.45 Figtree,sans-serif;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:120px}
@@ -56,7 +57,7 @@ ol{text-align:left;padding-left:20px}
 {
 const KEY = "lucidoTexts27", DKEY = "lucidoTexts27data";
 const DEF = "Hi {first}, Happy New Year from Frank Lucido! Wishing you and your family a healthy, happy and successful 2027. If I can ever help you or anyone you know with real estate, I'm just a text away.";
-let st = {done:{}, tpl:null, edits:{}, style:"guys", sign:"Clan"}, D = null, tab = "cl", cf = "todo", shown = 30, last = null;
+let st = {done:{}, tpl:null, edits:{}, style:"guys", sign:"Clan"}, D = null, tab = "cl", cf = "all", shown = 30, last = null;
 try { st = Object.assign(st, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e) {}
 if (!st.v2) { st.style = "guys"; st.sign = "Clan"; st.v2 = 1; }
 try { D = JSON.parse(localStorage.getItem(DKEY) || "null"); } catch(e) {}
@@ -128,19 +129,21 @@ function filtered(){
 
 function btns(p, big){
   const s = st.done[p.id];
-  if (s) return `<div class="row"><button class="go alt un" data-id="${esc(p.id)}">Undo</button></div>`;
   const m = msgFor(p, 0);
   let h = p.nums.length
     ? p.nums.map((n,i) => `<a class="go tx${big ? "" : " sm"}" data-id="${esc(p.id)}" href="${esc(sms([n], msgFor(p, i)))}">Text ${esc(p.labels[i])} · ${fmt(n)}</a>`).join("") +
       (p.nums.length > 1 ? `<a class="go alt tx" data-id="${esc(p.id)}" href="${esc(sms(p.nums, msgFor(p, "group")))}">Group text both</a>` : "")
     : `<a class="go tx${big ? "" : " sm"}" data-id="${esc(p.id)}" href="${esc((ios ? "sms:&body=" : "sms:?body=") + encodeURIComponent(m))}">Open text (pick the contact)</a>`;
-  return h + `<div class="row"><button class="go alt sk" data-id="${esc(p.id)}">Skip</button>${big ? `<button class="go alt mk" data-id="${esc(p.id)}">Already sent</button>` : ""}</div>`;
+  const extra = s === "d" ? `<button class="go alt un" data-id="${esc(p.id)}">I didn't send it</button>`
+    : s === "s" ? `<button class="go alt un" data-id="${esc(p.id)}">Unskip</button>`
+    : `<button class="go alt sk" data-id="${esc(p.id)}">Skip</button><button class="go alt mk" data-id="${esc(p.id)}">Already texted</button>`;
+  return h + `<div class="row">${extra}</div>`;
 }
 
 function card(p, big){
   const s = st.done[p.id];
-  const tag = s === "d" ? '<span class="tag ok">Sent</span>' : s === "s" ? '<span class="tag">Skipped</span>' : "";
-  return `<div class="card${s ? " done" : ""}${big ? " next" : ""}">
+  const tag = s === "d" ? '<span class="tag ok">Texted ✓</span>' : s === "s" ? '<span class="tag">Skipped</span>' : '<span class="tag no">Not texted yet</span>';
+  return `<div class="card${s === "d" ? " done" : s === "s" ? " skp" : ""}${big ? " next" : ""}">
     ${big ? '<div class="lab">Next up</div>' : ""}
     <div class="nm${big ? " big" : ""}">${esc(p.name)} ${tag}</div>
     ${p.sub ? `<div class="ad">${esc(p.sub)}</div>` : ""}${p.work ? '<div class="ad">Work number, may not take texts</div>' : ""}
@@ -154,7 +157,7 @@ function render(){
   const n = t => people.filter(p => p.t === t && !st.done[p.id]).length;
   const tabs = [["cl","My clients",n("cl")],["t1","Friends & personal",n("t1")],["t2","Maybe",n("t2")],["t3","Business",n("t3")]];
   const f = filtered();
-  const nxt = cf === "todo" ? f[0] : null;
+  const nxt = people.find(p => p.t === tab && !st.done[p.id]);
   const q = document.getElementById("q")?.value || "";
   app.innerHTML = `
     <div class="tabs">${tabs.map(([k,l,c]) => `<button data-tab="${k}" aria-pressed="${k===tab}">${l} (${c.toLocaleString()} left)</button>`).join("")}</div>
@@ -163,11 +166,12 @@ function render(){
       ${st.style !== "classic" ? `<div class="tabs">${SIGNS.map(([k,l]) => `<button data-sign="${k}" aria-pressed="${k===st.sign}">${l}</button>`).join("")}</div>` : `<p class="hint">Classic uses the longer messages, with each client's address.</p>`}
     </div>
     <input id="q" type="search" placeholder="Search a name, company or number" value="${esc(q)}" autocomplete="off">
-    ${last ? `<div class="undo"><span>Checked off ${esc(last.name)}</span><button class="lnk un" data-id="${esc(last.id)}">Undo</button></div>` : ""}
-    ${nxt ? card(nxt, true) : (cf === "todo" ? '<p class="empty">Everyone in this group is done.</p>' : "")}
+    ${last ? `<div class="undo"><span>Marked ${esc(last.name)} as texted</span><button class="lnk un" data-id="${esc(last.id)}">I didn't send it</button></div>` : ""}
+    ${nxt ? card(nxt, true) : '<p class="empty">Everyone in this group has been texted or skipped.</p>'}
     ${tab !== "cl" && st.style === "classic" ? `<details class="card"><summary>Message for these contacts (tap to edit)</summary><textarea id="tpl">${esc(st.tpl ?? DEF)}</textarea><p class="hint">{first} fills in each person's first name.</p></details>` : ""}
-    <div class="tabs">${[["todo","To do"],["sent","Sent"],["skip","Skipped"],["all","Everyone"]].map(([k,l]) => `<button data-f="${k}" aria-pressed="${k===cf}">${l}</button>`).join("")}</div>
-    ${f.slice(nxt ? 1 : 0, shown).map(p => card(p)).join("")}
+    <div class="tabs">${[["all","Everyone"],["todo","Not texted yet"],["sent","Texted"],["skip","Skipped"]].map(([k,l]) => `<button data-f="${k}" aria-pressed="${k===cf}">${l}</button>`).join("")}</div>
+    <p class="hint">${f.length.toLocaleString()} people. Everyone stays on the list. Green means texted.</p>
+    ${f.filter(p => p !== nxt).slice(0, shown).map(p => card(p)).join("")}
     ${f.length > shown ? `<button class="go alt more">Show more</button>` : ""}
     <p class="hint">Want to add your family photo? In Messages, tap + then Photos before you send.</p>
     <button class="lnk reload">Load a new list file</button>`;
