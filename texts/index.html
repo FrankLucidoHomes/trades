@@ -78,7 +78,7 @@ function loadScreen(){
     <p class="nm">Load your list once</p>
     <p class="hint">Your contact list stays on your phone. It is never uploaded anywhere.</p>
     <ol class="hint"><li>Tap the button below.</li><li>Tap Browse, then OneDrive (or wherever you saved it).</li><li>Pick <b>New Year texts list.json</b>. It's at the top level of your OneDrive, or wherever you saved it from the chat.</li></ol>
-    <label>Load my list<input type="file" id="file" accept=".json,application/json"></label>
+    <label>Load my list<input type="file" id="file"></label>
   </div>`;
   document.getElementById("file").addEventListener("change", async e => {
     const f = e.target.files[0]; if (!f) return;
