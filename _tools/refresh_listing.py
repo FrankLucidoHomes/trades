@@ -26,8 +26,8 @@ def build(D, state, old_client):
     if not inc.get("show-agents"):
         D["showings"] = [dict(x, who="") for x in D.get("showings", [])]
     for k in ("initfb",):
-        if isinstance(state.get(k), str): D[k] = state[k]
-    if isinstance(state.get("sentlog"), list): D["sentlog"] = state["sentlog"]
+        if isinstance(state.get(k), str): D[k] = state[k] if inc.get("fb-init") else ""   # first-showing feedback only if marked Send
+    D["sentlog"] = []   # Frank's send history (price options, agents' names) never rides along on the seller page
     # website value estimates: only if Frank marked Send; never his private note
     if isinstance(D.get("estimates"), dict) and inc.get("estimates"):
         E = dict(D["estimates"]); E.pop("note", None); D["estimates"] = E
@@ -71,6 +71,7 @@ def build(D, state, old_client):
         if s.get("kind") != "table": s["items"] = [i for i in s.get("items", []) if inc.get(i["id"])]
     D["price"] = {"id": "price", "inc": False, "title": "", "lead": "", "why": [], "steps": [], "comps": []}
     D["sources"] = ""
+    if not D.get("questions"): D["qTitle"] = D["qLead"] = ""   # question-card wording only rides along when there are questions
     for k in ("take", "notes"): D.pop(k, None)
     for k, v in old_client.items():          # keep seller-page-only keys (its own link etc.), never ones Frank chose not to send
         if k not in D and k not in ("studies", "estimates", "market", "take", "notes", "sugg"): D[k] = v
